@@ -74,9 +74,11 @@
 		"WeaknessPoison":     { "name": "Weakness to Poison", "form": "Skyrim.esm|0x090042", "av": "PoisonResist", "detrimental": true },
 
 		// Signature effects of AtelierAlchemy.esp, made by no ingredient (Titan's Draught,
-		// Dragonblood Tonic). Armor rating in points like Oakflesh; shout recovery in percent,
+		// Dragonblood Tonic). Armor rating in points like Oakflesh, capped at about half the armor
+		// cap (567 displayed = 80% reduction); shout recovery in percent,
 		// stored as the fraction the Blessing of Talos uses (0.2 = 20% faster).
-		"FortifyArmorRating":   { "name": "Fortify Armor Rating", "form": "AtelierAlchemy.esp|0xC00", "base": { "magnitude": 4, "duration": 60 } },
+		"FortifyArmorRating":   { "name": "Fortify Armor Rating", "form": "AtelierAlchemy.esp|0xC00", "base": { "magnitude": 12, "duration": 60 },
+		                          "maxMagnitude": 280 },
 		"FortifyShoutRecovery": { "name": "Fortify Shout Recovery", "form": "AtelierAlchemy.esp|0xC01", "base": { "magnitude": 2, "duration": 60 },
 		                          "magnitudeScale": 0.01, "maxMagnitude": 50 },
 		// Shadow Draught, Ghostwalk Elixir. Potency lengthens these, like Invisibility (whose

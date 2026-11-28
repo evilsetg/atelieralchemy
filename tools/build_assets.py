@@ -80,7 +80,7 @@ EFFECTS = [
     ("AA_AlchFortifyArmorRating", "Fortify Armor Rating",
      "Armor rating is increased by <mag> points for <dur> seconds.",
      MGEF_ARCHETYPE_PEAK_VALUE_MODIFIER, 39,  # DamageResist
-     MGEF_RECOVER | MGEF_NO_AREA | MGEF_POWER_AFFECTS_MAGNITUDE, 0.25, MGEF_HIT_SHADER),
+     MGEF_RECOVER | MGEF_NO_AREA | MGEF_POWER_AFFECTS_MAGNITUDE, 0.08, MGEF_HIT_SHADER),
     ("AA_AlchFortifyShoutRecovery", "Fortify Shout Recovery",
      "Shouts recharge faster for <dur> seconds.",
      MGEF_ARCHETYPE_PEAK_VALUE_MODIFIER, 86,  # ShoutRecoveryMult

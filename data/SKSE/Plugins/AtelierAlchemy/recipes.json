@@ -3090,7 +3090,7 @@
 			"level": 70,
 			"ring": "finale",
 			"potency": 1.25,
-			"minDuration": 180,
+			"minDuration": 600,
 			"unlockSkill": 70,
 			"description": "Brewed around a giant's toe. Every burden feels like a feather, every blow lands like a hammer, and the skin turns hard as bark.",
 			"ingredients": [
@@ -3167,7 +3167,7 @@
 						},
 						{
 							"at": 10,
-							"quality": 20
+							"yield": 1
 						}
 					]
 				}
