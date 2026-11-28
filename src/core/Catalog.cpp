@@ -104,7 +104,7 @@ namespace atelier
 
 	bool MaterialInput::Satisfies(const Requirement& a_req) const
 	{
-		return a_req.isCategory ? HasCategory(a_req.key) : IEquals(itemKey, a_req.key);
+		return a_req.isCategory ? HasCategory(a_req.key) : std::ranges::any_of(a_req.items, [&](const std::string& k) { return IEquals(itemKey, k); });
 	}
 
 	const TraitDef* Catalog::FindTrait(std::string_view a_id) const

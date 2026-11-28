@@ -116,8 +116,12 @@ def main() -> int:
         for req in recipe.get("ingredients", []):
             if "category" in req and req["category"] not in categories:
                 errors.append(f"{where}: no ingredient or material has category '{req['category']}'")
-            if "item" in req and req["item"] not in item_keys:
-                errors.append(f"{where}: unknown item '{req['item']}'")
+            items = req.get("item", [])
+            for item in items if isinstance(items, list) else [items]:
+                if item not in item_keys:
+                    errors.append(f"{where}: unknown item '{item}'")
+            if req.get("item") == []:
+                errors.append(f"{where}: empty 'item' list")
         for line in recipe.get("lines", []):
             if line.get("element", "").lower() not in ELEMENTS:
                 errors.append(f"{where}: line {line.get('name')} has unknown element")

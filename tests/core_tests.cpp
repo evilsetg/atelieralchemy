@@ -36,7 +36,7 @@ static Catalog MakeCatalog()
 	recipe.level = 10;
 	recipe.baseYield = 2;
 	recipe.baseValue = 40;
-	recipe.requirements = { { true, "Plants", 2 }, { false, "salt", 1 } };
+	recipe.requirements = { { true, "Plants", {}, 2 }, { false, "salt", { "salt" }, 1 } };
 	EffectLine health{ "Healing", Element::kFire, {} };
 	health.tiers.push_back({ .threshold = 2, .kind = EffectTier::Kind::kEffect, .effectKey = "RestoreHealth", .magnitude = 20.0f });
 	health.tiers.push_back({ .threshold = 5, .kind = EffectTier::Kind::kEffect, .effectKey = "RestoreHealth", .magnitude = 50.0f });
@@ -104,6 +104,11 @@ static void TestEvaluate()
 	CHECK(!Evaluate(bad, catalog, nullptr).valid);
 	bad.materials.pop_back();
 	CHECK(!Evaluate(bad, catalog, nullptr).valid);
+
+	// An item slot can accept any of several items.
+	const Requirement either{ false, "salt", { "salt", "void_salts" }, 1 };
+	CHECK((MaterialInput{ "void_salts", "Void Salts", {}, {}, 50, {} }.Satisfies(either)));
+	CHECK(!(MaterialInput{ "bone_meal", "Bone Meal", {}, {}, 50, {} }.Satisfies(either)));
 }
 
 static void TestElementTraits()

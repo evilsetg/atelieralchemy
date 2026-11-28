@@ -509,8 +509,10 @@ namespace game
 			}
 			for (const auto& req : recipe->requirements) {
 				if (!req.isCategory) {
-					if (const auto dep = catalog.FindRecipe(req.key); dep && dep->kind == atelier::OutputKind::kMaterial) {
-						pending.push_back(dep->id);
+					for (const auto& item : req.items) {
+						if (const auto dep = catalog.FindRecipe(item); dep && dep->kind == atelier::OutputKind::kMaterial) {
+							pending.push_back(dep->id);
+						}
 					}
 				} else if (!db.CategoryHasIngredients(req.key)) {
 					for (const auto& [depId, dep] : catalog.recipes) {

@@ -42,7 +42,8 @@ def main() -> int:
 
     def slot_best(req: dict, element: str) -> int:
         if "item" in req:
-            return potential(materials[req["item"]], element) if req["item"] in materials else ING_GUESS
+            items = req["item"] if isinstance(req["item"], list) else [req["item"]]
+            return max(potential(materials[i], element) if i in materials else ING_GUESS for i in items)
         best = max((potential(m, element) for m in by_category.get(req["category"], [])), default=0)
         exclusive = req["category"] in by_category and all(req["category"] in m["categories"] for m in by_category[req["category"]])
         is_material_only = exclusive and req["category"] not in {"Plants", "Flowers", "Fungus", "Spirit", "Minerals", "Salts"}

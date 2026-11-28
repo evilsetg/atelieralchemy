@@ -250,7 +250,14 @@ namespace ui::Menu
 
 		std::string RequirementLabel(const atelier::Requirement& a_req)
 		{
-			return a_req.isCategory ? std::format("({})", a_req.key) : Db().ItemName(a_req.key);
+			if (a_req.isCategory) {
+				return std::format("({})", a_req.key);
+			}
+			std::string label;
+			for (const auto& item : a_req.items) {
+				label += (label.empty() ? "" : " / ") + Db().ItemName(item);
+			}
+			return label;
 		}
 
 		std::vector<const atelier::Requirement*> ExpandSlots(const atelier::RecipeDef& a_recipe)
@@ -348,7 +355,7 @@ namespace ui::Menu
 					continue;
 				}
 				const bool fits = std::ranges::any_of(recipe.requirements, [&](const atelier::Requirement& r) {
-					return r.isCategory ? std::ranges::find(a_categories, r.key) != a_categories.end() : r.key == a_itemKey;
+					return r.isCategory ? std::ranges::find(a_categories, r.key) != a_categories.end() : std::ranges::find(r.items, a_itemKey) != r.items.end();
 				});
 				if (fits) {
 					out.push_back(&recipe);

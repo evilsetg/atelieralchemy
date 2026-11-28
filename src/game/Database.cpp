@@ -337,8 +337,14 @@ namespace game
 						r.isCategory = true;
 						r.key = req["category"].get<std::string>();
 					} else if (req.contains("item")) {
+						// "item": "key", or a list of keys any of which fits the slot.
 						r.isCategory = false;
-						r.key = req["item"].get<std::string>();
+						r.items = req["item"].is_array() ? StringList(req, "item") : std::vector{ req["item"].get<std::string>() };
+						if (r.items.empty()) {
+							Error(std::format("recipe '{}': empty 'item' list", recipe.id));
+							continue;
+						}
+						r.key = r.items.front();
 					} else {
 						Error(std::format("recipe '{}': ingredient needs 'category' or 'item'", recipe.id));
 						continue;
@@ -986,7 +992,9 @@ namespace game
 						slot = it->second;
 					}
 				} else {
-					slot = itemBest(req.key);
+					for (const auto& item : req.items) {
+						best(slot, itemBest(item));
+					}
 				}
 				for (int n = 0; n < req.count; ++n) {
 					add(reach, slot);
@@ -1047,8 +1055,10 @@ namespace game
 				}
 			}
 			for (const auto& req : recipe.requirements) {
-				if (!req.isCategory && !FindIngredientByKey(req.key) && !_catalog.FindRecipe(req.key)) {
-					Error(std::format("recipe '{}': unknown item '{}'", id, req.key));
+				for (const auto& item : req.items) {
+					if (!FindIngredientByKey(item) && !_catalog.FindRecipe(item)) {
+						Error(std::format("recipe '{}': unknown item '{}'", id, item));
+					}
 				}
 			}
 		}

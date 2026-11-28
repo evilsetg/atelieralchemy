@@ -99,9 +99,10 @@ namespace atelier
 
 	struct Requirement
 	{
-		bool        isCategory{ true };
-		std::string key;  // category name, or item key
-		int         count{ 1 };
+		bool                     isCategory{ true };
+		std::string              key;    // category name, or the first item key
+		std::vector<std::string> items;  // item slots: any of these keys fits
+		int                      count{ 1 };
 	};
 
 	struct UnlockRule

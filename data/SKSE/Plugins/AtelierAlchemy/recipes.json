@@ -1,6 +1,7 @@
 // Recipes. Every recipe lists ingredients by "category" or by "item" key (an ingredient's
 // key - its name in snake_case, e.g. "salt_pile" - or another recipe's id for synthesized
-// materials). Elements of the chosen ingredients fill the effect lines; each tier is one of
+// materials); "item": ["a", "b"] accepts any of several. Elements of the chosen
+// ingredients fill the effect lines; each tier is one of
 //   {"at": N, "effect": "<effects.json key>"}
 //       Strength follows vanilla alchemy: what you could brew right now (skill, perks,
 //       Fortify Alchemy) from the strongest ingredient with that effect. A line's 1st, 2nd
@@ -3092,14 +3093,17 @@
 			"potency": 1.25,
 			"minDuration": 600,
 			"unlockSkill": 70,
-			"description": "Brewed around a giant's toe. Every burden feels like a feather, every blow lands like a hammer, and the skin turns hard as bark.",
+			"description": "Brewed around a giant's toe or a mammoth's tusk. Every burden feels like a feather, every blow lands like a hammer, and the skin turns hard as bark.",
 			"ingredients": [
 				{
 					"category": "Oil",
 					"count": 1
 				},
 				{
-					"item": "giants_toe",
+					"item": [
+						"giants_toe",
+						"powdered_mammoth_tusk"
+					],
 					"count": 1
 				},
 				{
