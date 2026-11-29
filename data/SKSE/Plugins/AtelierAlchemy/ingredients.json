@@ -1046,6 +1046,598 @@
 			"categories": [
 				"Plants"
 			]
+		},
+		// Creation Club ingredients, plus a few base game and Dawnguard ones the keywords sorted badly
+		{
+			"name": "Alocasia Fruit",
+			"form": "ccBGSSSE037-Curios.esl|0x000D62",
+			"categories": [
+				"Fruit"
+			]
+		},
+		{
+			"name": "Ambrosia",
+			"form": "ccBGSSSE037-Curios.esl|0x000836",
+			"categories": [
+				"Spirit"
+			],
+			"traits": [
+				"blessed",
+				"soothing"
+			]
+		},
+		{
+			"name": "Ancestor Moth Wing",
+			"form": "Dawnguard.esm|0x0059BA",
+			"categories": [
+				"Insects",
+				"Spirit"
+			]
+		},
+		{
+			"name": "Angelfish",
+			"form": "ccBGSSSE001-Fish.esm|0x0008EB",
+			"categories": [
+				"Fish"
+			]
+		},
+		{
+			"name": "Angler Larvae",
+			"form": "ccBGSSSE001-Fish.esm|0x0008F0",
+			"categories": [
+				"Fish"
+			]
+		},
+		{
+			"name": "Aster Bloom Core",
+			"form": "ccBGSSSE037-Curios.esl|0x000D66",
+			"categories": [
+				"Flowers"
+			]
+		},
+		{
+			"name": "Berit's Ashes",
+			"form": "Skyrim.esm|0x0705B7",
+			"categories": [
+				"Remains"
+			]
+		},
+		{
+			"name": "Bittergreen Petals",
+			"form": "ccBGSSSE037-Curios.esl|0x000D68",
+			"categories": [
+				"Flowers"
+			]
+		},
+		{
+			"name": "Blind Watcher's Eye",
+			"form": "ccBGSSSE037-Curios.esl|0x000822",
+			"categories": [
+				"Monster Parts"
+			]
+		},
+		{
+			"name": "Bliss Bug Thorax",
+			"form": "ccBGSSSE025-AdvDSGS.esm|0x059155",
+			"categories": [
+				"Insects"
+			]
+		},
+		{
+			"name": "Blister Pod Cap",
+			"form": "ccBGSSSE037-Curios.esl|0x000D6A",
+			"categories": [
+				"Fungus"
+			]
+		},
+		{
+			"name": "Bloodgrass",
+			"form": "ccBGSSSE067-DaedInv.esm|0x024C13",
+			"categories": [
+				"Plants"
+			]
+		},
+		{
+			"name": "Bog Beacon",
+			"form": "ccBGSSSE037-Curios.esl|0x000D6C",
+			"categories": [
+				"Fungus"
+			]
+		},
+		{
+			"name": "Bungler's Bane",
+			"form": "ccBGSSSE037-Curios.esl|0x000802",
+			"categories": [
+				"Fungus"
+			]
+		},
+		{
+			"name": "Chokeberry",
+			"form": "ccBGSSSE037-Curios.esl|0x000838",
+			"categories": [
+				"Fruit"
+			]
+		},
+		{
+			"name": "Chokeweed",
+			"form": "ccBGSSSE037-Curios.esl|0x000804",
+			"categories": [
+				"Plants"
+			]
+		},
+		{
+			"name": "Coda Flower",
+			"form": "ccBGSSSE037-Curios.esl|0x000805",
+			"categories": [
+				"Flowers"
+			]
+		},
+		{
+			"name": "Comberry",
+			"form": "ccBGSSSE037-Curios.esl|0x000806",
+			"categories": [
+				"Fruit"
+			]
+		},
+		{
+			"name": "Congealed Putrescence",
+			"form": "ccBGSSSE037-Curios.esl|0x000807",
+			"categories": [
+				"Remains"
+			]
+		},
+		{
+			"name": "Corkbulb Root",
+			"form": "ccBGSSSE037-Curios.esl|0x000809",
+			"categories": [
+				"Plants"
+			]
+		},
+		{
+			"name": "Corrupted Human Heart",
+			"form": "ccEDHSSE002-SplKntSet.esl|0x00085B",
+			"categories": [
+				"Remains"
+			]
+		},
+		{
+			"name": "Daedra Silk",
+			"form": "ccBGSSSE037-Curios.esl|0x00080A",
+			"categories": [
+				"Daedric"
+			],
+			"traits": [
+				"daedric",
+				"light"
+			]
+		},
+		{
+			"name": "Daedra Venin",
+			"form": "ccBGSSSE037-Curios.esl|0x00080B",
+			"categories": [
+				"Daedric"
+			],
+			"traits": [
+				"daedric",
+				"deadly_venom"
+			]
+		},
+		{
+			"name": "Daedroth Teeth",
+			"form": "ccBGSSSE037-Curios.esl|0x000826",
+			"categories": [
+				"Daedric",
+				"Remains"
+			]
+		},
+		{
+			"name": "Dreugh Wax",
+			"form": "ccBGSSSE037-Curios.esl|0x000827",
+			"categories": [
+				"Monster Parts",
+				"Aquatic"
+			]
+		},
+		{
+			"name": "Elytra Ichor",
+			"form": "ccBGSSSE037-Curios.esl|0x000828",
+			"categories": [
+				"Insects"
+			]
+		},
+		{
+			"name": "Fire Petal",
+			"form": "ccBGSSSE037-Curios.esl|0x000829",
+			"categories": [
+				"Flowers"
+			]
+		},
+		{
+			"name": "Flame Stalk",
+			"form": [
+				"ccBGSSSE025-AdvDSGS.esm|0x095E23",
+				"ccBGSSSE037-Curios.esl|0x00082A"
+			],
+			"categories": [
+				"Plants"
+			]
+		},
+		{
+			"name": "Fungus Stalk",
+			"form": "ccBGSSSE037-Curios.esl|0x00082B",
+			"categories": [
+				"Fungus"
+			]
+		},
+		{
+			"name": "Glassfish",
+			"form": "ccBGSSSE001-Fish.esm|0x0008EE",
+			"categories": [
+				"Fish"
+			]
+		},
+		{
+			"name": "Gnarl Bark",
+			"form": "ccBGSSSE037-Curios.esl|0x00082C",
+			"categories": [
+				"Plants",
+				"Spirit"
+			]
+		},
+		{
+			"name": "Gold Kanet",
+			"form": "ccBGSSSE037-Curios.esl|0x00082D",
+			"categories": [
+				"Flowers"
+			]
+		},
+		{
+			"name": "Goldfish",
+			"form": "ccBGSSSE001-Fish.esm|0x0008EF",
+			"categories": [
+				"Fish"
+			]
+		},
+		{
+			"name": "Green Butterfly Wing",
+			"form": "ccBGSSSE025-AdvDSGS.esm|0x059151",
+			"categories": [
+				"Insects"
+			]
+		},
+		{
+			"name": "Hackle-Lo Leaf",
+			"form": "ccBGSSSE037-Curios.esl|0x00082E",
+			"categories": [
+				"Plants"
+			]
+		},
+		{
+			"name": "Harrada",
+			"form": "ccBGSSSE067-DaedInv.esm|0x024C11",
+			"categories": [
+				"Plants"
+			]
+		},
+		{
+			"name": "Healing Salts",
+			"form": "ccKRTSSE001_Altar.esl|0x000F86",
+			"categories": [
+				"Salts"
+			]
+		},
+		{
+			"name": "Heart of Order",
+			"form": "ccBGSSSE037-Curios.esl|0x000851",
+			"categories": [
+				"Daedric",
+				"Remains"
+			],
+			"traits": [
+				"steady",
+				"quality_up_2"
+			]
+		},
+		{
+			"name": "Hunger Tongue",
+			"form": "ccBGSSSE037-Curios.esl|0x00080C",
+			"categories": [
+				"Daedric",
+				"Remains"
+			]
+		},
+		{
+			"name": "Hydnum Azure Giant Spore",
+			"form": "ccBGSSSE037-Curios.esl|0x00080D",
+			"categories": [
+				"Fungus"
+			]
+		},
+		{
+			"name": "Hypha Facia",
+			"form": "ccBGSSSE037-Curios.esl|0x00080E",
+			"categories": [
+				"Fungus"
+			]
+		},
+		{
+			"name": "Imp Gall",
+			"form": "ccBGSSSE037-Curios.esl|0x00080F",
+			"categories": [
+				"Monster Parts"
+			]
+		},
+		{
+			"name": "Ironwood Fruit",
+			"form": "ccKRTSSE001_Altar.esl|0x000F0F",
+			"categories": [
+				"Fruit"
+			]
+		},
+		{
+			"name": "Jarrin Root",
+			"form": "Skyrim.esm|0x01BCBC",
+			"categories": [
+				"Plants"
+			]
+		},
+		{
+			"name": "Juvenile Mudcrab",
+			"form": "ccBGSSSE001-Fish.esm|0x0008F2",
+			"categories": [
+				"Aquatic",
+				"Animal Parts"
+			]
+		},
+		{
+			"name": "Kagouti Hide",
+			"form": "ccBGSSSE037-Curios.esl|0x000810",
+			"categories": [
+				"Animal Parts"
+			]
+		},
+		{
+			"name": "Kresh Fiber",
+			"form": "ccBGSSSE037-Curios.esl|0x000811",
+			"categories": [
+				"Plants"
+			]
+		},
+		{
+			"name": "Lichor",
+			"form": "ccBGSSSE037-Curios.esl|0x000837",
+			"categories": [
+				"Plants"
+			]
+		},
+		{
+			"name": "Luminous Russula",
+			"form": "ccBGSSSE037-Curios.esl|0x000813",
+			"categories": [
+				"Fungus"
+			]
+		},
+		{
+			"name": "Lyretail Anthias",
+			"form": "ccBGSSSE001-Fish.esm|0x0008F1",
+			"categories": [
+				"Fish"
+			]
+		},
+		{
+			"name": "Marshmerrow",
+			"form": "ccBGSSSE037-Curios.esl|0x000814",
+			"categories": [
+				"Plants"
+			]
+		},
+		{
+			"name": "Minotaur Horn",
+			"form": "ccBGSSSE037-Curios.esl|0x000815",
+			"categories": [
+				"Monster Parts"
+			],
+			"traits": [
+				"dense",
+				"potent"
+			]
+		},
+		{
+			"name": "Mort Flesh",
+			"form": "ccBGSSSE003-Zombies.esl|0x00080C",
+			"categories": [
+				"Remains"
+			]
+		},
+		{
+			"name": "Ogre's Teeth",
+			"form": "ccBGSSSE037-Curios.esl|0x000816",
+			"categories": [
+				"Monster Parts",
+				"Remains"
+			]
+		},
+		{
+			"name": "Pearlfish",
+			"form": "ccBGSSSE001-Fish.esm|0x0008EC",
+			"categories": [
+				"Fish"
+			]
+		},
+		{
+			"name": "Purple Butterfly Wing",
+			"form": "ccBGSSSE025-AdvDSGS.esm|0x059153",
+			"categories": [
+				"Insects"
+			]
+		},
+		{
+			"name": "Pygmy Sunfish",
+			"form": "ccBGSSSE001-Fish.esm|0x0008ED",
+			"categories": [
+				"Fish"
+			]
+		},
+		{
+			"name": "Red Kelp Gas Bladder",
+			"form": "ccBGSSSE037-Curios.esl|0x000817",
+			"categories": [
+				"Plants",
+				"Aquatic"
+			]
+		},
+		{
+			"name": "Redwort Flower",
+			"form": "ccBGSSSE037-Curios.esl|0x000818",
+			"categories": [
+				"Flowers"
+			]
+		},
+		{
+			"name": "Roobrush",
+			"form": "ccBGSSSE037-Curios.esl|0x000819",
+			"categories": [
+				"Plants"
+			]
+		},
+		{
+			"name": "Rot Scale",
+			"form": "Update.esm|0x00306D",
+			"categories": [
+				"Plants"
+			]
+		},
+		{
+			"name": "Saltrice",
+			"form": "ccBGSSSE037-Curios.esl|0x00081A",
+			"categories": [
+				"Plants"
+			]
+		},
+		{
+			"name": "Scalon Fin",
+			"form": "ccBGSSSE037-Curios.esl|0x00081B",
+			"categories": [
+				"Monster Parts",
+				"Fish"
+			]
+		},
+		{
+			"name": "Screaming Maw",
+			"form": "Update.esm|0x00306E",
+			"categories": [
+				"Plants"
+			]
+		},
+		{
+			"name": "Scrib Jelly",
+			"form": "ccBGSSSE037-Curios.esl|0x00081C",
+			"categories": [
+				"Insects"
+			]
+		},
+		{
+			"name": "Scrib Jerky",
+			"form": "ccBGSSSE037-Curios.esl|0x00081D",
+			"categories": [
+				"Insects"
+			]
+		},
+		{
+			"name": "Simon Rodayne's Heart",
+			"form": "ccEDHSSE002-SplKntSet.esl|0x00085D",
+			"categories": [
+				"Remains"
+			]
+		},
+		{
+			"name": "Sload Soap",
+			"form": "ccBGSSSE037-Curios.esl|0x00081E",
+			"categories": [
+				"Monster Parts"
+			]
+		},
+		{
+			"name": "Spadefish",
+			"form": "ccBGSSSE001-Fish.esm|0x0008F3",
+			"categories": [
+				"Fish"
+			]
+		},
+		{
+			"name": "Spiddal Stick",
+			"form": "ccBGSSSE067-DaedInv.esm|0x024C15",
+			"categories": [
+				"Plants"
+			]
+		},
+		{
+			"name": "Steel-Blue Entoloma",
+			"form": "ccBGSSSE040-AdvObGobs.esl|0x000832",
+			"categories": [
+				"Fungus"
+			]
+		},
+		{
+			"name": "Stoneflower Petals",
+			"form": "ccBGSSSE037-Curios.esl|0x00081F",
+			"categories": [
+				"Flowers"
+			]
+		},
+		{
+			"name": "Thorn Hook",
+			"form": "Update.esm|0x00306F",
+			"categories": [
+				"Plants"
+			]
+		},
+		{
+			"name": "Void Essence",
+			"form": "ccBGSSSE037-Curios.esl|0x000820",
+			"categories": [
+				"Daedric",
+				"Spirit"
+			],
+			"traits": [
+				"daedric",
+				"spirit_touched"
+			]
+		},
+		{
+			"name": "Watcher's Eye",
+			"form": "ccBGSSSE037-Curios.esl|0x000821",
+			"categories": [
+				"Monster Parts"
+			]
+		},
+		{
+			"name": "Wild Grass Pod",
+			"form": "ccTWBSSE001-PuzzleDungeon.esm|0x019D3A",
+			"categories": [
+				"Plants"
+			]
+		},
+		{
+			"name": "Wisp Stalk Caps",
+			"form": "ccBGSSSE037-Curios.esl|0x000823",
+			"categories": [
+				"Fungus"
+			]
+		},
+		{
+			"name": "Withering Moon",
+			"form": "ccBGSSSE037-Curios.esl|0x000824",
+			"categories": [
+				"Plants"
+			]
+		},
+		{
+			"name": "Worm's Head Cap",
+			"form": "ccBGSSSE037-Curios.esl|0x000825",
+			"categories": [
+				"Fungus"
+			]
 		}
 	]
 }
