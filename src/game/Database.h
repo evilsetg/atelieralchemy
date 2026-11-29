@@ -124,8 +124,8 @@ namespace game
 		struct IngredientOverride
 		{
 			std::string              key;
-			std::string              name;
-			std::string              formRef;
+			std::string              name;      // English name: the default key, and matched when no form is given
+			std::vector<std::string> formRefs;  // "Plugin.esp|0x123456"
 			std::vector<std::string> categories;
 			atelier::ElementValues   elementBonus{};
 			std::optional<int>       rarity;

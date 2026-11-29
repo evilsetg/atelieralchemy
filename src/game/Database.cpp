@@ -270,7 +270,7 @@ namespace game
 			for (const auto& def : *it) {
 				IngredientOverride entry;
 				entry.name = Value<std::string>(def, "name", "");
-				entry.formRef = Value<std::string>(def, "form", "");
+				entry.formRefs = StringList(def, "form");
 				entry.key = Value<std::string>(def, "key", "");
 				entry.categories = StringList(def, "categories");
 				entry.traits = StringList(def, "traits");
@@ -280,7 +280,7 @@ namespace game
 				if (const auto r = def.find("rarity"); r != def.end() && r->is_number()) {
 					entry.rarity = std::clamp(r->get<int>(), 0, 3);
 				}
-				if (entry.name.empty() && entry.formRef.empty()) {
+				if (entry.name.empty() && entry.formRefs.empty()) {
 					Error(std::format("{}: ingredient entry needs a name or form", a_file));
 					continue;
 				}
@@ -665,22 +665,26 @@ namespace game
 	{
 		const auto& config = Config::Current();
 		static constexpr std::array<int, 4> kRarityQuality{ 20, 35, 55, 80 };
+		auto*                               dataHandler = RE::TESDataHandler::GetSingleton();
 
 		// Index overrides by lowercase name / resolved form.
 		std::unordered_map<std::string, const IngredientOverride*> byName;
 		std::unordered_map<RE::FormID, const IngredientOverride*> byForm;
 		for (const auto& entry : _ingredientOverrides) {
-			if (!entry.formRef.empty()) {
-				if (const auto form = ResolveFormRef(entry.formRef)) {
+			// Forms work in every game language; names only match an English game.
+			for (const auto& ref : entry.formRefs) {
+				if (const auto form = ResolveFormRef(ref); form && form->Is(RE::FormType::Ingredient)) {
 					byForm[form->GetFormID()] = &entry;
+				} else if (const auto plugin = std::string_view(ref).substr(0, ref.find('|')); dataHandler->LookupLoadedModByName(plugin) || dataHandler->LookupLoadedLightModByName(plugin)) {
+					logger::warn("Ingredient '{}': {} is not an ingredient in this load order", entry.name, ref);
 				}
 			}
-			if (!entry.name.empty()) {
+			if (entry.formRefs.empty() && !entry.name.empty()) {
 				byName[Lower(entry.name)] = &entry;
 			}
 		}
 
-		for (auto* form : RE::TESDataHandler::GetSingleton()->GetFormArray<RE::IngredientItem>()) {
+		for (auto* form : dataHandler->GetFormArray<RE::IngredientItem>()) {
 			if (!form || !form->GetName() || !*form->GetName()) {
 				continue;
 			}
@@ -699,7 +703,11 @@ namespace game
 				entry = it2->second;
 			}
 
-			profile.key = entry && !entry->key.empty() ? entry->key : Slugify(profile.name);
+			// Keys come from the English name in the data, so they match on every game language.
+			profile.key = !entry ? Slugify(profile.name) : !entry->key.empty() ? entry->key : Slugify(entry->name.empty() ? profile.name : entry->name);
+			if (profile.key.empty()) {
+				profile.key = FormKey(form);  // a name with no ASCII letters, e.g. Cyrillic
+			}
 
 			const int value = form->GetGoldValue();
 			profile.rarity = value <= 2 ? 0 : value <= 8 ? 1 : value <= 30 ? 2 : 3;

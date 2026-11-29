@@ -52,9 +52,12 @@ def main() -> int:
     categories |= {"Potions", "Poisons", "Misc"} | set(merged.get("categoryKeywords", {}))
     item_keys = {i.get("key") or slug(i["name"]) for i in ingredients if "name" in i} | set(recipes)
 
+    def is_form_ref(ref) -> bool:
+        return isinstance(ref, str) and re.fullmatch(r"[^|]+\.(esm|esp|esl)\|0x[0-9A-Fa-f]{1,8}", ref) is not None
+
     for key, effect in merged.get("effects", {}).items():
         form = effect.get("form")
-        if form is not None and not re.fullmatch(r"[^|]+\.(esm|esp|esl)\|0x[0-9A-Fa-f]{1,8}", form):
+        if form is not None and not is_form_ref(form):
             errors.append(f"effect {key}: form '{form}' must look like 'Skyrim.esm|0x03EB15'")
         base = effect.get("base")
         if base is not None and (not isinstance(base, dict) or base.get("magnitude", 0) <= 0 or base.get("duration", 0) < 0):
@@ -78,6 +81,11 @@ def main() -> int:
             if t not in traits:
                 errors.append(f"categoryTraitPools[{category}]: unknown trait '{t}'")
     for ingredient in ingredients:
+        # Names only match an English game, so the shipped entries are matched by form.
+        forms = ingredient.get("form")
+        forms = forms if isinstance(forms, list) else [forms]
+        if not forms or not all(is_form_ref(f) for f in forms):
+            errors.append(f"ingredient {ingredient.get('name')}: form must be 'Skyrim.esm|0x03EB15' or a list of those")
         for t in ingredient.get("traits", []):
             if t not in traits:
                 errors.append(f"ingredient {ingredient.get('name')}: unknown trait '{t}'")
@@ -105,6 +113,8 @@ def main() -> int:
             errors.append(f"{where}: potency must be positive")
         if not isinstance(recipe.get("minDuration", 0), int) or recipe.get("minDuration", 0) < 0:
             errors.append(f"{where}: minDuration must be a whole number of seconds >= 0")
+        if "template" in recipe and not is_form_ref(recipe["template"]):
+            errors.append(f"{where}: template must be a form like 'Skyrim.esm|0x03EADD' (names only match an English game)")
         ring = recipe.get("ring")
         if isinstance(ring, str):
             if ring not in patterns:

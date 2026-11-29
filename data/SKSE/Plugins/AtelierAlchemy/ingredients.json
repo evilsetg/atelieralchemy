@@ -1,7 +1,9 @@
-// Ingredient categories and signature traits. Entries are matched by (English) name or by
-// "form": "Plugin.esp|0x123456". Ingredients not listed here - e.g. from other mods - are
-// categorized from keywords in their name and model path ("categoryKeywords").
-// Optional per entry: "key" (id used by recipes), "rarity" 0-3, "elements" (bonus).
+// Ingredient categories and signature traits. Entries are matched by "form": "Plugin.esp|0x123456"
+// (or a list of those), which works in every game language. An entry without a form is matched by
+// its English "name", so only on an English game. Ingredients not listed here - e.g. from other
+// mods - are categorized from keywords in their name and model path ("categoryKeywords").
+// "name" also gives the key recipes use ("Giant's Toe" -> giants_toe).
+// Optional per entry: "key" (overrides that), "rarity" 0-3, "elements" (bonus).
 {
 	"categoryKeywords": {
 		"Plants": [
@@ -161,12 +163,14 @@
 	"ingredients": [
 		{
 			"name": "Abecean Longfin",
+			"form": "Skyrim.esm|0x106E1B",
 			"categories": [
 				"Fish"
 			]
 		},
 		{
 			"name": "Bear Claws",
+			"form": "Skyrim.esm|0x06BC02",
 			"categories": [
 				"Animal Parts",
 				"Remains"
@@ -174,42 +178,49 @@
 		},
 		{
 			"name": "Bee",
+			"form": "Skyrim.esm|0x0A9195",
 			"categories": [
 				"Insects"
 			]
 		},
 		{
 			"name": "Beehive Husk",
+			"form": "Skyrim.esm|0x0A9191",
 			"categories": [
 				"Insects"
 			]
 		},
 		{
 			"name": "Bleeding Crown",
+			"form": "Skyrim.esm|0x04DA20",
 			"categories": [
 				"Fungus"
 			]
 		},
 		{
 			"name": "Blisterwort",
+			"form": "Skyrim.esm|0x04DA25",
 			"categories": [
 				"Fungus"
 			]
 		},
 		{
 			"name": "Blue Butterfly Wing",
+			"form": "Skyrim.esm|0x0727DE",
 			"categories": [
 				"Insects"
 			]
 		},
 		{
 			"name": "Blue Dartwing",
+			"form": "Skyrim.esm|0x0E4F0C",
 			"categories": [
 				"Insects"
 			]
 		},
 		{
 			"name": "Blue Mountain Flower",
+			"form": "Skyrim.esm|0x077E1C",
 			"categories": [
 				"Plants",
 				"Flowers"
@@ -217,6 +228,7 @@
 		},
 		{
 			"name": "Bone Meal",
+			"form": "Skyrim.esm|0x034CDD",
 			"categories": [
 				"Remains",
 				"Minerals"
@@ -224,6 +236,7 @@
 		},
 		{
 			"name": "Briar Heart",
+			"form": "Skyrim.esm|0x03AD61",
 			"categories": [
 				"Monster Parts",
 				"Remains"
@@ -234,18 +247,21 @@
 		},
 		{
 			"name": "Butterfly Wing",
+			"form": "Skyrim.esm|0x0727E0",
 			"categories": [
 				"Insects"
 			]
 		},
 		{
 			"name": "Canis Root",
+			"form": "Skyrim.esm|0x06ABCB",
 			"categories": [
 				"Plants"
 			]
 		},
 		{
 			"name": "Charred Skeever Hide",
+			"form": "Skyrim.esm|0x052695",
 			"categories": [
 				"Animal Parts",
 				"Remains"
@@ -253,6 +269,7 @@
 		},
 		{
 			"name": "Chaurus Eggs",
+			"form": "Skyrim.esm|0x03AD56",
 			"categories": [
 				"Insects",
 				"Monster Parts"
@@ -260,18 +277,21 @@
 		},
 		{
 			"name": "Chicken's Egg",
+			"form": "Skyrim.esm|0x023D77",
 			"categories": [
 				"Animal Parts"
 			]
 		},
 		{
 			"name": "Creep Cluster",
+			"form": "Skyrim.esm|0x0B2183",
 			"categories": [
 				"Plants"
 			]
 		},
 		{
 			"name": "Crimson Nirnroot",
+			"form": "Skyrim.esm|0x0B701A",
 			"categories": [
 				"Plants"
 			],
@@ -283,12 +303,14 @@
 		},
 		{
 			"name": "Cyrodilic Spadetail",
+			"form": "Skyrim.esm|0x106E19",
 			"categories": [
 				"Fish"
 			]
 		},
 		{
 			"name": "Daedra Heart",
+			"form": "Skyrim.esm|0x03AD5B",
 			"categories": [
 				"Daedric",
 				"Remains"
@@ -301,6 +323,7 @@
 		},
 		{
 			"name": "Deathbell",
+			"form": "Skyrim.esm|0x0516C8",
 			"categories": [
 				"Plants",
 				"Flowers"
@@ -311,6 +334,7 @@
 		},
 		{
 			"name": "Dragon's Tongue",
+			"form": "Skyrim.esm|0x0889A2",
 			"categories": [
 				"Plants",
 				"Flowers"
@@ -318,6 +342,7 @@
 		},
 		{
 			"name": "Dwarven Oil",
+			"form": "Skyrim.esm|0x0F11C0",
 			"categories": [
 				"Minerals"
 			],
@@ -328,24 +353,28 @@
 		},
 		{
 			"name": "Ectoplasm",
+			"form": "Skyrim.esm|0x03AD63",
 			"categories": [
 				"Spirit"
 			]
 		},
 		{
 			"name": "Elves Ear",
+			"form": "Skyrim.esm|0x034D31",
 			"categories": [
 				"Plants"
 			]
 		},
 		{
 			"name": "Eye of Sabre Cat",
+			"form": "Skyrim.esm|0x06BC07",
 			"categories": [
 				"Animal Parts"
 			]
 		},
 		{
 			"name": "Falmer Ear",
+			"form": "Skyrim.esm|0x03AD5D",
 			"categories": [
 				"Monster Parts",
 				"Remains"
@@ -353,6 +382,7 @@
 		},
 		{
 			"name": "Fire Salts",
+			"form": "Skyrim.esm|0x03AD5E",
 			"categories": [
 				"Salts",
 				"Minerals"
@@ -360,18 +390,21 @@
 		},
 		{
 			"name": "Fly Amanita",
+			"form": "Skyrim.esm|0x04DA00",
 			"categories": [
 				"Fungus"
 			]
 		},
 		{
 			"name": "Frost Mirriam",
+			"form": "Skyrim.esm|0x034D32",
 			"categories": [
 				"Plants"
 			]
 		},
 		{
 			"name": "Frost Salts",
+			"form": "Skyrim.esm|0x03AD5F",
 			"categories": [
 				"Salts",
 				"Minerals"
@@ -379,6 +412,7 @@
 		},
 		{
 			"name": "Garlic",
+			"form": "Skyrim.esm|0x034D22",
 			"categories": [
 				"Plants"
 			],
@@ -386,6 +420,7 @@
 		},
 		{
 			"name": "Giant Lichen",
+			"form": "Skyrim.esm|0x07E8C1",
 			"categories": [
 				"Plants",
 				"Fungus"
@@ -393,6 +428,7 @@
 		},
 		{
 			"name": "Giant's Toe",
+			"form": "Skyrim.esm|0x03AD64",
 			"categories": [
 				"Monster Parts",
 				"Remains"
@@ -400,6 +436,7 @@
 		},
 		{
 			"name": "Glow Dust",
+			"form": "Skyrim.esm|0x03AD73",
 			"categories": [
 				"Spirit",
 				"Minerals"
@@ -411,18 +448,21 @@
 		},
 		{
 			"name": "Glowing Mushroom",
+			"form": "Skyrim.esm|0x07EE01",
 			"categories": [
 				"Fungus"
 			]
 		},
 		{
 			"name": "Grass Pod",
+			"form": "Skyrim.esm|0x083E64",
 			"categories": [
 				"Plants"
 			]
 		},
 		{
 			"name": "Hagraven Claw",
+			"form": "Skyrim.esm|0x06B689",
 			"categories": [
 				"Monster Parts",
 				"Remains"
@@ -430,36 +470,42 @@
 		},
 		{
 			"name": "Hagraven Feathers",
+			"form": "Skyrim.esm|0x03AD66",
 			"categories": [
 				"Monster Parts"
 			]
 		},
 		{
 			"name": "Hanging Moss",
+			"form": "Skyrim.esm|0x057F91",
 			"categories": [
 				"Plants"
 			]
 		},
 		{
 			"name": "Hawk Beak",
+			"form": "Skyrim.esm|0x0E7EBC",
 			"categories": [
 				"Animal Parts"
 			]
 		},
 		{
 			"name": "Hawk Feathers",
+			"form": "Skyrim.esm|0x0E7ED0",
 			"categories": [
 				"Animal Parts"
 			]
 		},
 		{
 			"name": "Histcarp",
+			"form": "Skyrim.esm|0x106E18",
 			"categories": [
 				"Fish"
 			]
 		},
 		{
 			"name": "Honeycomb",
+			"form": "Skyrim.esm|0x0B08C5",
 			"categories": [
 				"Insects"
 			],
@@ -470,18 +516,21 @@
 		},
 		{
 			"name": "Human Flesh",
+			"form": "Skyrim.esm|0x1016B3",
 			"categories": [
 				"Remains"
 			]
 		},
 		{
 			"name": "Human Heart",
+			"form": "Skyrim.esm|0x0B18CD",
 			"categories": [
 				"Remains"
 			]
 		},
 		{
 			"name": "Ice Wraith Teeth",
+			"form": "Skyrim.esm|0x03AD6A",
 			"categories": [
 				"Monster Parts",
 				"Spirit",
@@ -490,12 +539,14 @@
 		},
 		{
 			"name": "Imp Stool",
+			"form": "Skyrim.esm|0x04DA23",
 			"categories": [
 				"Fungus"
 			]
 		},
 		{
 			"name": "Jazbay Grapes",
+			"form": "Skyrim.esm|0x06AC4A",
 			"categories": [
 				"Plants",
 				"Fruit"
@@ -507,6 +558,7 @@
 		},
 		{
 			"name": "Juniper Berries",
+			"form": "Skyrim.esm|0x05076E",
 			"categories": [
 				"Plants",
 				"Fruit"
@@ -514,12 +566,14 @@
 		},
 		{
 			"name": "Large Antlers",
+			"form": "Skyrim.esm|0x06BC0A",
 			"categories": [
 				"Animal Parts"
 			]
 		},
 		{
 			"name": "Lavender",
+			"form": "Skyrim.esm|0x045C28",
 			"categories": [
 				"Plants",
 				"Flowers"
@@ -531,12 +585,14 @@
 		},
 		{
 			"name": "Luna Moth Wing",
+			"form": "Skyrim.esm|0x0727DF",
 			"categories": [
 				"Insects"
 			]
 		},
 		{
 			"name": "Moon Sugar",
+			"form": "Skyrim.esm|0x0D8E3F",
 			"categories": [
 				"Minerals"
 			],
@@ -547,12 +603,14 @@
 		},
 		{
 			"name": "Mora Tapinella",
+			"form": "Skyrim.esm|0x0EC870",
 			"categories": [
 				"Fungus"
 			]
 		},
 		{
 			"name": "Mudcrab Chitin",
+			"form": "Skyrim.esm|0x06BC00",
 			"categories": [
 				"Aquatic",
 				"Animal Parts"
@@ -560,12 +618,17 @@
 		},
 		{
 			"name": "Namira's Rot",
+			"form": "Skyrim.esm|0x04DA24",
 			"categories": [
 				"Fungus"
 			]
 		},
 		{
 			"name": "Nightshade",
+			"form": [
+				"Skyrim.esm|0x02F44C",
+				"ccEEJSSE005-Cave.esm|0x042A61"
+			],
 			"categories": [
 				"Plants",
 				"Flowers"
@@ -577,6 +640,7 @@
 		},
 		{
 			"name": "Nirnroot",
+			"form": "Skyrim.esm|0x059B86",
 			"categories": [
 				"Plants"
 			],
@@ -588,18 +652,21 @@
 		},
 		{
 			"name": "Nordic Barnacle",
+			"form": "Skyrim.esm|0x07EDF5",
 			"categories": [
 				"Aquatic"
 			]
 		},
 		{
 			"name": "Orange Dartwing",
+			"form": "Skyrim.esm|0x0BB956",
 			"categories": [
 				"Insects"
 			]
 		},
 		{
 			"name": "Pearl",
+			"form": "Skyrim.esm|0x0854FE",
 			"categories": [
 				"Aquatic",
 				"Minerals"
@@ -612,12 +679,14 @@
 		},
 		{
 			"name": "Pine Thrush Egg",
+			"form": "Skyrim.esm|0x023D6F",
 			"categories": [
 				"Animal Parts"
 			]
 		},
 		{
 			"name": "Powdered Mammoth Tusk",
+			"form": "Skyrim.esm|0x06BC10",
 			"categories": [
 				"Animal Parts",
 				"Minerals",
@@ -626,6 +695,7 @@
 		},
 		{
 			"name": "Purple Mountain Flower",
+			"form": "Skyrim.esm|0x077E1E",
 			"categories": [
 				"Plants",
 				"Flowers"
@@ -633,6 +703,7 @@
 		},
 		{
 			"name": "Red Mountain Flower",
+			"form": "Skyrim.esm|0x077E1D",
 			"categories": [
 				"Plants",
 				"Flowers"
@@ -640,18 +711,21 @@
 		},
 		{
 			"name": "River Betty",
+			"form": "Skyrim.esm|0x106E1A",
 			"categories": [
 				"Fish"
 			]
 		},
 		{
 			"name": "Rock Warbler Egg",
+			"form": "Skyrim.esm|0x07E8C8",
 			"categories": [
 				"Animal Parts"
 			]
 		},
 		{
 			"name": "Sabre Cat Tooth",
+			"form": "Skyrim.esm|0x06BC04",
 			"categories": [
 				"Animal Parts",
 				"Remains"
@@ -659,6 +733,10 @@
 		},
 		{
 			"name": "Salt Pile",
+			"form": [
+				"Skyrim.esm|0x034CDF",
+				"Skyrim.esm|0x074A19"
+			],
 			"categories": [
 				"Salts",
 				"Minerals"
@@ -671,18 +749,21 @@
 		},
 		{
 			"name": "Scaly Pholiota",
+			"form": "Skyrim.esm|0x06F950",
 			"categories": [
 				"Fungus"
 			]
 		},
 		{
 			"name": "Silverside Perch",
+			"form": "Skyrim.esm|0x106E1C",
 			"categories": [
 				"Fish"
 			]
 		},
 		{
 			"name": "Skeever Tail",
+			"form": "Skyrim.esm|0x03AD6F",
 			"categories": [
 				"Animal Parts",
 				"Remains"
@@ -690,24 +771,28 @@
 		},
 		{
 			"name": "Slaughterfish Egg",
+			"form": "Skyrim.esm|0x07E8C5",
 			"categories": [
 				"Fish"
 			]
 		},
 		{
 			"name": "Slaughterfish Scales",
+			"form": "Skyrim.esm|0x03AD70",
 			"categories": [
 				"Fish"
 			]
 		},
 		{
 			"name": "Small Antlers",
+			"form": "Skyrim.esm|0x06BC0B",
 			"categories": [
 				"Animal Parts"
 			]
 		},
 		{
 			"name": "Small Pearl",
+			"form": "Skyrim.esm|0x085500",
 			"categories": [
 				"Aquatic",
 				"Minerals"
@@ -716,6 +801,7 @@
 		},
 		{
 			"name": "Snowberries",
+			"form": "Skyrim.esm|0x01B3BD",
 			"categories": [
 				"Plants",
 				"Fruit"
@@ -723,12 +809,14 @@
 		},
 		{
 			"name": "Spider Egg",
+			"form": "Skyrim.esm|0x09151B",
 			"categories": [
 				"Insects"
 			]
 		},
 		{
 			"name": "Spriggan Sap",
+			"form": "Skyrim.esm|0x063B5F",
 			"categories": [
 				"Spirit",
 				"Plants"
@@ -740,12 +828,14 @@
 		},
 		{
 			"name": "Swamp Fungal Pod",
+			"form": "Skyrim.esm|0x07E8B7",
 			"categories": [
 				"Fungus"
 			]
 		},
 		{
 			"name": "Taproot",
+			"form": "Skyrim.esm|0x03AD71",
 			"categories": [
 				"Plants",
 				"Spirit"
@@ -753,18 +843,21 @@
 		},
 		{
 			"name": "Thistle Branch",
+			"form": "Skyrim.esm|0x0134AA",
 			"categories": [
 				"Plants"
 			]
 		},
 		{
 			"name": "Torchbug Thorax",
+			"form": "Skyrim.esm|0x04DA73",
 			"categories": [
 				"Insects"
 			]
 		},
 		{
 			"name": "Troll Fat",
+			"form": "Skyrim.esm|0x03AD72",
 			"categories": [
 				"Monster Parts",
 				"Remains"
@@ -776,12 +869,14 @@
 		},
 		{
 			"name": "Tundra Cotton",
+			"form": "Skyrim.esm|0x03F7F8",
 			"categories": [
 				"Plants"
 			]
 		},
 		{
 			"name": "Vampire Dust",
+			"form": "Skyrim.esm|0x03AD76",
 			"categories": [
 				"Remains",
 				"Spirit"
@@ -789,6 +884,7 @@
 		},
 		{
 			"name": "Void Salts",
+			"form": "Skyrim.esm|0x03AD60",
 			"categories": [
 				"Salts",
 				"Daedric"
@@ -800,6 +896,7 @@
 		},
 		{
 			"name": "Wheat",
+			"form": "Skyrim.esm|0x04B0BA",
 			"categories": [
 				"Plants"
 			],
@@ -807,12 +904,14 @@
 		},
 		{
 			"name": "White Cap",
+			"form": "Skyrim.esm|0x04DA22",
 			"categories": [
 				"Fungus"
 			]
 		},
 		{
 			"name": "Wisp Wrappings",
+			"form": "Skyrim.esm|0x06BC0E",
 			"categories": [
 				"Spirit"
 			],
@@ -823,6 +922,7 @@
 		},
 		{
 			"name": "Chaurus Hunter Antennae",
+			"form": "Dawnguard.esm|0x0183B7",
 			"categories": [
 				"Insects",
 				"Monster Parts"
@@ -830,6 +930,7 @@
 		},
 		{
 			"name": "Gleamblossom",
+			"form": "Dawnguard.esm|0x00B097",
 			"categories": [
 				"Plants",
 				"Flowers"
@@ -837,6 +938,7 @@
 		},
 		{
 			"name": "Yellow Mountain Flower",
+			"form": "Dawnguard.esm|0x002A78",
 			"categories": [
 				"Plants",
 				"Flowers"
@@ -844,6 +946,7 @@
 		},
 		{
 			"name": "Poison Bloom",
+			"form": "Dawnguard.esm|0x0185FB",
 			"categories": [
 				"Plants",
 				"Flowers"
@@ -851,36 +954,42 @@
 		},
 		{
 			"name": "Salmon Roe",
+			"form": "HearthFires.esm|0x003545",
 			"categories": [
 				"Fish"
 			]
 		},
 		{
 			"name": "Hawk's Egg",
+			"form": "HearthFires.esm|0x00F1CC",
 			"categories": [
 				"Animal Parts"
 			]
 		},
 		{
 			"name": "Ash Creep Cluster",
+			"form": "Dragonborn.esm|0x01CD74",
 			"categories": [
 				"Plants"
 			]
 		},
 		{
 			"name": "Ash Hopper Jelly",
+			"form": "Dragonborn.esm|0x01CD71",
 			"categories": [
 				"Insects"
 			]
 		},
 		{
 			"name": "Ashen Grass Pod",
+			"form": "Dragonborn.esm|0x016E26",
 			"categories": [
 				"Plants"
 			]
 		},
 		{
 			"name": "Boar Tusk",
+			"form": "Dragonborn.esm|0x01CD6F",
 			"categories": [
 				"Animal Parts",
 				"Remains"
@@ -888,6 +997,7 @@
 		},
 		{
 			"name": "Burnt Spriggan Wood",
+			"form": "Dragonborn.esm|0x01CD6E",
 			"categories": [
 				"Spirit",
 				"Plants"
@@ -895,18 +1005,21 @@
 		},
 		{
 			"name": "Emperor Parasol Moss",
+			"form": "Dragonborn.esm|0x01FF75",
 			"categories": [
 				"Fungus"
 			]
 		},
 		{
 			"name": "Felsaad Tern Feathers",
+			"form": "Dragonborn.esm|0x03CD8E",
 			"categories": [
 				"Animal Parts"
 			]
 		},
 		{
 			"name": "Netch Jelly",
+			"form": "Dragonborn.esm|0x01CD72",
 			"categories": [
 				"Monster Parts",
 				"Aquatic"
@@ -914,12 +1027,14 @@
 		},
 		{
 			"name": "Scathecraw",
+			"form": "Dragonborn.esm|0x017E97",
 			"categories": [
 				"Plants"
 			]
 		},
 		{
 			"name": "Spawn Ash",
+			"form": "Dragonborn.esm|0x01CD6D",
 			"categories": [
 				"Minerals",
 				"Spirit"
@@ -927,6 +1042,7 @@
 		},
 		{
 			"name": "Trama Root",
+			"form": "Dragonborn.esm|0x017008",
 			"categories": [
 				"Plants"
 			]

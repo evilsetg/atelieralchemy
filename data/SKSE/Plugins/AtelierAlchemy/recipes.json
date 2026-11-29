@@ -43,7 +43,7 @@
 			"yield": 2,
 			"value": 6,
 			"weight": 0.2,
-			"template": "INGR:Bone Meal",
+			"template": "Skyrim.esm|0x034CDD",
 			"categories": [
 				"Minerals",
 				"Ash"
@@ -164,7 +164,7 @@
 			"yield": 3,
 			"value": 4,
 			"weight": 0.3,
-			"template": "ALCH:Potion of Minor Healing",
+			"template": "Skyrim.esm|0x03EADD",
 			"categories": [
 				"Water",
 				"Solvent"
@@ -292,7 +292,7 @@
 			"yield": 2,
 			"value": 8,
 			"weight": 0.2,
-			"template": "INGR:Mora Tapinella",
+			"template": "Skyrim.esm|0x0EC870",
 			"categories": [
 				"Extract",
 				"Plants"
@@ -407,7 +407,7 @@
 			"yield": 2,
 			"value": 10,
 			"weight": 0.3,
-			"template": "INGR:Troll Fat",
+			"template": "Skyrim.esm|0x03AD72",
 			"categories": [
 				"Oil",
 				"Binder"
@@ -522,7 +522,7 @@
 			"yield": 2,
 			"value": 10,
 			"weight": 0.2,
-			"template": "INGR:Imp Stool",
+			"template": "Skyrim.esm|0x04DA23",
 			"categories": [
 				"Paste",
 				"Fungus"
@@ -637,7 +637,7 @@
 			"yield": 2,
 			"value": 14,
 			"weight": 0.2,
-			"template": "INGR:Lavender",
+			"template": "Skyrim.esm|0x045C28",
 			"categories": [
 				"Tincture",
 				"Flowers"
@@ -756,7 +756,7 @@
 			"yield": 2,
 			"value": 20,
 			"weight": 0.1,
-			"template": "INGR:Chaurus Eggs",
+			"template": "Skyrim.esm|0x03AD56",
 			"categories": [
 				"Toxin"
 			],
@@ -874,7 +874,7 @@
 			"yield": 2,
 			"value": 25,
 			"weight": 0.2,
-			"template": "INGR:Ectoplasm",
+			"template": "Skyrim.esm|0x03AD63",
 			"categories": [
 				"Spirit",
 				"Essence"
@@ -1001,7 +1001,7 @@
 			"yield": 2,
 			"value": 60,
 			"weight": 0.1,
-			"template": "INGR:Salt Pile",
+			"template": "Skyrim.esm|0x034CDF",
 			"categories": [
 				"Salts",
 				"Minerals"
@@ -1120,7 +1120,7 @@
 			"yield": 2,
 			"value": 250,
 			"weight": 0.1,
-			"template": "INGR:Glow Dust",
+			"template": "Skyrim.esm|0x03AD73",
 			"categories": [
 				"Crystal",
 				"Minerals",
@@ -1235,7 +1235,7 @@
 			"yield": 2,
 			"value": 120,
 			"weight": 0.1,
-			"template": "INGR:Glowing Mushroom",
+			"template": "Skyrim.esm|0x07EE01",
 			"categories": [
 				"Quintessence",
 				"Essence",
