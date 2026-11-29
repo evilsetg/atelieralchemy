@@ -3,17 +3,23 @@
 
 Skyrim's format: UTF-16 LE with a BOM, one "$KEY<Tab>text" per line. The English file is
 generated - from the Tr("$AA_...", "English") calls in src/ and from the names and
-descriptions in the data - so it always lists every key. Usage:
+descriptions in the data - so it always lists every key.
 
-    python3 tools/i18n.py                # rewrite the English file, report on translations
-    python3 tools/i18n.py --check        # fail if the English file is out of date
-    python3 tools/i18n.py --sync GERMAN  # create/update AtelierAlchemy_GERMAN.txt: keeps its
-                                         # translations, adds new keys in English, drops old ones
+i18n/<LANGUAGE>.json remembers, per key, the English a translation was made from. A key whose
+English has changed since is outdated until the translation is edited or accepted. Usage:
+
+    python3 tools/i18n.py                 # rewrite the English file, report on translations
+    python3 tools/i18n.py --check         # fail if the English file is out of date
+    python3 tools/i18n.py --sync GERMAN   # create/update AtelierAlchemy_GERMAN.txt: keeps its
+                                          # translations, adds new keys in English, drops old ones
+    python3 tools/i18n.py --todo GERMAN   # list what needs translating, with the old English
+    python3 tools/i18n.py --accept GERMAN $AA_Key...  # the translation still fits the new English
 """
 
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import sys
 from pathlib import Path
@@ -25,6 +31,7 @@ from validate_data import DEFAULT_DIR, load  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 TRANSLATIONS = ROOT / "data" / "Interface" / "Translations"
+SNAPSHOTS = ROOT / "i18n"
 PREFIX = "AtelierAlchemy_"
 
 # Tr("$AA_Key", "English" "continued", args...) - adjacent literals are joined, as in C++.
@@ -182,25 +189,121 @@ def placeholder_problem(english: str, text: str) -> str | None:
     return None
 
 
-def report(language: str, english: dict[str, str], entries: dict[str, str]) -> int:
-    keys = [k for k in english if english[k]]  # $AA_FallbackFont is empty in English
-    missing = [k for k in keys if k not in entries]
-    obsolete = [k for k in entries if k not in english]
-    untranslated = [k for k in keys if entries.get(k) == english[k]]
-    done = len(keys) - len(missing) - len(untranslated)
-    print(f"{language}: {done}/{len(keys)} translated, {len(missing)} missing, {len(untranslated)} still English, {len(obsolete)} obsolete")
-    status = 0
-    for key in keys:
-        if key in entries and (problem := placeholder_problem(english[key], entries[key])):
-            print(f"  error: {key} {problem}")
-            status = 1
-    return status
+class Language:
+    """A translation file and its snapshot: {key: {"english": ..., "translation": ...}}, the
+    English each translation was last checked against."""
+
+    def __init__(self, name: str, english: dict[str, str]) -> None:
+        self.name = name
+        self.english = english
+        self.path = TRANSLATIONS / f"{PREFIX}{name}.txt"
+        self.snapshot_path = SNAPSHOTS / f"{name}.json"
+        self.entries = read_file(self.path) if self.path.exists() else {}
+        self.snapshot: dict[str, dict[str, str]] = (
+            json.loads(self.snapshot_path.read_text(encoding="utf-8")) if self.snapshot_path.exists() else {}
+        )
+
+    def state(self, key: str) -> str:
+        """missing, untranslated, outdated, edited (changed since the snapshot) or done."""
+        english, text, seen = self.english[key], self.entries.get(key), self.snapshot.get(key)
+        if text is None:
+            return "missing"
+        unchanged = seen is not None and seen["translation"] == text
+        if text == english or (unchanged and text == seen["english"]):
+            return "untranslated"  # still the English, maybe an older one
+        if unchanged:
+            return "done" if seen["english"] == english else "outdated"
+        return "edited"
+
+    def update(self, sync: bool) -> None:
+        """Records edited translations against the current English. With sync, also fills in
+        missing keys, refreshes untranslated ones to the current English and drops old keys."""
+        snapshot = {}
+        entries = {}
+        for key, english in self.english.items():
+            state = self.state(key)
+            if sync and state in {"missing", "untranslated"}:
+                self.entries[key] = english
+                state = "edited"
+            if state == "edited" or (state == "untranslated" and self.entries[key] == english):
+                snapshot[key] = {"english": english, "translation": self.entries[key]}
+            elif state != "missing":
+                snapshot[key] = self.snapshot[key]  # done, outdated, or still an older English
+            if key in self.entries:
+                entries[key] = self.entries[key]
+        if sync:
+            self.entries = entries
+        self.snapshot = snapshot
+
+    def accept(self, keys: list[str]) -> list[str]:
+        errors = [] if keys else ["name the keys to accept, e.g. --accept GERMAN $AA_ErrorNoTier"]
+        for key in keys:
+            if key not in self.english:
+                errors.append(f"{key} is not a key")
+            elif key not in self.entries:
+                errors.append(f"{key} is not in {self.path.name}")
+            else:
+                self.snapshot[key] = {"english": self.english[key], "translation": self.entries[key]}
+        return errors
+
+    def save(self, write_translation: bool) -> None:
+        if write_translation:
+            content = render(self.entries)
+            if not self.path.exists() or self.path.read_bytes() != content:
+                self.path.write_bytes(content)
+                print(f"wrote {self.path.relative_to(ROOT)}")
+        if not self.path.exists():
+            return  # --todo for a language nobody has started yet
+        content = json.dumps(self.snapshot, ensure_ascii=False, indent=2) + "\n"
+        if not self.snapshot_path.exists() or self.snapshot_path.read_text(encoding="utf-8") != content:
+            SNAPSHOTS.mkdir(exist_ok=True)
+            self.snapshot_path.write_text(content, encoding="utf-8", newline="\n")
+            print(f"wrote {self.snapshot_path.relative_to(ROOT)}")
+
+    def keys(self) -> list[str]:
+        return [k for k in self.english if self.english[k]]  # $AA_FallbackFont is empty in English
+
+    def report(self) -> int:
+        states = {key: self.state(key) for key in self.keys()}
+        count = lambda *names: sum(1 for s in states.values() if s in names)
+        obsolete = sum(1 for k in self.entries if k not in self.english)
+        outdated = [k for k, s in states.items() if s == "outdated"]
+        print(
+            f"{self.name}: {count('done', 'edited', 'outdated')}/{len(states)} translated, "
+            f"{count('outdated')} outdated, {count('missing')} missing, {count('untranslated')} still English, "
+            f"{obsolete} obsolete"
+        )
+        if outdated:
+            print(f"  outdated: {', '.join(outdated)} (see --todo {self.name})")
+        status = 0
+        for key in self.keys():
+            if key in self.entries and (problem := placeholder_problem(self.english[key], self.entries[key])):
+                print(f"  error: {key} {problem}")
+                status = 1
+        return status
+
+    def todo(self) -> None:
+        for wanted in ("outdated", "missing", "untranslated"):
+            for key in self.keys():
+                if self.state(key) != wanted:
+                    continue
+                print(f"\n{wanted} {key}")
+                if wanted == "outdated":
+                    print(f"  was:   {escape(self.snapshot[key]['english'])}")
+                    print(f"  now:   {escape(self.english[key])}")
+                    print(f"  yours: {escape(self.entries[key])}")
+                else:
+                    print(f"  English: {escape(self.english[key])}")
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--check", action="store_true", help="fail if the English file is out of date")
     parser.add_argument("--sync", metavar="LANGUAGE", help="create or update the file for LANGUAGE, e.g. GERMAN")
+    parser.add_argument("--todo", metavar="LANGUAGE", help="list the outdated, missing and untranslated keys of LANGUAGE")
+    parser.add_argument(
+        "--accept", nargs="+", metavar=("LANGUAGE", "KEY"), help="mark translations as still fitting the current English"
+    )
     args = parser.parse_args()
 
     table = Table()
@@ -223,18 +326,25 @@ def main() -> int:
         print(f"wrote {english_path.relative_to(ROOT)}")
     print(f"ENGLISH: {len(table.entries)} keys")
 
-    if args.sync:
-        language = args.sync.upper()
-        path = TRANSLATIONS / f"{PREFIX}{language}.txt"
-        current = read_file(path) if path.exists() else {}
-        path.write_bytes(render({k: current.get(k, v) for k, v in table.entries.items()}))
-        print(f"wrote {path.relative_to(ROOT)}")
+    names = {path.stem.removeprefix(PREFIX) for path in TRANSLATIONS.glob(f"{PREFIX}*.txt")} - {"ENGLISH"}
+    for arg in (args.sync, args.todo, args.accept and args.accept[0]):
+        if arg:
+            names.add(arg.upper())
+    languages = {name: Language(name, table.entries) for name in sorted(names)}
 
     status = 0
-    for path in sorted(TRANSLATIONS.glob(f"{PREFIX}*.txt")):
-        language = path.stem.removeprefix(PREFIX)
-        if language != "ENGLISH":
-            status |= report(language, table.entries, read_file(path))
+    for name, language in languages.items():
+        sync = bool(args.sync) and name == args.sync.upper()
+        if not args.check:
+            language.update(sync)
+            if args.accept and name == args.accept[0].upper():
+                for error in language.accept(args.accept[1:]):
+                    print(f"error: {error}")
+                    status = 1
+            language.save(write_translation=sync)
+        status |= language.report()
+    if args.todo:
+        languages[args.todo.upper()].todo()
     return status
 
 

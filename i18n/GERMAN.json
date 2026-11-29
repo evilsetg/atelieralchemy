@@ -1,0 +1,2242 @@
+{
+  "$AA_ErrorSlots": {
+    "english": "Not every ingredient slot is filled.",
+    "translation": "Nicht jeder Zutatenplatz ist belegt."
+  },
+  "$AA_ErrorNoRecipe": {
+    "english": "No recipe selected.",
+    "translation": "Kein Rezept ausgewählt."
+  },
+  "$AA_BreakdownFactors": {
+    "english": "quality x{:.2f}, traits {:+.0f}%",
+    "translation": "Qualität x{:.2f}, Eigenschaften {:+.0f}%"
+  },
+  "$AA_BreakdownIni": {
+    "english": "INI x{:.2f}",
+    "translation": "INI x{:.2f}"
+  },
+  "$AA_BreakdownTier": {
+    "english": "tier {:.0f}%",
+    "translation": "Rang {:.0f}%"
+  },
+  "$AA_BreakdownRecipePotency": {
+    "english": "x recipe {:.0f}%",
+    "translation": "x Rezept {:.0f}%"
+  },
+  "$AA_BreakdownBase": {
+    "english": "base",
+    "translation": "Basis"
+  },
+  "$AA_BreakdownVanilla": {
+    "english": "vanilla",
+    "translation": "Vanilla"
+  },
+  "$AA_BreakdownDurationScaled": {
+    "english": "{} {:.0f}s x {} ({}, duration traits {:+.0f}%)",
+    "translation": "{} {:.0f}s x {} ({}, Dauer-Eigenschaften {:+.0f}%)"
+  },
+  "$AA_BreakdownMagnitude": {
+    "english": "{} {:.1f} x {} ({})",
+    "translation": "{} {:.1f} x {} ({})"
+  },
+  "$AA_BreakdownCapped": {
+    "english": "capped at {:.0f}",
+    "translation": "begrenzt auf {:.0f}"
+  },
+  "$AA_BreakdownDuration": {
+    "english": "duration: {} {:.0f}s x quality {:.2f}, traits {:+.0f}%",
+    "translation": "Dauer: {} {:.0f}s x Qualität {:.2f}, Eigenschaften {:+.0f}%"
+  },
+  "$AA_BreakdownDurationCapped": {
+    "english": "duration capped at {}s",
+    "translation": "Dauer begrenzt auf {}s"
+  },
+  "$AA_BreakdownRecipe": {
+    "english": "recipe {:.1f} x perks {:.2f} ({})",
+    "translation": "Rezept {:.1f} x Talente {:.2f} ({})"
+  },
+  "$AA_BreakdownRecipeDuration": {
+    "english": "duration: recipe {}s x quality {:.2f}, traits {:+.0f}%",
+    "translation": "Dauer: Rezept {}s x Qualität {:.2f}, Eigenschaften {:+.0f}%"
+  },
+  "$AA_ErrorNoTier": {
+    "english": "No effect line has reached its first tier yet.",
+    "translation": "Noch keine Effektlinie hat ihren ersten Rang erreicht."
+  },
+  "$AA_BrewName": {
+    "english": "{} ({} Q{})",
+    "translation": "{} ({} Q{})"
+  },
+  "$AA_PerkPoisons": {
+    "english": "Poisons",
+    "translation": "Gifte"
+  },
+  "$AA_PerkPotions": {
+    "english": "Potions",
+    "translation": "Tränke"
+  },
+  "$AA_ErrorUnknownRecipe": {
+    "english": "Unknown recipe.",
+    "translation": "Unbekanntes Rezept."
+  },
+  "$AA_ErrorInvalidSelection": {
+    "english": "Invalid material selection.",
+    "translation": "Ungültige Materialauswahl."
+  },
+  "$AA_ErrorNotEnough": {
+    "english": "Not enough {}.",
+    "translation": "Nicht genug {}."
+  },
+  "$AA_ErrorGone": {
+    "english": "Some materials are no longer in your inventory.",
+    "translation": "Einige Materialien sind nicht mehr in deinem Inventar."
+  },
+  "$AA_ErrorCannot": {
+    "english": "The synthesis cannot be performed.",
+    "translation": "Die Synthese kann nicht durchgeführt werden."
+  },
+  "$AA_ErrorSlotsFull": {
+    "english": "Your satchel holds too many different brews - sell, drop or use some first.",
+    "translation": "Deine Tasche fasst zu viele verschiedene Gebräue - verkaufe, wirf weg oder benutze erst einige."
+  },
+  "$AA_ErrorPluginInactive": {
+    "english": "AtelierAlchemy.esp is not active.",
+    "translation": "AtelierAlchemy.esp ist nicht aktiv."
+  },
+  "$AA_NeedLab": {
+    "english": "You need to be near an alchemy lab.",
+    "translation": "Du musst in der Nähe eines Alchemielabors sein."
+  },
+  "$AA_NewRecipe": {
+    "english": "New recipe: {}",
+    "translation": "Neues Rezept: {}"
+  },
+  "$AA_ForSeconds": {
+    "english": "for {}s",
+    "translation": "für {}s"
+  },
+  "$AA_TierShareOfBase": {
+    "english": "{}  ({:.0f}% of base)",
+    "translation": "{}  ({:.0f}% der Basis)"
+  },
+  "$AA_TierShareOfVanilla": {
+    "english": "{}  ({:.0f}% of vanilla)",
+    "translation": "{}  ({:.0f}% von Vanilla)"
+  },
+  "$AA_TierBase": {
+    "english": "{} (base)",
+    "translation": "{} (Basis)"
+  },
+  "$AA_TierQuality": {
+    "english": "Quality +{}",
+    "translation": "Qualität +{}"
+  },
+  "$AA_TierYield": {
+    "english": "Yield +{}",
+    "translation": "Ertrag +{}"
+  },
+  "$AA_TierTraitSlot": {
+    "english": "Trait slot +{}",
+    "translation": "Eigenschaftsplatz +{}"
+  },
+  "$AA_TierElement": {
+    "english": "Product gains {} +{}",
+    "translation": "Produkt erhält {} +{}"
+  },
+  "$AA_TraitStat": {
+    "english": "{} {:+.0f}%",
+    "translation": "{} {:+.0f}%"
+  },
+  "$AA_Magnitude": {
+    "english": "Magnitude",
+    "translation": "Stärke"
+  },
+  "$AA_Duration": {
+    "english": "Duration",
+    "translation": "Dauer"
+  },
+  "$AA_Value": {
+    "english": "Value",
+    "translation": "Wert"
+  },
+  "$AA_Weight": {
+    "english": "Weight",
+    "translation": "Gewicht"
+  },
+  "$AA_TraitQuality": {
+    "english": "Quality {:+}",
+    "translation": "Qualität {:+}"
+  },
+  "$AA_TraitRingWidth": {
+    "english": "Judgement Ring hit areas {:+.0f} deg",
+    "translation": "Trefferzonen des Urteilsrings {:+.0f} Grad"
+  },
+  "$AA_TraitElement": {
+    "english": "{} {:+} in every synthesis it is used in",
+    "translation": "{} {:+} in jeder Synthese, in der es verwendet wird"
+  },
+  "$AA_PotionsOnly": {
+    "english": "Only inherited by potions.",
+    "translation": "Wird nur an Tränke vererbt."
+  },
+  "$AA_PoisonsOnly": {
+    "english": "Only inherited by poisons.",
+    "translation": "Wird nur an Gifte vererbt."
+  },
+  "$AA_FillsSlots": {
+    "english": "Fills {} slots",
+    "translation": "Füllt Plätze für {}"
+  },
+  "$AA_UsedBy": {
+    "english": "Used by: {}",
+    "translation": "Verwendet von: {}"
+  },
+  "$AA_CandidateQuality": {
+    "english": "Quality {} ({})   x{} available",
+    "translation": "Qualität {} ({})   x{} vorhanden"
+  },
+  "$AA_Catalyst": {
+    "english": "Catalyst",
+    "translation": "Katalysator"
+  },
+  "$AA_CandidateLabel": {
+    "english": "{}  Q{} [{}]",
+    "translation": "{}  Q{} [{}]"
+  },
+  "$AA_RecipeBook": {
+    "english": "Recipe Book  ({})",
+    "translation": "Rezeptbuch  ({})"
+  },
+  "$AA_RecipeSearch": {
+    "english": "Search recipes, effects, ingredients",
+    "translation": "Rezepte, Effekte, Zutaten suchen"
+  },
+  "$AA_RecipeSearchTip": {
+    "english": "Matches recipe names, the effects they can make, what they need and the slots materials fill.",
+    "translation": "Durchsucht Rezeptnamen, die Effekte, die sie erzeugen können, was sie benötigen und die Plätze, die Materialien füllen."
+  },
+  "$AA_NoRecipeMatches": {
+    "english": "No known recipe matches.",
+    "translation": "Kein bekanntes Rezept passt."
+  },
+  "$AA_ListLevel": {
+    "english": "Lv {}",
+    "translation": "St. {}"
+  },
+  "$AA_IdeaSynthesize": {
+    "english": "Synthesize {}",
+    "translation": "Synthetisiere {}"
+  },
+  "$AA_IdeaUsingItem": {
+    "english": "using {}",
+    "translation": "mit {}"
+  },
+  "$AA_IdeaUsingCategory": {
+    "english": "using a ({})",
+    "translation": "mit einer Zutat der Art ({})"
+  },
+  "$AA_IdeaQuality": {
+    "english": "at quality {}+",
+    "translation": "ab Qualität {}"
+  },
+  "$AA_IdeaEnd": {
+    "english": ".",
+    "translation": "."
+  },
+  "$AA_IdeaSkill": {
+    "english": "Reach Alchemy {} to devise a new recipe.",
+    "translation": "Erreiche Alchemie {}, um ein neues Rezept zu ersinnen."
+  },
+  "$AA_Ideas": {
+    "english": "Ideas",
+    "translation": "Ideen"
+  },
+  "$AA_Sort": {
+    "english": "Sort:",
+    "translation": "Sortieren:"
+  },
+  "$AA_SortName": {
+    "english": "Name",
+    "translation": "Name"
+  },
+  "$AA_PickEmpty": {
+    "english": "(empty)",
+    "translation": "(leer)"
+  },
+  "$AA_NothingFits": {
+    "english": "You have nothing that fits.",
+    "translation": "Du hast nichts Passendes."
+  },
+  "$AA_SlotEmpty": {
+    "english": "- empty -",
+    "translation": "- leer -"
+  },
+  "$AA_Find": {
+    "english": "Find",
+    "translation": "Suchen"
+  },
+  "$AA_FindTip": {
+    "english": "Sort ingredient choices by {} and highlight it, to raise this line.",
+    "translation": "Sortiert die Zutatenauswahl nach {} und hebt es hervor, um diese Linie zu steigern."
+  },
+  "$AA_TraitsHeader": {
+    "english": "Traits  ({} / {} slots)",
+    "translation": "Eigenschaften  ({} / {} Plätze)"
+  },
+  "$AA_NoTraits": {
+    "english": "None of the chosen materials carry traits.",
+    "translation": "Keines der gewählten Materialien hat Eigenschaften."
+  },
+  "$AA_Inherited": {
+    "english": "Inherited: {}",
+    "translation": "Vererbt: {}"
+  },
+  "$AA_RingNormal": {
+    "english": "Normal",
+    "translation": "Normal"
+  },
+  "$AA_RingEasy": {
+    "english": "Easy",
+    "translation": "Leicht"
+  },
+  "$AA_RingAuto": {
+    "english": "Auto",
+    "translation": "Auto"
+  },
+  "$AA_JudgementRing": {
+    "english": "Judgement Ring",
+    "translation": "Urteilsring"
+  },
+  "$AA_RingNormalTip": {
+    "english": "The full Judgement Ring: hits and strikes raise quality, a Perfect adds an item.",
+    "translation": "Der volle Urteilsring: Treffer und Volltreffer steigern die Qualität, ein perfekter Durchgang bringt einen Gegenstand mehr."
+  },
+  "$AA_RingEasyTip": {
+    "english": "Slower needle, wider areas, and a miss doesn't end the ring.",
+    "translation": "Langsamere Nadel, breitere Zonen, und ein Fehlschlag beendet den Ring nicht."
+  },
+  "$AA_RingAutoTip": {
+    "english": "Every area is hit automatically: no miss, but no hit, strike or Perfect bonus.",
+    "translation": "Jede Zone wird automatisch getroffen: kein Fehlschlag, aber auch kein Bonus für Treffer, Volltreffer oder Perfekt."
+  },
+  "$AA_RingStandard": {
+    "english": "standard",
+    "translation": "Standard"
+  },
+  "$AA_RingPreview": {
+    "english": "Judgement Ring: {}",
+    "translation": "Urteilsring: {}"
+  },
+  "$AA_RingPreviewAreas": {
+    "english": "{} areas, needle {:.0f} deg/s",
+    "translation": "{} Zonen, Nadel {:.0f} Grad/s"
+  },
+  "$AA_RingPreviewTip": {
+    "english": "Orange: hit area. Red: strike area. Areas grow with skill, catalysts and Steady traits.",
+    "translation": "Orange: Trefferzone. Rot: Volltrefferzone. Die Zonen wachsen mit Fertigkeit, Katalysatoren und der Eigenschaft Ruhige Hand."
+  },
+  "$AA_ChooseRecipe": {
+    "english": "Choose a recipe from your recipe book.",
+    "translation": "Wähle ein Rezept aus deinem Rezeptbuch."
+  },
+  "$AA_Intro": {
+    "english": "Every recipe asks for ingredients by name or by category. Their elements - Fire, Ice, Lightning and Wind - fill the recipe's effect lines and unlock stronger effects. Quality and traits are passed on to what you brew. Finish each synthesis by stopping the Judgement Ring inside its hit areas.",
+    "translation": "Jedes Rezept verlangt Zutaten nach Name oder nach Art. Ihre Elemente - Feuer, Eis, Blitz und Wind - füllen die Effektlinien des Rezepts und schalten stärkere Effekte frei. Qualität und Eigenschaften gehen auf dein Gebräu über. Schließe jede Synthese ab, indem du den Urteilsring in seinen Trefferzonen anhältst."
+  },
+  "$AA_Level": {
+    "english": "Level {}",
+    "translation": "Stufe {}"
+  },
+  "$AA_Ingredients": {
+    "english": "Ingredients",
+    "translation": "Zutaten"
+  },
+  "$AA_CatalystOptional": {
+    "english": "Catalyst (optional)",
+    "translation": "Katalysator (optional)"
+  },
+  "$AA_AutoFill": {
+    "english": "Auto-fill",
+    "translation": "Automatisch füllen"
+  },
+  "$AA_Clear": {
+    "english": "Clear",
+    "translation": "Leeren"
+  },
+  "$AA_Elements": {
+    "english": "Elements",
+    "translation": "Elemente"
+  },
+  "$AA_EffectLines": {
+    "english": "Effect Lines",
+    "translation": "Effektlinien"
+  },
+  "$AA_Expected": {
+    "english": "Expected quality ~{} [{}]   Yield {}   Value {}",
+    "translation": "Erwartete Qualität ~{} [{}]   Ertrag {}   Wert {}"
+  },
+  "$AA_FillSlots": {
+    "english": "Fill every ingredient slot to synthesize.",
+    "translation": "Belege jeden Zutatenplatz, um zu synthetisieren."
+  },
+  "$AA_Synthesize": {
+    "english": "Synthesize!",
+    "translation": "Synthetisieren!"
+  },
+  "$AA_CategorySearch": {
+    "english": "Search categories or ingredients",
+    "translation": "Arten oder Zutaten suchen"
+  },
+  "$AA_OwnedOnly": {
+    "english": "Only what I carry",
+    "translation": "Nur was ich trage"
+  },
+  "$AA_ShowUnobtainable": {
+    "english": "Show unobtainable",
+    "translation": "Unerhältliche zeigen"
+  },
+  "$AA_ShowUnobtainableTip": {
+    "english": "Also list ingredients that no NPC, container, plant, crafting recipe or loot list in your load order provides,\ne.g. from asset files of mods that aren't installed. Hover an ingredient to see its plugin.",
+    "translation": "Zeigt auch Zutaten, die kein NPC, Behälter, keine Pflanze, kein Herstellungsrezept und keine Beuteliste deiner Ladereihenfolge liefert,\nz. B. aus Asset-Dateien von Mods, die nicht installiert sind. Fahre über eine Zutat, um ihr Plugin zu sehen."
+  },
+  "$AA_CategoryHeader": {
+    "english": "({})   {} of {} kinds carried",
+    "translation": "({})   {} von {} Sorten dabei"
+  },
+  "$AA_AnyPotion": {
+    "english": "Any potion you have synthesized fits this slot.",
+    "translation": "Jeder Trank, den du synthetisiert hast, passt auf diesen Platz."
+  },
+  "$AA_AnyPoison": {
+    "english": "Any poison you have synthesized fits this slot.",
+    "translation": "Jedes Gift, das du synthetisiert hast, passt auf diesen Platz."
+  },
+  "$AA_Unobtainable": {
+    "english": "{} (unobtainable)",
+    "translation": "{} (unerhältlich)"
+  },
+  "$AA_FromPlugin": {
+    "english": "From {}",
+    "translation": "Aus {}"
+  },
+  "$AA_UnknownPlugin": {
+    "english": "an unknown plugin",
+    "translation": "einem unbekannten Plugin"
+  },
+  "$AA_NoSource": {
+    "english": "No NPC, container, plant, crafting recipe or loot list in your load order provides it.",
+    "translation": "Kein NPC, Behälter, keine Pflanze, kein Herstellungsrezept und keine Beuteliste deiner Ladereihenfolge liefert sie."
+  },
+  "$AA_HiddenUnobtainable": {
+    "english": "+{} unobtainable ingredient(s) hidden",
+    "translation": "+{} unerhältliche Zutat(en) ausgeblendet"
+  },
+  "$AA_SynthesizedMaterials": {
+    "english": "Synthesized materials",
+    "translation": "Synthetisierte Materialien"
+  },
+  "$AA_Undiscovered": {
+    "english": "? (a recipe you haven't discovered yet)",
+    "translation": "? (ein Rezept, das du noch nicht entdeckt hast)"
+  },
+  "$AA_NeededBy": {
+    "english": "Needed by",
+    "translation": "Benötigt von"
+  },
+  "$AA_TabSynthesis": {
+    "english": "Synthesis",
+    "translation": "Synthese"
+  },
+  "$AA_TabCategories": {
+    "english": "Ingredient Categories",
+    "translation": "Zutatenarten"
+  },
+  "$AA_RingTitle": {
+    "english": "JUDGEMENT RING",
+    "translation": "URTEILSRING"
+  },
+  "$AA_Synthesizing": {
+    "english": "Synthesizing {}",
+    "translation": "Synthetisiere {}"
+  },
+  "$AA_RingReady": {
+    "english": "Ready...",
+    "translation": "Bereit..."
+  },
+  "$AA_RingStrike": {
+    "english": "STRIKE!",
+    "translation": "VOLLTREFFER!"
+  },
+  "$AA_RingHit": {
+    "english": "HIT",
+    "translation": "TREFFER"
+  },
+  "$AA_RingMiss": {
+    "english": "MISS",
+    "translation": "DANEBEN"
+  },
+  "$AA_RingPerfect": {
+    "english": "PERFECT!",
+    "translation": "PERFEKT!"
+  },
+  "$AA_RingBotched": {
+    "english": "Botched",
+    "translation": "Verpfuscht"
+  },
+  "$AA_RingSuccess": {
+    "english": "Success",
+    "translation": "Erfolg"
+  },
+  "$AA_RingHelp": {
+    "english": "Press [Space], [E], left mouse or (A) as the needle crosses each orange hit area. Hits raise quality a little (+2%); the red strike zone at its end is a critical (+6%). Striking every area is a Perfect synthesis (+10% more and +1 item). A miss costs 15% and ruins the remaining stages. Higher quality means stronger, longer-lasting effects.",
+    "translation": "Drücke [Leertaste], [E], die linke Maustaste oder (A), wenn die Nadel eine orange Trefferzone überquert. Treffer steigern die Qualität ein wenig (+2%); die rote Volltrefferzone an ihrem Ende ist ein kritischer Treffer (+6%). Jede Zone voll zu treffen ergibt eine perfekte Synthese (weitere +10% und +1 Gegenstand). Ein Fehlschlag kostet 15% und ruiniert die restlichen Stufen. Höhere Qualität bedeutet stärkere, länger anhaltende Effekte."
+  },
+  "$AA_SkipRing": {
+    "english": "Skip ring  [Tab] / (Y)",
+    "translation": "Ring überspringen  [Tab] / (Y)"
+  },
+  "$AA_SkipRingTip": {
+    "english": "Finish this synthesis as Auto mode would: every area is hit, no strike or Perfect bonus, no miss.",
+    "translation": "Beendet diese Synthese wie der Auto-Modus: Jede Zone wird getroffen, ohne Volltreffer- oder Perfekt-Bonus und ohne Fehlschlag."
+  },
+  "$AA_RingSummary": {
+    "english": "Hits {} / {}   Strikes {}   Quality",
+    "translation": "Treffer {} / {}   Volltreffer {}   Qualität"
+  },
+  "$AA_Curdled": {
+    "english": "The mixture curdled at the first stage: quality and yield will suffer.",
+    "translation": "Die Mischung ist in der ersten Stufe geronnen: Qualität und Ertrag leiden darunter."
+  },
+  "$AA_Continue": {
+    "english": "Continue",
+    "translation": "Weiter"
+  },
+  "$AA_Failed": {
+    "english": "The synthesis failed: {}",
+    "translation": "Die Synthese ist fehlgeschlagen: {}"
+  },
+  "$AA_NothingConsumed": {
+    "english": "Nothing was consumed.",
+    "translation": "Es wurde nichts verbraucht."
+  },
+  "$AA_BatchSize": {
+    "english": "Batch size: {}",
+    "translation": "Chargengröße: {}"
+  },
+  "$AA_ResultQuality": {
+    "english": "Quality {}  [{}]",
+    "translation": "Qualität {}  [{}]"
+  },
+  "$AA_PerfectSynthesis": {
+    "english": "Perfect synthesis!",
+    "translation": "Perfekte Synthese!"
+  },
+  "$AA_ResultElements": {
+    "english": "Elements:",
+    "translation": "Elemente:"
+  },
+  "$AA_CountsAs": {
+    "english": "Counts as {}",
+    "translation": "Zählt als {}"
+  },
+  "$AA_ResultTraits": {
+    "english": "Traits:",
+    "translation": "Eigenschaften:"
+  },
+  "$AA_ValueWeight": {
+    "english": "Value {}   Weight {:.2f}",
+    "translation": "Wert {}   Gewicht {:.2f}"
+  },
+  "$AA_Inspiration": {
+    "english": "Inspiration! You devised a new recipe: {}",
+    "translation": "Eingebung! Du hast ein neues Rezept ersonnen: {}"
+  },
+  "$AA_BackToBench": {
+    "english": "Back to the workbench",
+    "translation": "Zurück zur Werkbank"
+  },
+  "$AA_Close": {
+    "english": "Close",
+    "translation": "Schließen"
+  },
+  "$AA_Title": {
+    "english": "Atelier Synthesis",
+    "translation": "Atelier-Synthese"
+  },
+  "$AA_InCombat": {
+    "english": "You can't concentrate on alchemy in the middle of a fight.",
+    "translation": "Mitten im Kampf kannst du dich nicht auf Alchemie konzentrieren."
+  },
+  "$AA_SkillHeader": {
+    "english": "Alchemy {:.0f}   (hover for perk bonuses)",
+    "translation": "Alchemie {:.0f}   (für Talentboni darüberfahren)"
+  },
+  "$AA_PerkHeader": {
+    "english": "Perk and Fortify Alchemy bonuses, as the vanilla alchemy lab applies them:",
+    "translation": "Boni durch Talente und Alchemie verstärken, wie das Alchemielabor sie anwendet:"
+  },
+  "$AA_PerksDisabled": {
+    "english": "Perks are disabled in the INI.",
+    "translation": "Talente sind in der INI deaktiviert."
+  },
+  "$AA_EscClose": {
+    "english": "[Esc] Close",
+    "translation": "[Esc] Schließen"
+  },
+  "$AA_DataError": {
+    "english": "Data error: {}",
+    "translation": "Datenfehler: {}"
+  },
+  "$AA_Brewing": {
+    "english": "Brewing...",
+    "translation": "Braue..."
+  },
+  "$AA_Kind_Potion": {
+    "english": "Potion",
+    "translation": "Trank"
+  },
+  "$AA_Kind_Poison": {
+    "english": "Poison",
+    "translation": "Gift"
+  },
+  "$AA_Kind_Material": {
+    "english": "Material",
+    "translation": "Material"
+  },
+  "$AA_Kind_Potion_Letter": {
+    "english": "P",
+    "translation": "T"
+  },
+  "$AA_Kind_Poison_Letter": {
+    "english": "P",
+    "translation": "G"
+  },
+  "$AA_Kind_Material_Letter": {
+    "english": "M",
+    "translation": "M"
+  },
+  "$AA_Element_Fire": {
+    "english": "Fire",
+    "translation": "Feuer"
+  },
+  "$AA_Element_Ice": {
+    "english": "Ice",
+    "translation": "Eis"
+  },
+  "$AA_Element_Lightning": {
+    "english": "Lightning",
+    "translation": "Blitz"
+  },
+  "$AA_Element_Wind": {
+    "english": "Wind",
+    "translation": "Wind"
+  },
+  "$AA_Element_Fire_Short": {
+    "english": "Fi",
+    "translation": "Fe"
+  },
+  "$AA_Element_Ice_Short": {
+    "english": "Ic",
+    "translation": "Ei"
+  },
+  "$AA_Element_Lightning_Short": {
+    "english": "Li",
+    "translation": "Bl"
+  },
+  "$AA_Element_Wind_Short": {
+    "english": "Wi",
+    "translation": "Wi"
+  },
+  "$AA_Recipe_alchemist_ash": {
+    "english": "Alchemist's Ash",
+    "translation": "Alchemistenasche"
+  },
+  "$AA_Recipe_alchemist_ash_Desc": {
+    "english": "Calcined remains, ground fine. A stable, fiery base that binds strong ingredients together.",
+    "translation": "Kalzinierte Überreste, fein gemahlen. Eine stabile, feurige Grundlage, die starke Zutaten aneinander bindet."
+  },
+  "$AA_Recipe_alchemist_ash_Hint1": {
+    "english": "An Alchemist's Ash of quality 60 or more might crystallize into something greater.",
+    "translation": "Alchemistenasche ab Qualität 60 könnte zu etwas Größerem kristallisieren."
+  },
+  "$AA_Recipe_distilled_water": {
+    "english": "Distilled Water",
+    "translation": "Destilliertes Wasser"
+  },
+  "$AA_Recipe_distilled_water_Desc": {
+    "english": "The foundation of nearly every brew. Boil any plant matter with salt and keep what condenses.",
+    "translation": "Die Grundlage fast jedes Gebräus. Koche Pflanzenteile mit Salz auf und behalte, was sich niederschlägt."
+  },
+  "$AA_Recipe_distilled_water_Hint1": {
+    "english": "Distill water over something that drifts between worlds...",
+    "translation": "Destilliere Wasser über etwas, das zwischen den Welten treibt..."
+  },
+  "$AA_Recipe_distilled_water_Hint2": {
+    "english": "Clean water draws out more than herbs. Try steeping blossoms in it...",
+    "translation": "Klares Wasser zieht mehr als nur Kräuter aus. Versuche, Blüten darin ziehen zu lassen..."
+  },
+  "$AA_Recipe_herbal_extract": {
+    "english": "Herbal Extract",
+    "translation": "Kräuterextrakt"
+  },
+  "$AA_Recipe_herbal_extract_Desc": {
+    "english": "Leaves and roots steeped until the water turns green and bitter. The backbone of restorative brews.",
+    "translation": "Blätter und Wurzeln, so lange gezogen, bis das Wasser grün und bitter wird. Das Rückgrat heilender Gebräue."
+  },
+  "$AA_Recipe_beast_tallow": {
+    "english": "Beast Tallow",
+    "translation": "Tiertalg"
+  },
+  "$AA_Recipe_beast_tallow_Desc": {
+    "english": "Animal fat rendered over embers with a little ash. Binds strong ingredients and carries them into the blood.",
+    "translation": "Tierfett, über Glut mit etwas Asche ausgelassen. Bindet starke Zutaten und trägt sie ins Blut."
+  },
+  "$AA_Recipe_fungal_paste": {
+    "english": "Fungal Paste",
+    "translation": "Pilzpaste"
+  },
+  "$AA_Recipe_fungal_paste_Desc": {
+    "english": "Mushrooms ground with salt into a pale, cold paste. Draws out the mind's virtues - and its poisons.",
+    "translation": "Pilze, mit Salz zu einer blassen, kalten Paste zerrieben. Bringt die Tugenden des Geistes hervor - und seine Gifte."
+  },
+  "$AA_Recipe_floral_tincture": {
+    "english": "Floral Tincture",
+    "translation": "Blütentinktur"
+  },
+  "$AA_Recipe_floral_tincture_Desc": {
+    "english": "Blossoms macerated in a clear solvent. Light, fragrant and quick to carry an effect to the senses.",
+    "translation": "Blüten, in einem klaren Lösungsmittel eingelegt. Leicht, duftend und schnell darin, einen Effekt zu den Sinnen zu tragen."
+  },
+  "$AA_Recipe_concentrated_venom": {
+    "english": "Concentrated Venom",
+    "translation": "Konzentriertes Gift"
+  },
+  "$AA_Recipe_concentrated_venom_Desc": {
+    "english": "Venom glands and spores reduced in a solvent until a single drop is enough. Handle with gloves.",
+    "translation": "Giftdrüsen und Sporen, in einem Lösungsmittel eingekocht, bis ein einziger Tropfen genügt. Nur mit Handschuhen anfassen."
+  },
+  "$AA_Recipe_spirit_essence": {
+    "english": "Spirit Essence",
+    "translation": "Geisteressenz"
+  },
+  "$AA_Recipe_spirit_essence_Desc": {
+    "english": "A shimmering liquid that clings to the glass. Carries the virtues of other ingredients across.",
+    "translation": "Eine schimmernde Flüssigkeit, die am Glas haftet. Trägt die Tugenden anderer Zutaten hinüber."
+  },
+  "$AA_Recipe_spirit_essence_Hint1": {
+    "english": "Bind a Spirit Essence with Philosopher's Salt...",
+    "translation": "Binde eine Geisteressenz mit Philosophensalz..."
+  },
+  "$AA_Recipe_spirit_essence_Hint2": {
+    "english": "A flawless Spirit Essence, joined with an extract and a tincture, might yield the fifth essence...",
+    "translation": "Eine makellose Geisteressenz, vereint mit einem Extrakt und einer Tinktur, könnte die fünfte Essenz hervorbringen..."
+  },
+  "$AA_Recipe_philosopher_salt": {
+    "english": "Philosopher's Salt",
+    "translation": "Philosophensalz"
+  },
+  "$AA_Recipe_philosopher_salt_Desc": {
+    "english": "Salt that remembers every element it has touched. Prized as a catalyst.",
+    "translation": "Salz, das sich an jedes Element erinnert, das es berührt hat. Als Katalysator hoch geschätzt."
+  },
+  "$AA_Recipe_aether_crystal": {
+    "english": "Aether Crystal",
+    "translation": "Ätherkristall"
+  },
+  "$AA_Recipe_aether_crystal_Desc": {
+    "english": "A fragment of solidified Magicka. As a catalyst, it lets the Judgement Ring sing.",
+    "translation": "Ein Splitter erstarrter Magicka. Als Katalysator bringt er den Urteilsring zum Singen."
+  },
+  "$AA_Recipe_quintessence": {
+    "english": "Quintessence",
+    "translation": "Quintessenz"
+  },
+  "$AA_Recipe_quintessence_Desc": {
+    "english": "The fifth essence: every virtue of a brew drawn together into one shining drop.",
+    "translation": "Die fünfte Essenz: Alle Tugenden eines Gebräus, vereint in einem leuchtenden Tropfen."
+  },
+  "$AA_Recipe_healing_salve": {
+    "english": "Healing Salve",
+    "translation": "Heilsalbe"
+  },
+  "$AA_Recipe_healing_salve_Desc": {
+    "english": "Every alchemist's first lesson. Herbs steeped in distilled water.",
+    "translation": "Die erste Lektion jedes Alchemisten. Kräuter, in destilliertem Wasser gezogen."
+  },
+  "$AA_Recipe_healing_salve_Hint1": {
+    "english": "Brew a Healing Salve with the chiming root that grows near water...",
+    "translation": "Braue eine Heilsalbe mit der klingenden Wurzel, die nahe am Wasser wächst..."
+  },
+  "$AA_Recipe_healing_salve_Hint2": {
+    "english": "Salt in a Healing Salve does more than sting a wound...",
+    "translation": "Salz in einer Heilsalbe tut mehr, als nur in der Wunde zu brennen..."
+  },
+  "$AA_Recipe_mana_tonic": {
+    "english": "Mana Tonic",
+    "translation": "Manatonikum"
+  },
+  "$AA_Recipe_mana_tonic_Desc": {
+    "english": "A cool, bitter tonic favoured by the College of Winterhold.",
+    "translation": "Ein kühles, bitteres Tonikum, beliebt an der Akademie von Winterfeste."
+  },
+  "$AA_Recipe_mana_tonic_Hint1": {
+    "english": "A Mana Tonic brewed with something from Oblivion could sharpen the mind...",
+    "translation": "Ein Manatonikum, gebraut mit etwas aus dem Reich des Vergessens, könnte den Geist schärfen..."
+  },
+  "$AA_Recipe_mana_tonic_Hint2": {
+    "english": "Sweeten a Mana Tonic with fruit and see whose tongue it loosens...",
+    "translation": "Süße ein Manatonikum mit Früchten und sieh, wessen Zunge es löst..."
+  },
+  "$AA_Recipe_mana_tonic_Hint3": {
+    "english": "Grind the mushrooms of a fine Mana Tonic with salt instead of steeping them...",
+    "translation": "Zerreibe die Pilze eines guten Manatonikums mit Salz, statt sie ziehen zu lassen..."
+  },
+  "$AA_Recipe_stamina_draught": {
+    "english": "Stamina Draught",
+    "translation": "Ausdauertrunk"
+  },
+  "$AA_Recipe_stamina_draught_Desc": {
+    "english": "A hearty draught for long marches and longer fights.",
+    "translation": "Ein kräftiger Trunk für lange Märsche und noch längere Kämpfe."
+  },
+  "$AA_Recipe_stamina_draught_Hint1": {
+    "english": "Thicken a Stamina Draught with Alchemist's Ash...",
+    "translation": "Dicke einen Ausdauertrunk mit Alchemistenasche an..."
+  },
+  "$AA_Recipe_stamina_draught_Hint2": {
+    "english": "A Stamina Draught brewed with something from the river might let you breathe like one...",
+    "translation": "Ein Ausdauertrunk, gebraut mit etwas aus dem Fluss, könnte dich atmen lassen wie einer..."
+  },
+  "$AA_Recipe_stamina_draught_Hint3": {
+    "english": "A good Stamina Draught leaves fat floating on top. Rendered with ash, it could bind other brews...",
+    "translation": "Auf einem guten Ausdauertrunk schwimmt Fett. Mit Asche ausgelassen, könnte es andere Gebräue binden..."
+  },
+  "$AA_Recipe_mariners_draught": {
+    "english": "Mariner's Draught",
+    "translation": "Seemannstrunk"
+  },
+  "$AA_Recipe_mariners_draught_Desc": {
+    "english": "Sailors swear by it: a briny draught that lets the lungs forget they need air.",
+    "translation": "Seeleute schwören darauf: ein salziger Trunk, der die Lunge vergessen lässt, dass sie Luft braucht."
+  },
+  "$AA_Recipe_purifying_draught": {
+    "english": "Purifying Draught",
+    "translation": "Läuterungstrunk"
+  },
+  "$AA_Recipe_purifying_draught_Desc": {
+    "english": "Salted herb water, boiled twice. Plain, bitter and reliable against sickness.",
+    "translation": "Gesalzenes Kräuterwasser, zweimal aufgekocht. Schlicht, bitter und zuverlässig gegen Krankheit."
+  },
+  "$AA_Recipe_couriers_tonic": {
+    "english": "Courier's Tonic",
+    "translation": "Botentonikum"
+  },
+  "$AA_Recipe_couriers_tonic_Desc": {
+    "english": "Fruit-sweet and quick to act. Couriers drink it before the long road between holds.",
+    "translation": "Fruchtig süß und schnell wirksam. Boten trinken es vor dem langen Weg zwischen den Fürstentümern."
+  },
+  "$AA_Recipe_bards_honeywine": {
+    "english": "Bard's Honeywine",
+    "translation": "Barden-Honigwein"
+  },
+  "$AA_Recipe_bards_honeywine_Desc": {
+    "english": "Mulled fruit and blossoms. Loosens the tongue and charms the listener.",
+    "translation": "Gewürzte Früchte und Blüten. Löst die Zunge und betört den Zuhörer."
+  },
+  "$AA_Recipe_hunters_draught": {
+    "english": "Hunter's Draught",
+    "translation": "Jägertrunk"
+  },
+  "$AA_Recipe_hunters_draught_Desc": {
+    "english": "Brewed in the field from what the hunt provides. Sharpens the eye and quiets the step.",
+    "translation": "Im Feld aus der Jagdbeute gebraut. Schärft den Blick und dämpft den Schritt."
+  },
+  "$AA_Recipe_elemental_ward": {
+    "english": "Elemental Ward",
+    "translation": "Elementarschutz"
+  },
+  "$AA_Recipe_elemental_ward_Desc": {
+    "english": "Coats the skin against fire, frost and lightning. Which, depends on the elements you feed it.",
+    "translation": "Überzieht die Haut gegen Feuer, Frost und Blitz. Wogegen, hängt von den Elementen ab, mit denen du ihn fütterst."
+  },
+  "$AA_Recipe_elemental_ward_Hint1": {
+    "english": "Invert an Elemental Ward with something Daedric...",
+    "translation": "Kehre einen Elementarschutz mit etwas Daedrischem um..."
+  },
+  "$AA_Recipe_elemental_ward_Hint2": {
+    "english": "An Elemental Ward made with the hide of a monster could stand against dragonfire...",
+    "translation": "Ein Elementarschutz aus der Haut eines Monsters könnte Drachenfeuer standhalten..."
+  },
+  "$AA_Recipe_shadow_draught": {
+    "english": "Shadow Draught",
+    "translation": "Schattentrunk"
+  },
+  "$AA_Recipe_shadow_draught_Desc": {
+    "english": "Thieves' Guild favourite. Smells of nothing at all, which is the point.",
+    "translation": "Der Liebling der Diebesgilde. Riecht nach gar nichts, und genau darum geht es."
+  },
+  "$AA_Recipe_shadow_draught_Hint1": {
+    "english": "A Shadow Draught thinned with Spirit Essence might hide more than your footsteps...",
+    "translation": "Ein Schattentrunk, mit Geisteressenz verdünnt, könnte mehr verbergen als deine Schritte..."
+  },
+  "$AA_Recipe_warriors_brew": {
+    "english": "Warrior's Brew",
+    "translation": "Kriegerbräu"
+  },
+  "$AA_Recipe_warriors_brew_Desc": {
+    "english": "Sharpens the eye and steadies the arm. Companions swear by it.",
+    "translation": "Schärft den Blick und festigt den Arm. Die Gefährten schwören darauf."
+  },
+  "$AA_Recipe_warriors_brew_Hint1": {
+    "english": "A Warrior's Brew made with monster hide might toughen the skin instead of the arm...",
+    "translation": "Ein Kriegerbräu aus Monsterhaut könnte statt des Arms die Haut abhärten..."
+  },
+  "$AA_Recipe_artisans_draught": {
+    "english": "Artisan's Draught",
+    "translation": "Handwerkertrunk"
+  },
+  "$AA_Recipe_artisans_draught_Desc": {
+    "english": "For the smith, the enchanter and the merchant. Steady hands, sharp eyes, silver tongue.",
+    "translation": "Für Schmied, Verzauberer und Händler. Ruhige Hände, scharfe Augen, silberne Zunge."
+  },
+  "$AA_Recipe_ironhide_tonic": {
+    "english": "Ironhide Tonic",
+    "translation": "Eisenhaut-Tonikum"
+  },
+  "$AA_Recipe_ironhide_tonic_Desc": {
+    "english": "Ground stone and monster hide bound with ash. Heavy on the tongue, heavier on the skin.",
+    "translation": "Gemahlener Stein und Monsterhaut, mit Asche gebunden. Schwer auf der Zunge, schwerer noch auf der Haut."
+  },
+  "$AA_Recipe_conjurers_ink": {
+    "english": "Conjurer's Ink",
+    "translation": "Beschwörertinte"
+  },
+  "$AA_Recipe_conjurers_ink_Desc": {
+    "english": "Bone black dissolved in spirit water. Drawn on the palm, it steadies binding and shaping spells.",
+    "translation": "Knochenschwarz, in Geisterwasser gelöst. Auf die Handfläche gezeichnet, festigt es Beschwörungs- und Veränderungszauber."
+  },
+  "$AA_Recipe_scholars_tea": {
+    "english": "Scholar's Tea",
+    "translation": "Gelehrtentee"
+  },
+  "$AA_Recipe_scholars_tea_Desc": {
+    "english": "Steeped slowly; drunk while the candle burns low over a spell tome.",
+    "translation": "Langsam gezogen; getrunken, während die Kerze über einem Zauberbuch herunterbrennt."
+  },
+  "$AA_Recipe_battlemage_draught": {
+    "english": "Battlemage's Draught",
+    "translation": "Kampfmagiertrunk"
+  },
+  "$AA_Recipe_battlemage_draught_Desc": {
+    "english": "For those who fight with fire in one hand and a ward in the other.",
+    "translation": "Für jene, die mit Feuer in der einen und einem Schutzzauber in der anderen Hand kämpfen."
+  },
+  "$AA_Recipe_panacea": {
+    "english": "Panacea",
+    "translation": "Allheilmittel"
+  },
+  "$AA_Recipe_panacea_Desc": {
+    "english": "Cures what ails you, whatever it is. Mostly.",
+    "translation": "Heilt, was dir fehlt, was auch immer es ist. Meistens."
+  },
+  "$AA_Recipe_elixir_of_vitality": {
+    "english": "Elixir of Vitality",
+    "translation": "Elixier der Lebenskraft"
+  },
+  "$AA_Recipe_elixir_of_vitality_Desc": {
+    "english": "Brewed around a single chiming root. Mends wounds that should have been fatal.",
+    "translation": "Um eine einzige klingende Wurzel gebraut. Heilt Wunden, die tödlich hätten sein sollen."
+  },
+  "$AA_Recipe_elixir_of_vitality_Hint1": {
+    "english": "Crown an Elixir of Vitality with an Aether Crystal...",
+    "translation": "Kröne ein Elixier der Lebenskraft mit einem Ätherkristall..."
+  },
+  "$AA_Recipe_dragonblood_tonic": {
+    "english": "Dragonblood Tonic",
+    "translation": "Drachenblut-Tonikum"
+  },
+  "$AA_Recipe_dragonblood_tonic_Desc": {
+    "english": "The drink of those who hunt dragons. It burns going down, leaves you unafraid of fire and frost, and the Voice returns to you sooner.",
+    "translation": "Der Trank derer, die Drachen jagen. Er brennt beim Schlucken, nimmt dir die Furcht vor Feuer und Frost, und die Stimme kehrt schneller zu dir zurück."
+  },
+  "$AA_Recipe_ghostwalk_elixir": {
+    "english": "Ghostwalk Elixir",
+    "translation": "Geisterwandel-Elixier"
+  },
+  "$AA_Recipe_ghostwalk_elixir_Desc": {
+    "english": "The drinker thins like mist and steps halfway out of the world: unseen, unheard, untouchable. Thieves pay a fortune for a single vial.",
+    "translation": "Der Trinkende verdünnt sich wie Nebel und tritt halb aus der Welt: ungesehen, ungehört, unberührbar. Diebe zahlen ein Vermögen für ein einziges Fläschchen."
+  },
+  "$AA_Recipe_titans_draught": {
+    "english": "Titan's Draught",
+    "translation": "Titanentrunk"
+  },
+  "$AA_Recipe_titans_draught_Desc": {
+    "english": "Brewed around a giant's toe or a mammoth's tusk. Every burden feels like a feather, every blow lands like a hammer, and the skin turns hard as bark.",
+    "translation": "Um einen Riesenzeh oder einen Mammutstoßzahn gebraut. Jede Last fühlt sich an wie eine Feder, jeder Hieb trifft wie ein Hammer, und die Haut wird hart wie Rinde."
+  },
+  "$AA_Recipe_grand_elixir": {
+    "english": "Grand Elixir",
+    "translation": "Großes Elixier"
+  },
+  "$AA_Recipe_grand_elixir_Desc": {
+    "english": "The masterwork of an Atelier. Built upon another potion, refined until it glows.",
+    "translation": "Das Meisterwerk eines Ateliers. Auf einem anderen Trank aufgebaut und verfeinert, bis es leuchtet."
+  },
+  "$AA_Recipe_viper_venom": {
+    "english": "Viper Venom",
+    "translation": "Vipergift"
+  },
+  "$AA_Recipe_viper_venom_Desc": {
+    "english": "A simple, honest poison. Coat a blade and strike first.",
+    "translation": "Ein einfaches, ehrliches Gift. Bestreiche eine Klinge und schlage zuerst zu."
+  },
+  "$AA_Recipe_viper_venom_Hint1": {
+    "english": "A Viper Venom made with parts of a monster could stop a foe dead...",
+    "translation": "Ein Vipergift aus Monsterteilen könnte einen Feind auf der Stelle erstarren lassen..."
+  },
+  "$AA_Recipe_viper_venom_Hint2": {
+    "english": "A Viper Venom brewed with something spectral might poison the mind instead...",
+    "translation": "Ein Vipergift, mit etwas Geisterhaftem gebraut, könnte stattdessen den Geist vergiften..."
+  },
+  "$AA_Recipe_viper_venom_Hint3": {
+    "english": "Grind old remains into a Viper Venom to weigh the victim down...",
+    "translation": "Zerreibe alte Überreste in ein Vipergift, um das Opfer niederzudrücken..."
+  },
+  "$AA_Recipe_viper_venom_Hint4": {
+    "english": "Reduce a strong Viper Venom in a solvent and it will keep its bite in a single drop...",
+    "translation": "Koche ein starkes Vipergift in einem Lösungsmittel ein, und es behält seinen Biss in einem einzigen Tropfen..."
+  },
+  "$AA_Recipe_leaden_draught": {
+    "english": "Leaden Draught",
+    "translation": "Bleierner Trunk"
+  },
+  "$AA_Recipe_leaden_draught_Desc": {
+    "english": "Makes the limbs heavy and the breath short. A favourite of bandits who prefer their marks slow.",
+    "translation": "Macht die Glieder schwer und den Atem kurz. Beliebt bei Banditen, die ihre Opfer gern langsam haben."
+  },
+  "$AA_Recipe_leaden_draught_Hint1": {
+    "english": "A Leaden Draught of quality 50 or more might be left to rot into something crueller...",
+    "translation": "Ein Bleierner Trunk ab Qualität 50 könnte, sich selbst überlassen, zu etwas Grausamerem verrotten..."
+  },
+  "$AA_Recipe_cowards_dust": {
+    "english": "Coward's Dust",
+    "translation": "Feiglingsstaub"
+  },
+  "$AA_Recipe_cowards_dust_Desc": {
+    "english": "Grave dust and pressed petals. One breath and the bravest warrior remembers somewhere else to be.",
+    "translation": "Grabstaub und gepresste Blüten. Ein Atemzug, und dem tapfersten Krieger fällt ein, dass er woanders sein sollte."
+  },
+  "$AA_Recipe_mages_bane": {
+    "english": "Mage's Bane",
+    "translation": "Magierbann"
+  },
+  "$AA_Recipe_mages_bane_Desc": {
+    "english": "Tasteless and odourless. A mage who drinks it reaches for a spell and finds nothing there.",
+    "translation": "Geschmack- und geruchlos. Ein Magier, der es trinkt, greift nach einem Zauber und findet nichts."
+  },
+  "$AA_Recipe_hexing_oil": {
+    "english": "Hexing Oil",
+    "translation": "Fluchöl"
+  },
+  "$AA_Recipe_hexing_oil_Desc": {
+    "english": "Strips away a target's protections. Pair it with your favourite spell.",
+    "translation": "Nimmt einem Ziel seinen Schutz. Kombiniere es mit deinem Lieblingszauber."
+  },
+  "$AA_Recipe_lingering_rot": {
+    "english": "Lingering Rot",
+    "translation": "Schleichende Fäulnis"
+  },
+  "$AA_Recipe_lingering_rot_Desc": {
+    "english": "Fermented in the dark for weeks. It doesn't kill quickly, and that is the point.",
+    "translation": "Wochenlang im Dunkeln gegoren. Es tötet nicht schnell, und genau darum geht es."
+  },
+  "$AA_Recipe_draught_of_madness": {
+    "english": "Draught of Madness",
+    "translation": "Trunk des Wahnsinns"
+  },
+  "$AA_Recipe_draught_of_madness_Desc": {
+    "english": "Whoever drinks - or bleeds - it sees enemies everywhere. Or monsters.",
+    "translation": "Wer ihn trinkt - oder an ihm blutet - sieht überall Feinde. Oder Monster."
+  },
+  "$AA_Recipe_draught_of_madness_Hint1": {
+    "english": "Dry a Draught of Madness with grave dust and the rage turns to terror...",
+    "translation": "Trockne einen Trunk des Wahnsinns mit Grabstaub, und die Raserei wird zu Entsetzen..."
+  },
+  "$AA_Recipe_paralytic_toxin": {
+    "english": "Paralytic Toxin",
+    "translation": "Lähmungsgift"
+  },
+  "$AA_Recipe_paralytic_toxin_Desc": {
+    "english": "Locks every muscle. Short, but long enough.",
+    "translation": "Lässt jeden Muskel erstarren. Kurz, aber lang genug."
+  },
+  "$AA_Recipe_deathbell_draught": {
+    "english": "Deathbell Draught",
+    "translation": "Todesglockentrunk"
+  },
+  "$AA_Recipe_deathbell_draught_Desc": {
+    "english": "The last poison an alchemist learns, and the last thing its victim tastes.",
+    "translation": "Das letzte Gift, das ein Alchemist lernt, und das Letzte, was sein Opfer schmeckt."
+  },
+  "$AA_Line_embers": {
+    "english": "Embers",
+    "translation": "Glut"
+  },
+  "$AA_Line_charge": {
+    "english": "Charge",
+    "translation": "Ladung"
+  },
+  "$AA_Line_smoke": {
+    "english": "Smoke",
+    "translation": "Rauch"
+  },
+  "$AA_Line_cold_cinders": {
+    "english": "Cold Cinders",
+    "translation": "Kalte Asche"
+  },
+  "$AA_Line_clarity": {
+    "english": "Clarity",
+    "translation": "Klarheit"
+  },
+  "$AA_Line_flow": {
+    "english": "Flow",
+    "translation": "Fluss"
+  },
+  "$AA_Line_warm_spring": {
+    "english": "Warm Spring",
+    "translation": "Warme Quelle"
+  },
+  "$AA_Line_ionized": {
+    "english": "Ionized",
+    "translation": "Ionisiert"
+  },
+  "$AA_Line_potency": {
+    "english": "Potency",
+    "translation": "Wirkkraft"
+  },
+  "$AA_Line_freshness": {
+    "english": "Freshness",
+    "translation": "Frische"
+  },
+  "$AA_Line_dew": {
+    "english": "Dew",
+    "translation": "Tau"
+  },
+  "$AA_Line_vigor": {
+    "english": "Vigor",
+    "translation": "Tatkraft"
+  },
+  "$AA_Line_render": {
+    "english": "Render",
+    "translation": "Auslassen"
+  },
+  "$AA_Line_grip": {
+    "english": "Grip",
+    "translation": "Griff"
+  },
+  "$AA_Line_musk": {
+    "english": "Musk",
+    "translation": "Moschus"
+  },
+  "$AA_Line_congeal": {
+    "english": "Congeal",
+    "translation": "Gerinnen"
+  },
+  "$AA_Line_spore": {
+    "english": "Spore",
+    "translation": "Spore"
+  },
+  "$AA_Line_ferment": {
+    "english": "Ferment",
+    "translation": "Gärung"
+  },
+  "$AA_Line_mycelium": {
+    "english": "Mycelium",
+    "translation": "Myzel"
+  },
+  "$AA_Line_rot_heat": {
+    "english": "Rot Heat",
+    "translation": "Fäulniswärme"
+  },
+  "$AA_Line_bouquet": {
+    "english": "Bouquet",
+    "translation": "Bukett"
+  },
+  "$AA_Line_nectar": {
+    "english": "Nectar",
+    "translation": "Nektar"
+  },
+  "$AA_Line_pollen_charge": {
+    "english": "Pollen Charge",
+    "translation": "Pollenladung"
+  },
+  "$AA_Line_bite": {
+    "english": "Bite",
+    "translation": "Biss"
+  },
+  "$AA_Line_numbing": {
+    "english": "Numbing",
+    "translation": "Betäubung"
+  },
+  "$AA_Line_chill": {
+    "english": "Chill",
+    "translation": "Kälte"
+  },
+  "$AA_Line_miasma": {
+    "english": "Miasma",
+    "translation": "Miasma"
+  },
+  "$AA_Line_aether": {
+    "english": "Aether",
+    "translation": "Äther"
+  },
+  "$AA_Line_stillness": {
+    "english": "Stillness",
+    "translation": "Stille"
+  },
+  "$AA_Line_will_o_wisp": {
+    "english": "Will-o'-Wisp",
+    "translation": "Irrlicht"
+  },
+  "$AA_Line_static": {
+    "english": "Static",
+    "translation": "Statik"
+  },
+  "$AA_Line_fire_facet": {
+    "english": "Fire Facet",
+    "translation": "Feuerfacette"
+  },
+  "$AA_Line_ice_facet": {
+    "english": "Ice Facet",
+    "translation": "Eisfacette"
+  },
+  "$AA_Line_lightning_facet": {
+    "english": "Lightning Facet",
+    "translation": "Blitzfacette"
+  },
+  "$AA_Line_wind_facet": {
+    "english": "Wind Facet",
+    "translation": "Windfacette"
+  },
+  "$AA_Line_radiance": {
+    "english": "Radiance",
+    "translation": "Strahlen"
+  },
+  "$AA_Line_frost_lattice": {
+    "english": "Frost Lattice",
+    "translation": "Frostgitter"
+  },
+  "$AA_Line_thunder_core": {
+    "english": "Thunder Core",
+    "translation": "Donnerkern"
+  },
+  "$AA_Line_resonance": {
+    "english": "Resonance",
+    "translation": "Resonanz"
+  },
+  "$AA_Line_bloom": {
+    "english": "Bloom",
+    "translation": "Blüte"
+  },
+  "$AA_Line_depth": {
+    "english": "Depth",
+    "translation": "Tiefe"
+  },
+  "$AA_Line_spark": {
+    "english": "Spark",
+    "translation": "Funke"
+  },
+  "$AA_Line_unity": {
+    "english": "Unity",
+    "translation": "Einheit"
+  },
+  "$AA_Line_mending": {
+    "english": "Mending",
+    "translation": "Heilung"
+  },
+  "$AA_Line_second_wind": {
+    "english": "Second Wind",
+    "translation": "Zweiter Atem"
+  },
+  "$AA_Line_warmth": {
+    "english": "Warmth",
+    "translation": "Wärme"
+  },
+  "$AA_Line_wellspring": {
+    "english": "Wellspring",
+    "translation": "Urquell"
+  },
+  "$AA_Line_current": {
+    "english": "Current",
+    "translation": "Strömung"
+  },
+  "$AA_Line_endurance": {
+    "english": "Endurance",
+    "translation": "Durchhaltevermögen"
+  },
+  "$AA_Line_pack_mule": {
+    "english": "Pack Mule",
+    "translation": "Packesel"
+  },
+  "$AA_Line_gills": {
+    "english": "Gills",
+    "translation": "Kiemen"
+  },
+  "$AA_Line_cold_current": {
+    "english": "Cold Current",
+    "translation": "Kalte Strömung"
+  },
+  "$AA_Line_long_strokes": {
+    "english": "Long Strokes",
+    "translation": "Lange Züge"
+  },
+  "$AA_Line_cleanse": {
+    "english": "Cleanse",
+    "translation": "Reinigung"
+  },
+  "$AA_Line_balm": {
+    "english": "Balm",
+    "translation": "Balsam"
+  },
+  "$AA_Line_clear_brew": {
+    "english": "Clear Brew",
+    "translation": "Klarer Sud"
+  },
+  "$AA_Line_stride": {
+    "english": "Stride",
+    "translation": "Schritt"
+  },
+  "$AA_Line_light_load": {
+    "english": "Light Load",
+    "translation": "Leichte Last"
+  },
+  "$AA_Line_steady_pace": {
+    "english": "Steady Pace",
+    "translation": "Stetiger Gang"
+  },
+  "$AA_Line_silver_tongue": {
+    "english": "Silver Tongue",
+    "translation": "Silberzunge"
+  },
+  "$AA_Line_captivate": {
+    "english": "Captivate",
+    "translation": "Betören"
+  },
+  "$AA_Line_sweet_rest": {
+    "english": "Sweet Rest",
+    "translation": "Süße Ruhe"
+  },
+  "$AA_Line_eagle_eye": {
+    "english": "Eagle Eye",
+    "translation": "Adlerauge"
+  },
+  "$AA_Line_stalker": {
+    "english": "Stalker",
+    "translation": "Pirscher"
+  },
+  "$AA_Line_hide_and_leather": {
+    "english": "Hide and Leather",
+    "translation": "Fell und Leder"
+  },
+  "$AA_Line_hearth": {
+    "english": "Hearth",
+    "translation": "Herd"
+  },
+  "$AA_Line_hoarfrost": {
+    "english": "Hoarfrost",
+    "translation": "Raureif"
+  },
+  "$AA_Line_grounding": {
+    "english": "Grounding",
+    "translation": "Erdung"
+  },
+  "$AA_Line_warding": {
+    "english": "Warding",
+    "translation": "Abwehr"
+  },
+  "$AA_Line_hush": {
+    "english": "Hush",
+    "translation": "Stille Sohlen"
+  },
+  "$AA_Line_muffle": {
+    "english": "Muffle",
+    "translation": "Dämpfen"
+  },
+  "$AA_Line_nimble_fingers": {
+    "english": "Nimble Fingers",
+    "translation": "Flinke Finger"
+  },
+  "$AA_Line_light_fingers": {
+    "english": "Light Fingers",
+    "translation": "Lange Finger"
+  },
+  "$AA_Line_blade": {
+    "english": "Blade",
+    "translation": "Klinge"
+  },
+  "$AA_Line_might": {
+    "english": "Might",
+    "translation": "Wucht"
+  },
+  "$AA_Line_aim": {
+    "english": "Aim",
+    "translation": "Zielen"
+  },
+  "$AA_Line_guard": {
+    "english": "Guard",
+    "translation": "Deckung"
+  },
+  "$AA_Line_forge": {
+    "english": "Forge",
+    "translation": "Schmiede"
+  },
+  "$AA_Line_rune": {
+    "english": "Rune",
+    "translation": "Rune"
+  },
+  "$AA_Line_haggle": {
+    "english": "Haggle",
+    "translation": "Feilschen"
+  },
+  "$AA_Line_lightfoot": {
+    "english": "Lightfoot",
+    "translation": "Leichtfuß"
+  },
+  "$AA_Line_ironhide": {
+    "english": "Ironhide",
+    "translation": "Eisenhaut"
+  },
+  "$AA_Line_bulwark": {
+    "english": "Bulwark",
+    "translation": "Bollwerk"
+  },
+  "$AA_Line_bedrock": {
+    "english": "Bedrock",
+    "translation": "Grundgestein"
+  },
+  "$AA_Line_grounded": {
+    "english": "Grounded",
+    "translation": "Geerdet"
+  },
+  "$AA_Line_binding": {
+    "english": "Binding",
+    "translation": "Bindung"
+  },
+  "$AA_Line_shaping": {
+    "english": "Shaping",
+    "translation": "Formung"
+  },
+  "$AA_Line_ward_lattice": {
+    "english": "Ward Lattice",
+    "translation": "Schutzgitter"
+  },
+  "$AA_Line_fine_ink": {
+    "english": "Fine Ink",
+    "translation": "Feine Tinte"
+  },
+  "$AA_Line_flame_script": {
+    "english": "Flame Script",
+    "translation": "Flammenschrift"
+  },
+  "$AA_Line_mending_hymn": {
+    "english": "Mending Hymn",
+    "translation": "Heilende Hymne"
+  },
+  "$AA_Line_summoners_ink": {
+    "english": "Summoner's Ink",
+    "translation": "Beschwörertinte"
+  },
+  "$AA_Line_glamour": {
+    "english": "Glamour",
+    "translation": "Blendwerk"
+  },
+  "$AA_Line_firebrand": {
+    "english": "Firebrand",
+    "translation": "Feuerbrand"
+  },
+  "$AA_Line_deep_well": {
+    "english": "Deep Well",
+    "translation": "Tiefer Brunnen"
+  },
+  "$AA_Line_surge": {
+    "english": "Surge",
+    "translation": "Woge"
+  },
+  "$AA_Line_spellward": {
+    "english": "Spellward",
+    "translation": "Zauberschutz"
+  },
+  "$AA_Line_purge": {
+    "english": "Purge",
+    "translation": "Austreibung"
+  },
+  "$AA_Line_body": {
+    "english": "Body",
+    "translation": "Körper"
+  },
+  "$AA_Line_breath": {
+    "english": "Breath",
+    "translation": "Atem"
+  },
+  "$AA_Line_mind": {
+    "english": "Mind",
+    "translation": "Geist"
+  },
+  "$AA_Line_life": {
+    "english": "Life",
+    "translation": "Leben"
+  },
+  "$AA_Line_fortitude": {
+    "english": "Fortitude",
+    "translation": "Standhaftigkeit"
+  },
+  "$AA_Line_renewal": {
+    "english": "Renewal",
+    "translation": "Erneuerung"
+  },
+  "$AA_Line_abundance": {
+    "english": "Abundance",
+    "translation": "Fülle"
+  },
+  "$AA_Line_scales": {
+    "english": "Scales",
+    "translation": "Schuppen"
+  },
+  "$AA_Line_hearthblood": {
+    "english": "Hearthblood",
+    "translation": "Herdblut"
+  },
+  "$AA_Line_thuum": {
+    "english": "Thu'um",
+    "translation": "Thu'um"
+  },
+  "$AA_Line_heart": {
+    "english": "Heart",
+    "translation": "Herz"
+  },
+  "$AA_Line_unseen": {
+    "english": "Unseen",
+    "translation": "Ungesehen"
+  },
+  "$AA_Line_between_worlds": {
+    "english": "Between Worlds",
+    "translation": "Zwischen den Welten"
+  },
+  "$AA_Line_silent_step": {
+    "english": "Silent Step",
+    "translation": "Lautloser Schritt"
+  },
+  "$AA_Line_phantasm": {
+    "english": "Phantasm",
+    "translation": "Trugbild"
+  },
+  "$AA_Line_titans_back": {
+    "english": "Titan's Back",
+    "translation": "Titanenrücken"
+  },
+  "$AA_Line_titans_arm": {
+    "english": "Titan's Arm",
+    "translation": "Titanenarm"
+  },
+  "$AA_Line_titans_hide": {
+    "english": "Titan's Hide",
+    "translation": "Titanenhaut"
+  },
+  "$AA_Line_second_breath": {
+    "english": "Second Breath",
+    "translation": "Zweiter Hauch"
+  },
+  "$AA_Line_sun": {
+    "english": "Sun",
+    "translation": "Sonne"
+  },
+  "$AA_Line_moon": {
+    "english": "Moon",
+    "translation": "Mond"
+  },
+  "$AA_Line_storm": {
+    "english": "Storm",
+    "translation": "Sturm"
+  },
+  "$AA_Line_sky": {
+    "english": "Sky",
+    "translation": "Himmel"
+  },
+  "$AA_Line_fang": {
+    "english": "Fang",
+    "translation": "Fangzahn"
+  },
+  "$AA_Line_lethargy": {
+    "english": "Lethargy",
+    "translation": "Lethargie"
+  },
+  "$AA_Line_hex": {
+    "english": "Hex",
+    "translation": "Fluch"
+  },
+  "$AA_Line_weariness": {
+    "english": "Weariness",
+    "translation": "Erschöpfung"
+  },
+  "$AA_Line_torpor": {
+    "english": "Torpor",
+    "translation": "Starre"
+  },
+  "$AA_Line_lead_limbs": {
+    "english": "Lead Limbs",
+    "translation": "Bleierne Glieder"
+  },
+  "$AA_Line_sapping": {
+    "english": "Sapping",
+    "translation": "Auszehrung"
+  },
+  "$AA_Line_dread": {
+    "english": "Dread",
+    "translation": "Grauen"
+  },
+  "$AA_Line_shakes": {
+    "english": "Shakes",
+    "translation": "Zittern"
+  },
+  "$AA_Line_drain": {
+    "english": "Drain",
+    "translation": "Entzug"
+  },
+  "$AA_Line_stagnation": {
+    "english": "Stagnation",
+    "translation": "Stockung"
+  },
+  "$AA_Line_ravage": {
+    "english": "Ravage",
+    "translation": "Verheerung"
+  },
+  "$AA_Line_unwarded": {
+    "english": "Unwarded",
+    "translation": "Schutzlos"
+  },
+  "$AA_Line_kindling": {
+    "english": "Kindling",
+    "translation": "Zunder"
+  },
+  "$AA_Line_brittle": {
+    "english": "Brittle",
+    "translation": "Spröde"
+  },
+  "$AA_Line_conductor": {
+    "english": "Conductor",
+    "translation": "Leiter"
+  },
+  "$AA_Line_unravel": {
+    "english": "Unravel",
+    "translation": "Auflösen"
+  },
+  "$AA_Line_rot": {
+    "english": "Rot",
+    "translation": "Fäulnis"
+  },
+  "$AA_Line_mind_rot": {
+    "english": "Mind Rot",
+    "translation": "Geistesfäule"
+  },
+  "$AA_Line_bone_rot": {
+    "english": "Bone Rot",
+    "translation": "Knochenfäule"
+  },
+  "$AA_Line_blight": {
+    "english": "Blight",
+    "translation": "Seuche"
+  },
+  "$AA_Line_rage": {
+    "english": "Rage",
+    "translation": "Raserei"
+  },
+  "$AA_Line_fever": {
+    "english": "Fever",
+    "translation": "Fieber"
+  },
+  "$AA_Line_sting": {
+    "english": "Sting",
+    "translation": "Stich"
+  },
+  "$AA_Line_molasses": {
+    "english": "Molasses",
+    "translation": "Sirup"
+  },
+  "$AA_Line_deathbell": {
+    "english": "Deathbell",
+    "translation": "Todesglocke"
+  },
+  "$AA_Line_marrow": {
+    "english": "Marrow",
+    "translation": "Mark"
+  },
+  "$AA_Line_opening": {
+    "english": "Opening",
+    "translation": "Öffnung"
+  },
+  "$AA_Category_animal_parts": {
+    "english": "Animal Parts",
+    "translation": "Tierteile"
+  },
+  "$AA_Category_aquatic": {
+    "english": "Aquatic",
+    "translation": "Wasserwesen"
+  },
+  "$AA_Category_ash": {
+    "english": "Ash",
+    "translation": "Asche"
+  },
+  "$AA_Category_binder": {
+    "english": "Binder",
+    "translation": "Bindemittel"
+  },
+  "$AA_Category_crystal": {
+    "english": "Crystal",
+    "translation": "Kristall"
+  },
+  "$AA_Category_daedric": {
+    "english": "Daedric",
+    "translation": "Daedrisch"
+  },
+  "$AA_Category_essence": {
+    "english": "Essence",
+    "translation": "Essenz"
+  },
+  "$AA_Category_extract": {
+    "english": "Extract",
+    "translation": "Extrakt"
+  },
+  "$AA_Category_fish": {
+    "english": "Fish",
+    "translation": "Fisch"
+  },
+  "$AA_Category_flowers": {
+    "english": "Flowers",
+    "translation": "Blumen"
+  },
+  "$AA_Category_fruit": {
+    "english": "Fruit",
+    "translation": "Früchte"
+  },
+  "$AA_Category_fungus": {
+    "english": "Fungus",
+    "translation": "Pilze"
+  },
+  "$AA_Category_insects": {
+    "english": "Insects",
+    "translation": "Insekten"
+  },
+  "$AA_Category_minerals": {
+    "english": "Minerals",
+    "translation": "Mineralien"
+  },
+  "$AA_Category_misc": {
+    "english": "Misc",
+    "translation": "Sonstiges"
+  },
+  "$AA_Category_monster_parts": {
+    "english": "Monster Parts",
+    "translation": "Monsterteile"
+  },
+  "$AA_Category_oil": {
+    "english": "Oil",
+    "translation": "Öl"
+  },
+  "$AA_Category_paste": {
+    "english": "Paste",
+    "translation": "Paste"
+  },
+  "$AA_Category_plants": {
+    "english": "Plants",
+    "translation": "Pflanzen"
+  },
+  "$AA_Category_poisons": {
+    "english": "Poisons",
+    "translation": "Gifte"
+  },
+  "$AA_Category_potions": {
+    "english": "Potions",
+    "translation": "Tränke"
+  },
+  "$AA_Category_quintessence": {
+    "english": "Quintessence",
+    "translation": "Quintessenz"
+  },
+  "$AA_Category_remains": {
+    "english": "Remains",
+    "translation": "Überreste"
+  },
+  "$AA_Category_salts": {
+    "english": "Salts",
+    "translation": "Salze"
+  },
+  "$AA_Category_solvent": {
+    "english": "Solvent",
+    "translation": "Lösungsmittel"
+  },
+  "$AA_Category_spirit": {
+    "english": "Spirit",
+    "translation": "Geister"
+  },
+  "$AA_Category_tincture": {
+    "english": "Tincture",
+    "translation": "Tinktur"
+  },
+  "$AA_Category_toxin": {
+    "english": "Toxin",
+    "translation": "Toxin"
+  },
+  "$AA_Category_water": {
+    "english": "Water",
+    "translation": "Wasser"
+  },
+  "$AA_Trait_quality_up": {
+    "english": "Quality Up",
+    "translation": "Qualität hoch"
+  },
+  "$AA_Trait_quality_up_Desc": {
+    "english": "Raises the quality of the product.",
+    "translation": "Steigert die Qualität des Produkts."
+  },
+  "$AA_Trait_quality_up_2": {
+    "english": "Quality Up+",
+    "translation": "Qualität hoch+"
+  },
+  "$AA_Trait_quality_up_2_Desc": {
+    "english": "Greatly raises the quality of the product.",
+    "translation": "Steigert die Qualität des Produkts stark."
+  },
+  "$AA_Trait_quality_up_3": {
+    "english": "Supreme Quality",
+    "translation": "Höchste Qualität"
+  },
+  "$AA_Trait_quality_up_3_Desc": {
+    "english": "The mark of a true master's ingredient.",
+    "translation": "Das Kennzeichen einer Zutat für wahre Meister."
+  },
+  "$AA_Trait_potent": {
+    "english": "Potent",
+    "translation": "Wirksam"
+  },
+  "$AA_Trait_potent_Desc": {
+    "english": "Effects are a little stronger.",
+    "translation": "Effekte sind etwas stärker."
+  },
+  "$AA_Trait_potent_2": {
+    "english": "Potent+",
+    "translation": "Wirksam+"
+  },
+  "$AA_Trait_potent_2_Desc": {
+    "english": "Effects are noticeably stronger.",
+    "translation": "Effekte sind spürbar stärker."
+  },
+  "$AA_Trait_concentrated": {
+    "english": "Concentrated",
+    "translation": "Konzentriert"
+  },
+  "$AA_Trait_concentrated_Desc": {
+    "english": "Distilled to its very essence.",
+    "translation": "Bis auf seine reine Essenz destilliert."
+  },
+  "$AA_Trait_lingering": {
+    "english": "Lingering",
+    "translation": "Anhaltend"
+  },
+  "$AA_Trait_lingering_Desc": {
+    "english": "Effects last longer.",
+    "translation": "Effekte halten länger an."
+  },
+  "$AA_Trait_lingering_2": {
+    "english": "Lingering+",
+    "translation": "Anhaltend+"
+  },
+  "$AA_Trait_lingering_2_Desc": {
+    "english": "Effects last much longer.",
+    "translation": "Effekte halten viel länger an."
+  },
+  "$AA_Trait_everlasting": {
+    "english": "Everlasting",
+    "translation": "Immerwährend"
+  },
+  "$AA_Trait_everlasting_Desc": {
+    "english": "The effect refuses to fade.",
+    "translation": "Der Effekt weigert sich zu verblassen."
+  },
+  "$AA_Trait_precious": {
+    "english": "Precious",
+    "translation": "Kostbar"
+  },
+  "$AA_Trait_precious_Desc": {
+    "english": "Merchants pay more for it.",
+    "translation": "Händler zahlen mehr dafür."
+  },
+  "$AA_Trait_precious_2": {
+    "english": "Precious+",
+    "translation": "Kostbar+"
+  },
+  "$AA_Trait_precious_2_Desc": {
+    "english": "A coveted rarity.",
+    "translation": "Eine begehrte Rarität."
+  },
+  "$AA_Trait_treasure": {
+    "english": "Treasure",
+    "translation": "Schatz"
+  },
+  "$AA_Trait_treasure_Desc": {
+    "english": "Worth a small fortune.",
+    "translation": "Ein kleines Vermögen wert."
+  },
+  "$AA_Trait_light": {
+    "english": "Light",
+    "translation": "Leicht"
+  },
+  "$AA_Trait_light_Desc": {
+    "english": "Weighs less in your pack.",
+    "translation": "Wiegt weniger in deinem Gepäck."
+  },
+  "$AA_Trait_featherweight": {
+    "english": "Featherweight",
+    "translation": "Federleicht"
+  },
+  "$AA_Trait_featherweight_Desc": {
+    "english": "Practically weightless.",
+    "translation": "Praktisch schwerelos."
+  },
+  "$AA_Trait_dense": {
+    "english": "Dense",
+    "translation": "Dicht"
+  },
+  "$AA_Trait_dense_Desc": {
+    "english": "Heavy, but packed with power.",
+    "translation": "Schwer, aber voller Kraft."
+  },
+  "$AA_Trait_steady": {
+    "english": "Steady Hand",
+    "translation": "Ruhige Hand"
+  },
+  "$AA_Trait_steady_Desc": {
+    "english": "Easy to work with: widens the Judgement Ring's hit areas.",
+    "translation": "Leicht zu verarbeiten: verbreitert die Trefferzonen des Urteilsrings."
+  },
+  "$AA_Trait_masters_hand": {
+    "english": "Master's Hand",
+    "translation": "Meisterhand"
+  },
+  "$AA_Trait_masters_hand_Desc": {
+    "english": "Practically mixes itself.",
+    "translation": "Mischt sich praktisch von selbst."
+  },
+  "$AA_Trait_fresh": {
+    "english": "Fresh",
+    "translation": "Frisch"
+  },
+  "$AA_Trait_fresh_Desc": {
+    "english": "Picked at just the right moment.",
+    "translation": "Genau im richtigen Moment gepflückt."
+  },
+  "$AA_Trait_volatile": {
+    "english": "Volatile",
+    "translation": "Flüchtig"
+  },
+  "$AA_Trait_volatile_Desc": {
+    "english": "Strong but short-lived.",
+    "translation": "Stark, aber kurzlebig."
+  },
+  "$AA_Trait_blessed": {
+    "english": "Blessed",
+    "translation": "Gesegnet"
+  },
+  "$AA_Trait_blessed_Desc": {
+    "english": "Touched by the Divines.",
+    "translation": "Von den Göttlichen berührt."
+  },
+  "$AA_Trait_spirit_touched": {
+    "english": "Spirit-Touched",
+    "translation": "Geistberührt"
+  },
+  "$AA_Trait_spirit_touched_Desc": {
+    "english": "Hums faintly with Aetherial energy.",
+    "translation": "Summt leise vor ätherischer Energie."
+  },
+  "$AA_Trait_daedric": {
+    "english": "Daedric Essence",
+    "translation": "Daedrische Essenz"
+  },
+  "$AA_Trait_daedric_Desc": {
+    "english": "Something from Oblivion lingers in it.",
+    "translation": "Etwas aus dem Reich des Vergessens haftet daran."
+  },
+  "$AA_Trait_soothing": {
+    "english": "Soothing",
+    "translation": "Lindernd"
+  },
+  "$AA_Trait_soothing_Desc": {
+    "english": "Gentle on the body. Potions only.",
+    "translation": "Sanft zum Körper. Nur Tränke."
+  },
+  "$AA_Trait_panacea": {
+    "english": "Panacea",
+    "translation": "Allheilmittel"
+  },
+  "$AA_Trait_panacea_Desc": {
+    "english": "Heals body and spirit alike. Potions only.",
+    "translation": "Heilt Körper und Geist gleichermaßen. Nur Tränke."
+  },
+  "$AA_Trait_venomous": {
+    "english": "Venomous",
+    "translation": "Giftig"
+  },
+  "$AA_Trait_venomous_Desc": {
+    "english": "Bites deeper. Poisons only.",
+    "translation": "Beißt tiefer. Nur Gifte."
+  },
+  "$AA_Trait_deadly_venom": {
+    "english": "Deadly Venom",
+    "translation": "Tödliches Gift"
+  },
+  "$AA_Trait_deadly_venom_Desc": {
+    "english": "A single drop fells a mammoth. Poisons only.",
+    "translation": "Ein einziger Tropfen fällt ein Mammut. Nur Gifte."
+  },
+  "$AA_Trait_enduring": {
+    "english": "Enduring Potency",
+    "translation": "Beständige Wirkkraft"
+  },
+  "$AA_Trait_enduring_Desc": {
+    "english": "Strong and long-lasting.",
+    "translation": "Stark und lang anhaltend."
+  },
+  "$AA_Trait_fine_crafted": {
+    "english": "Fine Craftsmanship",
+    "translation": "Feine Handwerkskunst"
+  },
+  "$AA_Trait_fine_crafted_Desc": {
+    "english": "Elegant, light and valuable.",
+    "translation": "Elegant, leicht und wertvoll."
+  },
+  "$AA_Trait_twilight": {
+    "english": "Twilight Essence",
+    "translation": "Zwielicht-Essenz"
+  },
+  "$AA_Trait_twilight_Desc": {
+    "english": "Where Aetherius and Oblivion meet.",
+    "translation": "Wo Aetherius und das Reich des Vergessens sich treffen."
+  },
+  "$AA_Trait_kindled": {
+    "english": "Kindled",
+    "translation": "Entfacht"
+  },
+  "$AA_Trait_kindled_Desc": {
+    "english": "Still warm to the touch. Adds Fire to every synthesis it is used in.",
+    "translation": "Noch warm in der Hand. Fügt jeder Synthese, in der es verwendet wird, Feuer hinzu."
+  },
+  "$AA_Trait_frosted": {
+    "english": "Frosted",
+    "translation": "Bereift"
+  },
+  "$AA_Trait_frosted_Desc": {
+    "english": "Rimed with frost. Adds Ice to every synthesis it is used in.",
+    "translation": "Mit Raureif überzogen. Fügt jeder Synthese, in der es verwendet wird, Eis hinzu."
+  },
+  "$AA_Trait_charged": {
+    "english": "Charged",
+    "translation": "Geladen"
+  },
+  "$AA_Trait_charged_Desc": {
+    "english": "Crackles faintly. Adds Lightning to every synthesis it is used in.",
+    "translation": "Knistert leise. Fügt jeder Synthese, in der es verwendet wird, Blitz hinzu."
+  },
+  "$AA_Trait_windborne": {
+    "english": "Windborne",
+    "translation": "Windgetragen"
+  },
+  "$AA_Trait_windborne_Desc": {
+    "english": "Light as a breath. Adds Wind to every synthesis it is used in.",
+    "translation": "Leicht wie ein Hauch. Fügt jeder Synthese, in der es verwendet wird, Wind hinzu."
+  },
+  "$AA_Trait_steamborn": {
+    "english": "Steamborn",
+    "translation": "Dampfgeboren"
+  },
+  "$AA_Trait_steamborn_Desc": {
+    "english": "Fire and frost in balance.",
+    "translation": "Feuer und Frost im Gleichgewicht."
+  },
+  "$AA_Trait_storm_forged": {
+    "english": "Storm-forged",
+    "translation": "Sturmgeschmiedet"
+  },
+  "$AA_Trait_storm_forged_Desc": {
+    "english": "Struck by lightning in the forge.",
+    "translation": "In der Schmiede vom Blitz getroffen."
+  },
+  "$AA_Trait_rimewind": {
+    "english": "Rimewind",
+    "translation": "Reifwind"
+  },
+  "$AA_Trait_rimewind_Desc": {
+    "english": "Carries the cold of the high peaks.",
+    "translation": "Trägt die Kälte der hohen Gipfel in sich."
+  },
+  "$AA_Trait_thunderhead": {
+    "english": "Thunderhead",
+    "translation": "Gewitterwolke"
+  },
+  "$AA_Trait_thunderhead_Desc": {
+    "english": "The air before a storm.",
+    "translation": "Die Luft vor einem Sturm."
+  },
+  "$AA_Trait_prismatic": {
+    "english": "Prismatic",
+    "translation": "Prismatisch"
+  },
+  "$AA_Trait_prismatic_Desc": {
+    "english": "Every element, perfectly balanced.",
+    "translation": "Alle Elemente in vollkommenem Gleichgewicht."
+  },
+  "$AA_Catalyst_salt_pile_Desc": {
+    "english": "A pinch of salt steadies any mixture. Slightly wider hit areas.",
+    "translation": "Eine Prise Salz beruhigt jede Mischung. Etwas breitere Trefferzonen."
+  },
+  "$AA_Catalyst_fire_salts_Desc": {
+    "english": "Fire +3. The mixture boils fast: the ring spins faster.",
+    "translation": "Feuer +3. Die Mischung kocht schnell: Der Ring dreht sich schneller."
+  },
+  "$AA_Catalyst_frost_salts_Desc": {
+    "english": "Ice +3. Chills the cauldron: the ring spins slower.",
+    "translation": "Eis +3. Kühlt den Kessel: Der Ring dreht sich langsamer."
+  },
+  "$AA_Catalyst_void_salts_Desc": {
+    "english": "Wind +3. The mixture settles readily.",
+    "translation": "Wind +3. Die Mischung setzt sich bereitwillig."
+  },
+  "$AA_Catalyst_glowing_mushroom_Desc": {
+    "english": "Lightning +2.",
+    "translation": "Blitz +2."
+  },
+  "$AA_Catalyst_ectoplasm_Desc": {
+    "english": "Wind +2, Ice +1. Time seems to slow while you stir.",
+    "translation": "Wind +2, Eis +1. Beim Rühren scheint die Zeit langsamer zu vergehen."
+  },
+  "$AA_Catalyst_bone_meal_Desc": {
+    "english": "Fire +1. Thickens the brew; the ring slows a little.",
+    "translation": "Feuer +1. Dickt das Gebräu an; der Ring wird etwas langsamer."
+  },
+  "$AA_Catalyst_briar_heart_Desc": {
+    "english": "Fire +2, Lightning +1.",
+    "translation": "Feuer +2, Blitz +1."
+  },
+  "$AA_Catalyst_nirnroot_Desc": {
+    "english": "Wind +2. Its chime guides your hand.",
+    "translation": "Wind +2. Sein Klingen führt deine Hand."
+  },
+  "$AA_Catalyst_crimson_nirnroot_Desc": {
+    "english": "All elements +1. A legendary catalyst.",
+    "translation": "Alle Elemente +1. Ein legendärer Katalysator."
+  },
+  "$AA_Catalyst_daedra_heart_Desc": {
+    "english": "All elements +2, but the ring spins fast and gains an extra area.",
+    "translation": "Alle Elemente +2, aber der Ring dreht sich schnell und erhält eine zusätzliche Zone."
+  },
+  "$AA_Catalyst_philosopher_salt_Desc": {
+    "english": "All elements +2.",
+    "translation": "Alle Elemente +2."
+  },
+  "$AA_Catalyst_aether_crystal_Desc": {
+    "english": "All elements +3, wide hit areas, one extra chance to strike.",
+    "translation": "Alle Elemente +3, breite Trefferzonen, eine zusätzliche Chance auf einen Volltreffer."
+  },
+  "$AA_Ring_gentle": {
+    "english": "gentle",
+    "translation": "sanft"
+  },
+  "$AA_Ring_even": {
+    "english": "even",
+    "translation": "gleichmäßig"
+  },
+  "$AA_Ring_late_bloom": {
+    "english": "late bloom",
+    "translation": "Spätblüher"
+  },
+  "$AA_Ring_sting": {
+    "english": "sting",
+    "translation": "Stachel"
+  },
+  "$AA_Ring_crescendo": {
+    "english": "crescendo",
+    "translation": "Crescendo"
+  },
+  "$AA_Ring_pairs": {
+    "english": "pairs",
+    "translation": "Paare"
+  },
+  "$AA_Ring_pulse": {
+    "english": "pulse",
+    "translation": "Puls"
+  },
+  "$AA_Ring_rush": {
+    "english": "rush",
+    "translation": "Ansturm"
+  },
+  "$AA_Ring_needle": {
+    "english": "needle",
+    "translation": "Nadelöhr"
+  },
+  "$AA_Ring_storm": {
+    "english": "storm",
+    "translation": "Sturm"
+  },
+  "$AA_Ring_cascade": {
+    "english": "cascade",
+    "translation": "Kaskade"
+  },
+  "$AA_Ring_finale": {
+    "english": "finale",
+    "translation": "Finale"
+  },
+  "$AA_Ring_heartbeat": {
+    "english": "heartbeat",
+    "translation": "Herzschlag"
+  },
+  "$AA_Ring_grand": {
+    "english": "grand",
+    "translation": "Großartig"
+  },
+  "$AA_Effect_FortifyArmorRating": {
+    "english": "Fortify Armor Rating",
+    "translation": "Rüstungswert verstärken"
+  },
+  "$AA_Effect_FortifyArmorRating_Desc": {
+    "english": "Armor rating is increased by <mag> points for <dur> seconds.",
+    "translation": "Der Rüstungswert erhöht sich <dur> Sekunden lang um <mag> Punkte."
+  },
+  "$AA_Effect_FortifyShoutRecovery": {
+    "english": "Fortify Shout Recovery",
+    "translation": "Schrei-Erholung verstärken"
+  },
+  "$AA_Effect_FortifyShoutRecovery_Desc": {
+    "english": "Shouts recharge faster for <dur> seconds.",
+    "translation": "Schreie laden sich <dur> Sekunden lang schneller auf."
+  },
+  "$AA_Effect_Muffle": {
+    "english": "Muffle",
+    "translation": "Dämpfen"
+  },
+  "$AA_Effect_Muffle_Desc": {
+    "english": "Your movements are silent for <dur> seconds.",
+    "translation": "Deine Bewegungen sind <dur> Sekunden lang lautlos."
+  },
+  "$AA_Effect_Ethereal": {
+    "english": "Ethereal",
+    "translation": "Ätherisch"
+  },
+  "$AA_Effect_Ethereal_Desc": {
+    "english": "You can't be harmed, and can't attack, for <dur> seconds.",
+    "translation": "Du kannst <dur> Sekunden lang weder verletzt werden noch angreifen."
+  },
+  "$AA_FallbackFont": {
+    "english": "",
+    "translation": ""
+  }
+}

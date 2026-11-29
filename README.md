@@ -182,6 +182,14 @@ English. To translate:
      translated.
 3. `python3 tools/i18n.py` reports how much of each translation is done and flags
    placeholders that would not work. A line that would not work falls back to English in game.
+   `python3 tools/i18n.py --todo GERMAN` lists each line that still needs work.
+
+When the English text of a line changes in a mod update, its translation stays in game but is
+reported as *outdated*. `--todo` then shows the old English, the new English and the current
+translation. To clear it, edit the translation, or, if it still fits the new English, run
+`python3 tools/i18n.py --accept GERMAN $AA_Key...`. `i18n/<LANGUAGE>.json` records the
+English that each translation was made from. The tool updates it, so commit it together with the
+translation. A translation sent in without it is fine: the next build records it.
 
 Chinese, Japanese and Korean need a font with those letters. The mod merges one in:
 `FallbackFontPath` from the INI, else the file a translation names in `$AA_FallbackFont` (a font
@@ -233,6 +241,7 @@ tests: `./scripts/test-core.sh`.
 | `tools/build_assets.py` | Generates `AtelierAlchemy.esp` (brew slot records), the empty `Interface/AtelierAlchemy.swf` and the synthesized ring sound cues |
 | `tools/validate_data.py` | Offline data checker |
 | `tools/i18n.py` | Generates the English translation file and checks the others |
+| `i18n/` | Per language, the English each translation was made from (for `tools/i18n.py`) |
 | `data/` | Everything that ends up in `Data/` |
 
 ## How it works (technical notes)
