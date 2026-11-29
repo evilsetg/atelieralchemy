@@ -1,5 +1,7 @@
 #include "ui/Style.h"
 
+#include "core/Text.h"
+
 namespace ui
 {
 	void ApplyStyle(float a_scale)
@@ -79,17 +81,66 @@ namespace ui
 		return Colors::kParchment;
 	}
 
-	const char* KindLabel(atelier::OutputKind a_kind)
+	std::string KindLabel(atelier::OutputKind a_kind)
 	{
 		switch (a_kind) {
 		case atelier::OutputKind::kPotion:
-			return "Potion";
+			return atelier::Tr("$AA_Kind_Potion", "Potion");
 		case atelier::OutputKind::kPoison:
-			return "Poison";
+			return atelier::Tr("$AA_Kind_Poison", "Poison");
 		case atelier::OutputKind::kMaterial:
-			return "Material";
+			return atelier::Tr("$AA_Kind_Material", "Material");
 		}
-		return "";
+		return {};
+	}
+
+	std::string KindLetter(atelier::OutputKind a_kind)
+	{
+		switch (a_kind) {
+		case atelier::OutputKind::kPotion:
+			return atelier::Tr("$AA_Kind_Potion_Letter", "P");
+		case atelier::OutputKind::kPoison:
+			return atelier::Tr("$AA_Kind_Poison_Letter", "P");
+		case atelier::OutputKind::kMaterial:
+			return atelier::Tr("$AA_Kind_Material_Letter", "M");
+		}
+		return {};
+	}
+
+	std::string ElementLabel(atelier::Element a_element)
+	{
+		switch (a_element) {
+		case atelier::Element::kFire:
+			return atelier::Tr("$AA_Element_Fire", "Fire");
+		case atelier::Element::kIce:
+			return atelier::Tr("$AA_Element_Ice", "Ice");
+		case atelier::Element::kLightning:
+			return atelier::Tr("$AA_Element_Lightning", "Lightning");
+		case atelier::Element::kWind:
+			return atelier::Tr("$AA_Element_Wind", "Wind");
+		}
+		return "?";
+	}
+
+	std::string ElementShort(atelier::Element a_element)
+	{
+		switch (a_element) {
+		case atelier::Element::kFire:
+			return atelier::Tr("$AA_Element_Fire_Short", "Fi");
+		case atelier::Element::kIce:
+			return atelier::Tr("$AA_Element_Ice_Short", "Ic");
+		case atelier::Element::kLightning:
+			return atelier::Tr("$AA_Element_Lightning_Short", "Li");
+		case atelier::Element::kWind:
+			return atelier::Tr("$AA_Element_Wind_Short", "Wi");
+		}
+		return "?";
+	}
+
+	// Category names are ids in the data; this is only what the player reads.
+	std::string CategoryLabel(std::string_view a_category)
+	{
+		return atelier::Tr("$AA_Category_" + atelier::Slugify(a_category), a_category);
 	}
 
 	ImVec4 ToVec4(ImU32 a_color)

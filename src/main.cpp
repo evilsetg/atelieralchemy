@@ -1,5 +1,6 @@
 #include "game/Config.h"
 #include "game/Database.h"
+#include "game/Localization.h"
 #include "game/Perks.h"
 #include "game/State.h"
 #include "ui/Input.h"
@@ -43,6 +44,7 @@ namespace
 	{
 		switch (a_message->type) {
 		case SKSE::MessagingInterface::kDataLoaded:
+			game::Localization::Load();
 			game::Database::Get().Load();
 			game::Perks::DumpAlchemyPerks();
 			game::State::Get().InitForms();

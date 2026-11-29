@@ -1,3 +1,6 @@
 *.esp binary
 *.swf binary
 *.ttf binary
+# Skyrim translation files are UTF-16 LE with CRLF: keep git from touching them.
+# Readable diffs: git config diff.utf16.textconv "iconv -f utf-16 -t utf-8"
+data/Interface/Translations/*.txt -text diff=utf16

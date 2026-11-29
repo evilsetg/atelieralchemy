@@ -41,6 +41,8 @@ namespace game
 		std::string fontPath{ "Data/SKSE/Plugins/AtelierAlchemy/fonts/AlegreyaSans-Regular.ttf" };
 		float       fontSize{ 0.0f };  // 0 = scale with resolution
 		float       uiScale{ 1.0f };
+		std::string language;          // translation file, e.g. GERMAN; empty = the game's sLanguage
+		std::string fallbackFontPath;  // merged in for glyphs the main font lacks (Chinese, Japanese...)
 
 		static Config&       Get();
 		static const Config& Current() { return Get(); }

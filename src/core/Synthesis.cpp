@@ -1,5 +1,7 @@
 #include "core/Synthesis.h"
 
+#include "core/Text.h"
+
 #include <algorithm>
 #include <cmath>
 #include <format>
@@ -93,7 +95,7 @@ namespace atelier
 		const auto slots = ExpandSlots(a_recipe);
 		if (slots.size() != a_materials.size()) {
 			if (a_error) {
-				*a_error = "Not every ingredient slot is filled.";
+				*a_error = Tr("$AA_ErrorSlots", "Not every ingredient slot is filled.");
 			}
 			return false;
 		}
@@ -139,7 +141,7 @@ namespace atelier
 	{
 		SynthesisOutcome outcome;
 		if (!a_input.recipe) {
-			outcome.error = "No recipe selected.";
+			outcome.error = Tr("$AA_ErrorNoRecipe", "No recipe selected.");
 			return outcome;
 		}
 		const auto& recipe = *a_input.recipe;
@@ -274,9 +276,9 @@ namespace atelier
 		const float traitMult = std::max(0.0f, 1.0f + magnitudePct / 100.0f);
 		const float potency = qualityMult * a_input.stats.globalMagnitudeMult * traitMult;
 		const auto  factors = [&] {
-			auto text = std::format("quality x{:.2f}, traits {:+.0f}%", qualityMult, magnitudePct);
+			auto text = Tr("$AA_BreakdownFactors", "quality x{:.2f}, traits {:+.0f}%", qualityMult, magnitudePct);
 			if (a_input.stats.globalMagnitudeMult != 1.0f) {
-				text += std::format(", INI x{:.2f}", a_input.stats.globalMagnitudeMult);
+				text += ", " + Tr("$AA_BreakdownIni", "INI x{:.2f}", a_input.stats.globalMagnitudeMult);
 			}
 			return text;
 		};
@@ -301,44 +303,46 @@ namespace atelier
 			// "x tier 110% x recipe 150%" - the recipe part only when it differs from 100%.
 			const float share = best->vanillaScale * recipe.potency;
 			const auto  shareText = [&] {
-				auto text = std::format("tier {:.0f}%", best->vanillaScale * 100.0f);
+				auto text = Tr("$AA_BreakdownTier", "tier {:.0f}%", best->vanillaScale * 100.0f);
 				if (recipe.potency != 1.0f) {
-					text += std::format(" x recipe {:.0f}%", recipe.potency * 100.0f);
+					text += " " + Tr("$AA_BreakdownRecipePotency", "x recipe {:.0f}%", recipe.potency * 100.0f);
 				}
 				return text;
 			};
 			if (best->vanillaScale > 0.0f && ref != a_input.references.end()) {
 				const auto& r = ref->second;
-				const char* durationSource = r.customDuration ? "base" : "vanilla";
-				const char* magnitudeSource = r.customMagnitude ? "base" : "vanilla";
+				const auto  base = Tr("$AA_BreakdownBase", "base");
+				const auto  vanilla = Tr("$AA_BreakdownVanilla", "vanilla");
+				const auto& durationSource = r.customDuration ? base : vanilla;
+				const auto& magnitudeSource = r.customMagnitude ? base : vanilla;
 				const float scale = share * potency;
 				if (r.scalesDuration) {
 					// Fixed magnitude: tier, quality and traits all lengthen the effect.
 					effect.magnitude = RoundMagnitude(r.magnitude);
 					effect.duration = static_cast<int>(std::lround(r.duration * scale * std::max(0.0f, 1.0f + durationPct / 100.0f)));
-					effect.breakdown = std::format("{} {:.0f}s x {} ({}, duration traits {:+.0f}%)", durationSource, r.duration, shareText(), factors(), durationPct);
+					effect.breakdown = Tr("$AA_BreakdownDurationScaled", "{} {:.0f}s x {} ({}, duration traits {:+.0f}%)", durationSource, r.duration, shareText(), factors(), durationPct);
 				} else {
 					effect.magnitude = RoundMagnitude(r.magnitude * scale);
 					effect.duration = static_cast<int>(std::lround(r.duration * durMult));
-					effect.breakdown = std::format("{} {:.1f} x {} ({})", magnitudeSource, r.magnitude, shareText(), factors());
+					effect.breakdown = Tr("$AA_BreakdownMagnitude", "{} {:.1f} x {} ({})", magnitudeSource, r.magnitude, shareText(), factors());
 					if (r.maxMagnitude > 0.0f && effect.magnitude > r.maxMagnitude) {
 						effect.magnitude = r.maxMagnitude;
-						effect.breakdown += std::format(", capped at {:.0f}", r.maxMagnitude);
+						effect.breakdown += ", " + Tr("$AA_BreakdownCapped", "capped at {:.0f}", r.maxMagnitude);
 					}
 					if (r.duration > 0.0f) {
-						effect.breakdown += std::format("\nduration: {} {:.0f}s x quality {:.2f}, traits {:+.0f}%", durationSource, r.duration, QualityDurationMult(outcome.quality), durationPct);
+						effect.breakdown += "\n" + Tr("$AA_BreakdownDuration", "duration: {} {:.0f}s x quality {:.2f}, traits {:+.0f}%", durationSource, r.duration, QualityDurationMult(outcome.quality), durationPct);
 					}
 				}
 				if (r.maxDuration > 0 && effect.duration > r.maxDuration) {
 					effect.duration = r.maxDuration;
-					effect.breakdown += std::format(", duration capped at {}s", r.maxDuration);
+					effect.breakdown += ", " + Tr("$AA_BreakdownDurationCapped", "duration capped at {}s", r.maxDuration);
 				}
 			} else {
 				effect.magnitude = RoundMagnitude(best->magnitude * recipe.potency * potency * a_input.stats.magnitudeMult);
 				effect.duration = static_cast<int>(std::lround(static_cast<float>(best->duration) * durMult));
-				effect.breakdown = std::format("recipe {:.1f} x perks {:.2f} ({})", best->magnitude, a_input.stats.magnitudeMult, factors());
+				effect.breakdown = Tr("$AA_BreakdownRecipe", "recipe {:.1f} x perks {:.2f} ({})", best->magnitude, a_input.stats.magnitudeMult, factors());
 				if (best->duration > 0) {
-					effect.breakdown += std::format("\nduration: recipe {}s x quality {:.2f}, traits {:+.0f}%", best->duration, QualityDurationMult(outcome.quality), durationPct);
+					effect.breakdown += "\n" + Tr("$AA_BreakdownRecipeDuration", "duration: recipe {}s x quality {:.2f}, traits {:+.0f}%", best->duration, QualityDurationMult(outcome.quality), durationPct);
 				}
 			}
 
@@ -382,7 +386,7 @@ namespace atelier
 
 		outcome.valid = complete && (recipe.kind == OutputKind::kMaterial || !brew.effects.empty());
 		if (complete && !outcome.valid) {
-			outcome.error = "No effect line has reached its first tier yet.";
+			outcome.error = Tr("$AA_ErrorNoTier", "No effect line has reached its first tier yet.");
 		}
 		return outcome;
 	}

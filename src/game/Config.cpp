@@ -124,6 +124,10 @@ namespace game
 						fontSize = std::max(std::stof(value), 0.0f);
 					} else if (key == "scale") {
 						uiScale = std::clamp(std::stof(value), 0.5f, 3.0f);
+					} else if (key == "language") {
+						language = value;
+					} else if (key == "fallbackfontpath") {
+						fallbackFontPath = value;
 					}
 				}
 			} catch (const std::exception& e) {

@@ -3,6 +3,7 @@
 
 #include "core/JudgementRing.h"
 #include "core/Synthesis.h"
+#include "core/Text.h"
 
 #include <cstdio>
 #include <cstdlib>
@@ -368,6 +369,34 @@ static void TestRing()
 	CHECK(MakeRingParams(8, 100.0f, 1, 200.0f, 1.0f).hitWidthDeg * 8 < 330.0f);
 }
 
+static void TestTranslations()
+{
+	std::puts("translations");
+	// UTF-16 LE with a BOM and CRLF, as the game's own files: "$AA_A\tÄ\\n{1} {0}", junk, "$AA_B\tx".
+	std::string file = "\xFF\xFE";
+	for (const char16_t c : std::u16string_view(u"$AA_A\t\u00C4\\n{1} {0}\r\nno tab here\r\n$AA_B\tx\r\n")) {
+		file.push_back(static_cast<char>(c & 0xFF));
+		file.push_back(static_cast<char>(c >> 8));
+	}
+	const auto entries = ParseTranslations(file);
+	CHECK(entries.size() == 2);
+	CHECK(entries[0].first == "$AA_A");
+	CHECK(entries[0].second == "\xC3\x84\n{1} {0}");
+	CHECK(ParseTranslations("\xEF\xBB\xBF$AA_C\ty\n").at(0).second == "y");
+
+	SetTranslations({ entries.begin(), entries.end() });
+	CHECK(Tr("$AA_B", "English") == "x");
+	CHECK(Tr("$AA_Missing", "English") == "English");
+	CHECK(Tr("$AA_A", "{} then {}", 1, 2) == "\xC3\x84\n2 1");  // placeholders reordered
+	SetTranslations({ { "$AA_Bad", "{:d} broken {" } });
+	CHECK(Tr("$AA_Bad", "{} ok", 3) == "3 ok");  // a translation that doesn't format falls back
+	SetTranslations({});
+
+	CHECK(Slugify("Giant's Toe") == "giants_toe");
+	CHECK(Slugify("Animal Parts") == "animal_parts");
+	CHECK(Slugify("\xD0\x9F\xD1\x8B\xD0\xBB\xD1\x8C").empty());  // Cyrillic only
+}
+
 int main()
 {
 	TestFusion();
@@ -378,6 +407,7 @@ int main()
 	TestRingModifiers();
 	TestRingShape();
 	TestRing();
+	TestTranslations();
 	if (g_failures) {
 		std::printf("%d check(s) failed\n", g_failures);
 		return EXIT_FAILURE;

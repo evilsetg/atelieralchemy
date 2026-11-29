@@ -2,6 +2,7 @@
 
 #include "core/JudgementRing.h"
 #include "core/Synthesis.h"
+#include "core/Text.h"
 #include "game/Config.h"
 #include "game/Database.h"
 #include "game/Forms.h"
@@ -18,6 +19,8 @@ namespace ui::Menu
 {
 	namespace
 	{
+		using atelier::Tr;
+
 		// -----------------------------------------------------------------------------
 		// Session state (shared between the main thread and the render thread)
 		// -----------------------------------------------------------------------------
@@ -131,7 +134,7 @@ namespace ui::Menu
 				g_session.snapshot = game::TakeSnapshot();
 				for (const auto& id : g_session.snapshot.newlyLearned) {
 					if (const auto recipe = game::Database::Get().Catalog().FindRecipe(id)) {
-						g_session.notice += std::format("New recipe: {}   ", recipe->name);
+						g_session.notice += Tr("$AA_NewRecipe", "New recipe: {}", recipe->name) + "   ";
 					}
 				}
 				ClearInput();
@@ -194,7 +197,7 @@ namespace ui::Menu
 				text += a_magnitude >= 10.0f ? std::format("{:.0f}", a_magnitude) : std::format("{:.1f}", a_magnitude);
 			}
 			if (a_duration > 0) {
-				text += std::format(" for {}s", a_duration);
+				text += " " + Tr("$AA_ForSeconds", "for {}s", a_duration);
 			}
 			return text;
 		}
@@ -226,18 +229,19 @@ namespace ui::Menu
 					if (r.maxDuration > 0) {
 						dur = std::min(dur, static_cast<float>(r.maxDuration));
 					}
-					return std::format("{}  ({:.0f}% of {})", EffectText(a_tier.effectKey, mag, static_cast<int>(std::lround(dur))), share * 100.0f,
-						r.customMagnitude ? "base" : "vanilla");
+					const auto text = EffectText(a_tier.effectKey, mag, static_cast<int>(std::lround(dur)));
+					return r.customMagnitude ? Tr("$AA_TierShareOfBase", "{}  ({:.0f}% of base)", text, share * 100.0f) :
+					                           Tr("$AA_TierShareOfVanilla", "{}  ({:.0f}% of vanilla)", text, share * 100.0f);
 				}
-				return EffectText(a_tier.effectKey, a_tier.magnitude, a_tier.duration) + " (base)";
+				return Tr("$AA_TierBase", "{} (base)", EffectText(a_tier.effectKey, a_tier.magnitude, a_tier.duration));
 			case Kind::kQuality:
-				return std::format("Quality +{}", a_tier.amount);
+				return Tr("$AA_TierQuality", "Quality +{}", a_tier.amount);
 			case Kind::kYield:
-				return std::format("Yield +{}", a_tier.amount);
+				return Tr("$AA_TierYield", "Yield +{}", a_tier.amount);
 			case Kind::kTraitSlot:
-				return std::format("Trait slot +{}", a_tier.amount);
+				return Tr("$AA_TierTraitSlot", "Trait slot +{}", a_tier.amount);
 			case Kind::kElement:
-				return std::format("Product gains {} +{}", atelier::ElementName(a_tier.element), a_tier.amount);
+				return Tr("$AA_TierElement", "Product gains {} +{}", ElementLabel(a_tier.element), a_tier.amount);
 			}
 			return {};
 		}
@@ -251,7 +255,7 @@ namespace ui::Menu
 		std::string RequirementLabel(const atelier::Requirement& a_req)
 		{
 			if (a_req.isCategory) {
-				return std::format("({})", a_req.key);
+				return "(" + CategoryLabel(a_req.key) + ")";
 			}
 			std::string label;
 			for (const auto& item : a_req.items) {
@@ -281,40 +285,40 @@ namespace ui::Menu
 			if (!trait->description.empty()) {
 				ImGui::TextWrapped("%s", trait->description.c_str());
 			}
-			auto stat = [](const char* a_label, float a_value) {
+			auto stat = [](const std::string& a_label, float a_value) {
 				if (a_value != 0.0f) {
-					ImGui::BulletText("%s %+.0f%%", a_label, a_value);
+					ImGui::BulletText("%s", Tr("$AA_TraitStat", "{} {:+.0f}%", a_label, a_value).c_str());
 				}
 			};
-			stat("Magnitude", trait->magnitudePct);
-			stat("Duration", trait->durationPct);
-			stat("Value", trait->valuePct);
-			stat("Weight", trait->weightPct);
+			stat(Tr("$AA_Magnitude", "Magnitude"), trait->magnitudePct);
+			stat(Tr("$AA_Duration", "Duration"), trait->durationPct);
+			stat(Tr("$AA_Value", "Value"), trait->valuePct);
+			stat(Tr("$AA_Weight", "Weight"), trait->weightPct);
 			if (trait->qualityBonus != 0) {
-				ImGui::BulletText("Quality %+d", trait->qualityBonus);
+				ImGui::BulletText("%s", Tr("$AA_TraitQuality", "Quality {:+}", trait->qualityBonus).c_str());
 			}
 			if (trait->ringWidthDeg != 0.0f) {
-				ImGui::BulletText("Judgement Ring hit areas %+.0f deg", trait->ringWidthDeg);
+				ImGui::BulletText("%s", Tr("$AA_TraitRingWidth", "Judgement Ring hit areas {:+.0f} deg", trait->ringWidthDeg).c_str());
 			}
 			for (std::size_t i = 0; i < atelier::kElementCount; ++i) {
 				if (trait->elements[i] != 0) {
 					const auto element = static_cast<atelier::Element>(i);
 					ImGui::Bullet();
-					ImGui::TextColored(ToVec4(ElementColor(element)), "%s %+d in every synthesis it is used in", atelier::ElementName(element), trait->elements[i]);
+					ImGui::TextColored(ToVec4(ElementColor(element)), "%s",
+						Tr("$AA_TraitElement", "{} {:+} in every synthesis it is used in", ElementLabel(element), trait->elements[i]).c_str());
 				}
 			}
 			if (trait->potionsOnly) {
-				ImGui::TextDisabled("Only inherited by potions.");
+				ImGui::TextDisabled("%s", Tr("$AA_PotionsOnly", "Only inherited by potions.").c_str());
 			}
 			if (trait->poisonsOnly) {
-				ImGui::TextDisabled("Only inherited by poisons.");
+				ImGui::TextDisabled("%s", Tr("$AA_PoisonsOnly", "Only inherited by poisons.").c_str());
 			}
 		}
 
 		void ElementChips(const atelier::ElementValues& a_values, std::optional<atelier::Element> a_focus = std::nullopt)
 		{
-			static constexpr std::array<const char*, 4> kShort{ "Fi", "Ic", "Li", "Wi" };
-			bool                                         any = false;
+			bool any = false;
 			for (std::size_t i = 0; i < atelier::kElementCount; ++i) {
 				const auto element = static_cast<atelier::Element>(i);
 				const bool focused = a_focus == element;
@@ -326,9 +330,9 @@ namespace ui::Menu
 				}
 				if (focused) {
 					// The element being raised: bracketed, and greyed when the item has none.
-					ImGui::TextColored(ToVec4(a_values[i] > 0 ? ElementColor(element) : Colors::kMuted), "[%s%d]", kShort[i], a_values[i]);
+					ImGui::TextColored(ToVec4(a_values[i] > 0 ? ElementColor(element) : Colors::kMuted), "[%s%d]", ElementShort(element).c_str(), a_values[i]);
 				} else {
-					ImGui::TextColored(ToVec4(ElementColor(element)), "%s%d", kShort[i], a_values[i]);
+					ImGui::TextColored(ToVec4(ElementColor(element)), "%s%d", ElementShort(element).c_str(), a_values[i]);
 				}
 				any = true;
 			}
@@ -341,7 +345,7 @@ namespace ui::Menu
 		{
 			std::string text;
 			for (const auto& c : a_categories) {
-				text += (text.empty() ? "" : ", ") + std::format("({})", c);
+				text += (text.empty() ? "(" : ", (") + CategoryLabel(c) + ")";
 			}
 			return text;
 		}
@@ -379,12 +383,12 @@ namespace ui::Menu
 		{
 			if (!a_categories.empty()) {
 				ImGui::PushStyleColor(ImGuiCol_Text, ToVec4(Colors::kMaterial));
-				ImGui::TextWrapped("Fills %s slots", CategoryList(a_categories).c_str());
+				ImGui::TextWrapped("%s", Tr("$AA_FillsSlots", "Fills {} slots", CategoryList(a_categories)).c_str());
 				ImGui::PopStyleColor();
 			}
 			const auto users = RecipesUsing(a_session, a_itemKey, a_categories);
 			if (!users.empty()) {
-				ImGui::TextDisabled("Used by: %s", RecipeNames(users).c_str());
+				ImGui::TextDisabled("%s", Tr("$AA_UsedBy", "Used by: {}", RecipeNames(users)).c_str());
 			}
 		}
 
@@ -393,12 +397,12 @@ namespace ui::Menu
 			const auto& m = a_candidate.material;
 			ImGui::PushTextWrapPos(ImGui::GetFontSize() * 30.0f);
 			ImGui::TextColored(ToVec4(Colors::kGold), "%s", m.displayName.c_str());
-			ImGui::Text("Quality %d (%s)   x%d available", m.quality, atelier::QualityRank(m.quality), a_candidate.available);
+			ImGui::TextUnformatted(Tr("$AA_CandidateQuality", "Quality {} ({})   x{} available", m.quality, atelier::QualityRank(m.quality), a_candidate.available).c_str());
 			FillsText(a_session, m.itemKey, m.categories);
 			ElementChips(atelier::EffectiveElements(m, Cat()), a_session.focus);
 			if (const auto catalyst = Cat().FindCatalyst(m.itemKey)) {
 				ImGui::Separator();
-				ImGui::TextColored(ToVec4(Colors::kMaterial), "Catalyst");
+				ImGui::TextColored(ToVec4(Colors::kMaterial), "%s", Tr("$AA_Catalyst", "Catalyst").c_str());
 				if (!catalyst->description.empty()) {
 					ImGui::TextWrapped("%s", catalyst->description.c_str());
 				}
@@ -413,7 +417,7 @@ namespace ui::Menu
 		std::string CandidateLabel(const game::Candidate& a_candidate)
 		{
 			const auto& m = a_candidate.material;
-			std::string label = std::format("{}  Q{} [{}]", m.displayName, m.quality, atelier::QualityRank(m.quality));
+			std::string label = Tr("$AA_CandidateLabel", "{}  Q{} [{}]", m.displayName, m.quality, atelier::QualityRank(m.quality));
 			for (const auto& trait : m.traits) {
 				label += std::format("  <{}>", TraitName(trait));
 			}
@@ -517,12 +521,12 @@ namespace ui::Menu
 			}
 			std::ranges::sort(recipes, [](auto* a, auto* b) { return std::tie(a->level, a->name) < std::tie(b->level, b->name); });
 
-			ImGui::TextColored(ToVec4(Colors::kGold), "Recipe Book  (%zu)", recipes.size());
+			ImGui::TextColored(ToVec4(Colors::kGold), "%s", Tr("$AA_RecipeBook", "Recipe Book  ({})", recipes.size()).c_str());
 			auto& search = a_session.recipeSearch;
 			ImGui::SetNextItemWidth(-FLT_MIN);
-			ImGui::InputTextWithHint("##recipe_search", "Search recipes, effects, ingredients", search.data(), search.size());
+			ImGui::InputTextWithHint("##recipe_search", Tr("$AA_RecipeSearch", "Search recipes, effects, ingredients").c_str(), search.data(), search.size());
 			if (ImGui::IsItemHovered() && !ImGui::IsItemActive()) {
-				ImGui::SetTooltip("Matches recipe names, the effects they can make, what they need and the slots materials fill.");
+				ImGui::SetTooltip("%s", Tr("$AA_RecipeSearchTip", "Matches recipe names, the effects they can make, what they need and the slots materials fill.").c_str());
 			}
 			ImGui::Separator();
 
@@ -547,12 +551,12 @@ namespace ui::Menu
 						return true;
 					}
 				}
-				return std::ranges::any_of(a_recipe.outputCategories, hit);
+				return std::ranges::any_of(a_recipe.outputCategories, [&](const std::string& c) { return hit(CategoryLabel(c)); });
 			};
 			auto shown = recipes;  // the ideas below still use every known recipe
 			std::erase_if(shown, [&](const atelier::RecipeDef* r) { return !matches(*r); });
 			if (shown.empty()) {
-				ImGui::TextDisabled("No known recipe matches.");
+				ImGui::TextDisabled("%s", Tr("$AA_NoRecipeMatches", "No known recipe matches.").c_str());
 			}
 
 			for (const auto* recipe : shown) {
@@ -570,11 +574,11 @@ namespace ui::Menu
 					ImGui::EndTooltip();
 				}
 				ImGui::SameLine();
-				ImGui::TextColored(ToVec4(KindColor(recipe->kind)), "%c", KindLabel(recipe->kind)[0]);
+				ImGui::TextColored(ToVec4(KindColor(recipe->kind)), "%s", KindLetter(recipe->kind).c_str());
 				ImGui::SameLine();
 				ImGui::TextUnformatted(recipe->name.c_str());
-				ImGui::SameLine(ImGui::GetContentRegionAvail().x + ImGui::GetCursorPosX() - ImGui::CalcTextSize("Lv 100").x);
-				ImGui::TextDisabled("Lv %d", recipe->level);
+				ImGui::SameLine(ImGui::GetContentRegionAvail().x + ImGui::GetCursorPosX() - ImGui::CalcTextSize(Tr("$AA_ListLevel", "Lv {}", 100).c_str()).x);
+				ImGui::TextDisabled("%s", Tr("$AA_ListLevel", "Lv {}", recipe->level).c_str());
 				ImGui::PopID();
 			}
 
@@ -587,31 +591,31 @@ namespace ui::Menu
 					}
 					std::string hint = rule.hint;
 					if (hint.empty()) {
-						hint = std::format("Synthesize {}", recipe->name);
+						hint = Tr("$AA_IdeaSynthesize", "Synthesize {}", recipe->name);
 						if (!rule.useItem.empty()) {
-							hint += std::format(" using {}", Db().ItemName(rule.useItem));
+							hint += " " + Tr("$AA_IdeaUsingItem", "using {}", Db().ItemName(rule.useItem));
 						}
 						if (!rule.useCategory.empty()) {
-							hint += std::format(" using a ({})", rule.useCategory);
+							hint += " " + Tr("$AA_IdeaUsingCategory", "using a ({})", CategoryLabel(rule.useCategory));
 						}
 						if (rule.minQuality > 0) {
-							hint += std::format(" at quality {}+", rule.minQuality);
+							hint += " " + Tr("$AA_IdeaQuality", "at quality {}+", rule.minQuality);
 						}
-						hint += ".";
+						hint += Tr("$AA_IdeaEnd", ".");
 					}
 					ideas.push_back(std::move(hint));
 				}
 			}
 			for (const auto& [id, recipe] : Cat().recipes) {
 				if (!known.contains(id) && recipe.unlockSkill >= 0) {
-					ideas.push_back(std::format("Reach Alchemy {} to devise a new recipe.", recipe.unlockSkill));
+					ideas.push_back(Tr("$AA_IdeaSkill", "Reach Alchemy {} to devise a new recipe.", recipe.unlockSkill));
 				}
 			}
 			std::ranges::sort(ideas);
 			ideas.erase(std::unique(ideas.begin(), ideas.end()), ideas.end());
 			if (!ideas.empty()) {
 				ImGui::Spacing();
-				ImGui::TextColored(ToVec4(Colors::kGold), "Ideas");
+				ImGui::TextColored(ToVec4(Colors::kGold), "%s", Tr("$AA_Ideas", "Ideas").c_str());
 				ImGui::Separator();
 				for (const auto& idea : ideas) {
 					ImGui::PushStyleColor(ImGuiCol_Text, ToVec4(Colors::kMuted));
@@ -626,16 +630,17 @@ namespace ui::Menu
 			bool changed = false;
 			if (ImGui::BeginPopup(a_popupId)) {
 				// Sort by an element: what the player is trying to raise for an effect line.
-				ImGui::TextDisabled("Sort:");
+				ImGui::TextDisabled("%s", Tr("$AA_Sort", "Sort:").c_str());
 				ImGui::SameLine();
-				if (ImGui::SmallButton(a_session.focus ? "Name" : "[Name]")) {
+				const auto byName = Tr("$AA_SortName", "Name");
+				if (ImGui::SmallButton((a_session.focus ? byName : "[" + byName + "]").c_str())) {
 					a_session.focus.reset();
 				}
 				for (std::size_t e = 0; e < atelier::kElementCount; ++e) {
 					const auto element = static_cast<atelier::Element>(e);
 					ImGui::SameLine();
 					ImGui::PushStyleColor(ImGuiCol_Text, ToVec4(ElementColor(element)));
-					const auto label = a_session.focus == element ? std::format("[{}]", atelier::ElementName(element)) : std::string(atelier::ElementName(element));
+					const auto label = a_session.focus == element ? "[" + ElementLabel(element) + "]" : ElementLabel(element);
 					if (ImGui::SmallButton(label.c_str())) {
 						a_session.focus = element;
 					}
@@ -655,7 +660,7 @@ namespace ui::Menu
 				}
 
 				int shown = 0;
-				if (ImGui::Selectable("(empty)", a_choice < 0)) {
+				if (ImGui::Selectable(Tr("$AA_PickEmpty", "(empty)").c_str(), a_choice < 0)) {
 					a_choice = -1;
 					changed = true;
 				}
@@ -682,7 +687,7 @@ namespace ui::Menu
 					ImGui::PopID();
 				}
 				if (shown == 0) {
-					ImGui::TextDisabled("You have nothing that fits.");
+					ImGui::TextDisabled("%s", Tr("$AA_NothingFits", "You have nothing that fits.").c_str());
 				}
 				ImGui::EndPopup();
 			}
@@ -692,7 +697,7 @@ namespace ui::Menu
 		void DrawSlotButton(Session& a_session, const char* a_id, int& a_choice, const std::function<bool(const game::Candidate&)>& a_filter)
 		{
 			ImGui::PushID(a_id);
-			std::string label = "- empty -";
+			std::string label = Tr("$AA_SlotEmpty", "- empty -");
 			if (a_choice >= 0) {
 				label = CandidateLabel(a_session.snapshot.candidates[static_cast<std::size_t>(a_choice)]);
 			}
@@ -717,7 +722,7 @@ namespace ui::Menu
 				const auto element = static_cast<atelier::Element>(i);
 				ImGui::PushStyleColor(ImGuiCol_PlotHistogram, ToVec4(ElementColor(element)));
 				ImGui::ProgressBar(static_cast<float>(a_values[i]) / static_cast<float>(maxValue), { ImGui::GetContentRegionAvail().x * 0.6f, 0.0f },
-					std::format("{} {}", atelier::ElementName(element), a_values[i]).c_str());
+					std::format("{} {}", ElementLabel(element), a_values[i]).c_str());
 				ImGui::PopStyleColor();
 			}
 		}
@@ -729,12 +734,13 @@ namespace ui::Menu
 				const auto& line = a_recipe.lines[i];
 				const auto& state = a_outcome.lines[i];
 				ImGui::PushID(static_cast<int>(i));
-				ImGui::TextColored(ToVec4(ElementColor(line.element)), "%s", line.name.empty() ? atelier::ElementName(line.element) : line.name.c_str());
+				ImGui::TextColored(ToVec4(ElementColor(line.element)), "%s", line.name.empty() ? ElementLabel(line.element).c_str() : line.name.c_str());
 				ImGui::SameLine();
-				ImGui::TextDisabled("(%s %d)", atelier::ElementName(line.element), state.value);
+				ImGui::TextDisabled("(%s %d)", ElementLabel(line.element).c_str(), state.value);
 				ImGui::SameLine();
 				const bool focused = a_session.focus == line.element;
-				if (ImGui::SmallButton(focused ? "[Find]" : "Find")) {
+				const auto find = Tr("$AA_Find", "Find");
+				if (ImGui::SmallButton((focused ? "[" + find + "]" : find).c_str())) {
 					if (focused) {
 						a_session.focus.reset();
 					} else {
@@ -742,7 +748,7 @@ namespace ui::Menu
 					}
 				}
 				if (ImGui::IsItemHovered()) {
-					ImGui::SetTooltip("Sort ingredient choices by %s and highlight it, to raise this line.", atelier::ElementName(line.element));
+					ImGui::SetTooltip("%s", Tr("$AA_FindTip", "Sort ingredient choices by {} and highlight it, to raise this line.", ElementLabel(line.element)).c_str());
 				}
 
 				const int maxThreshold = line.tiers.empty() ? 1 : std::max(line.tiers.back().threshold, 1);
@@ -764,9 +770,9 @@ namespace ui::Menu
 		void DrawTraitSelection(Session& a_session, const atelier::SynthesisOutcome& a_outcome)
 		{
 			const auto available = AvailableTraits(a_session);
-			ImGui::TextColored(ToVec4(Colors::kGold), "Traits  (%zu / %d slots)", a_outcome.finalTraits.size(), a_outcome.traitSlots);
+			ImGui::TextColored(ToVec4(Colors::kGold), "%s", Tr("$AA_TraitsHeader", "Traits  ({} / {} slots)", a_outcome.finalTraits.size(), a_outcome.traitSlots).c_str());
 			if (available.empty()) {
-				ImGui::TextDisabled("None of the chosen materials carry traits.");
+				ImGui::TextDisabled("%s", Tr("$AA_NoTraits", "None of the chosen materials carry traits.").c_str());
 				return;
 			}
 			for (const auto& id : available) {
@@ -789,7 +795,7 @@ namespace ui::Menu
 				for (const auto& id : a_outcome.finalTraits) {
 					final += (final.empty() ? "" : ", ") + TraitName(id);
 				}
-				ImGui::TextWrapped("Inherited: %s", final.c_str());
+				ImGui::TextWrapped("%s", Tr("$AA_Inherited", "Inherited: {}", final).c_str());
 			}
 		}
 
@@ -813,31 +819,31 @@ namespace ui::Menu
 		void DrawRingModeSwitch()
 		{
 			using game::RingMode;
-			static constexpr std::array<std::pair<RingMode, const char*>, 3> kModes{ {
-				{ RingMode::kNormal, "Normal" },
-				{ RingMode::kEasy, "Easy" },
-				{ RingMode::kAuto, "Auto" },
+			const std::array<std::pair<RingMode, std::string>, 3> modes{ {
+				{ RingMode::kNormal, Tr("$AA_RingNormal", "Normal") },
+				{ RingMode::kEasy, Tr("$AA_RingEasy", "Easy") },
+				{ RingMode::kAuto, Tr("$AA_RingAuto", "Auto") },
 			} };
 			auto&       config = game::Config::Get();
-			const char* current = "Normal";
-			for (const auto& [mode, label] : kModes) {
+			std::string current = modes[0].second;
+			for (const auto& [mode, label] : modes) {
 				if (mode == config.ringMode) {
 					current = label;
 				}
 			}
 			ImGui::BeginGroup();
-			ImGui::TextDisabled("Judgement Ring");
+			ImGui::TextDisabled("%s", Tr("$AA_JudgementRing", "Judgement Ring").c_str());
 			ImGui::SetNextItemWidth(ImGui::GetFontSize() * 6.5f);
-			if (ImGui::BeginCombo("##ring_mode", current)) {
-				for (const auto& [mode, label] : kModes) {
-					if (ImGui::Selectable(label, mode == config.ringMode) && mode != config.ringMode) {
+			if (ImGui::BeginCombo("##ring_mode", current.c_str())) {
+				for (const auto& [mode, label] : modes) {
+					if (ImGui::Selectable(label.c_str(), mode == config.ringMode) && mode != config.ringMode) {
 						config.ringMode = mode;
 						config.SaveRingMode();
 					}
 					if (ImGui::IsItemHovered()) {
-						ImGui::SetTooltip("%s", mode == RingMode::kNormal ? "The full Judgement Ring: hits and strikes raise quality, a Perfect adds an item." :
-						                        mode == RingMode::kEasy   ? "Slower needle, wider areas, and a miss doesn't end the ring." :
-						                                                    "Every area is hit automatically: no miss, but no hit, strike or Perfect bonus.");
+						ImGui::SetTooltip("%s", mode == RingMode::kNormal ? Tr("$AA_RingNormalTip", "The full Judgement Ring: hits and strikes raise quality, a Perfect adds an item.").c_str() :
+						                        mode == RingMode::kEasy   ? Tr("$AA_RingEasyTip", "Slower needle, wider areas, and a miss doesn't end the ring.").c_str() :
+						                                                    Tr("$AA_RingAutoTip", "Every area is hit automatically: no miss, but no hit, strike or Perfect bonus.").c_str());
 					}
 				}
 				ImGui::EndCombo();
@@ -867,9 +873,12 @@ namespace ui::Menu
 			ImGui::Dummy({ size, size });
 			if (ImGui::IsItemHovered()) {
 				ImGui::BeginTooltip();
-				ImGui::TextColored(ToVec4(Colors::kGold), "Judgement Ring: %s", a_recipe.ringPattern.empty() ? "standard" : a_recipe.ringPattern.c_str());
-				ImGui::Text("%zu areas, needle %.0f deg/s", areas.size(), params.degreesPerSecond);
-				ImGui::TextDisabled("Orange: hit area. Red: strike area. Areas grow with skill, catalysts and Steady traits.");
+				auto pattern = a_recipe.ringPattern;
+				std::ranges::replace(pattern, '_', ' ');
+				pattern = a_recipe.ringPattern.empty() ? Tr("$AA_RingStandard", "standard") : Tr("$AA_Ring_" + a_recipe.ringPattern, pattern);
+				ImGui::TextColored(ToVec4(Colors::kGold), "%s", Tr("$AA_RingPreview", "Judgement Ring: {}", pattern).c_str());
+				ImGui::TextUnformatted(Tr("$AA_RingPreviewAreas", "{} areas, needle {:.0f} deg/s", areas.size(), params.degreesPerSecond).c_str());
+				ImGui::TextDisabled("%s", Tr("$AA_RingPreviewTip", "Orange: hit area. Red: strike area. Areas grow with skill, catalysts and Steady traits.").c_str());
 				ImGui::EndTooltip();
 			}
 		}
@@ -888,12 +897,13 @@ namespace ui::Menu
 		{
 			const auto recipe = Cat().FindRecipe(a_session.recipeId);
 			if (!recipe) {
-				ImGui::TextDisabled("Choose a recipe from your recipe book.");
+				ImGui::TextDisabled("%s", Tr("$AA_ChooseRecipe", "Choose a recipe from your recipe book.").c_str());
 				ImGui::Spacing();
-				ImGui::TextWrapped(
-					"Every recipe asks for ingredients by name or by category. Their elements - Fire, Ice, Lightning and Wind - "
-					"fill the recipe's effect lines and unlock stronger effects. Quality and traits are passed on to what you brew. "
-					"Finish each synthesis by stopping the Judgement Ring inside its hit areas.");
+				ImGui::TextWrapped("%s", Tr("$AA_Intro",
+											 "Every recipe asks for ingredients by name or by category. Their elements - Fire, Ice, Lightning and Wind - "
+											 "fill the recipe's effect lines and unlock stronger effects. Quality and traits are passed on to what you brew. "
+											 "Finish each synthesis by stopping the Judgement Ring inside its hit areas.")
+											 .c_str());
 				return;
 			}
 
@@ -901,9 +911,9 @@ namespace ui::Menu
 			ImGui::TextColored(ToVec4(Colors::kGold), "%s", recipe->name.c_str());
 			ImGui::PopFont();
 			ImGui::SameLine();
-			ImGui::TextColored(ToVec4(KindColor(recipe->kind)), "%s", KindLabel(recipe->kind));
+			ImGui::TextColored(ToVec4(KindColor(recipe->kind)), "%s", KindLabel(recipe->kind).c_str());
 			ImGui::SameLine();
-			ImGui::TextDisabled("Level %d", recipe->level);
+			ImGui::TextDisabled("%s", Tr("$AA_Level", "Level {}", recipe->level).c_str());
 			if (!recipe->description.empty()) {
 				ImGui::TextWrapped("%s", recipe->description.c_str());
 			}
@@ -923,7 +933,7 @@ namespace ui::Menu
 				ImGui::TableNextRow();
 				ImGui::TableSetColumnIndex(0);
 
-				ImGui::TextColored(ToVec4(Colors::kGold), "Ingredients");
+				ImGui::TextColored(ToVec4(Colors::kGold), "%s", Tr("$AA_Ingredients", "Ingredients").c_str());
 				const auto slots = ExpandSlots(*recipe);
 				for (std::size_t s = 0; s < slots.size(); ++s) {
 					const auto* req = slots[s];
@@ -931,7 +941,7 @@ namespace ui::Menu
 					DrawSlotButton(a_session, std::format("slot{}", s).c_str(), a_session.slots[s], [req](const game::Candidate& c) { return c.material.Satisfies(*req); });
 				}
 				ImGui::Spacing();
-				ImGui::TextDisabled("Catalyst (optional)");
+				ImGui::TextDisabled("%s", Tr("$AA_CatalystOptional", "Catalyst (optional)").c_str());
 				DrawSlotButton(a_session, "catalyst", a_session.catalyst, [](const game::Candidate& c) { return c.isCatalyst; });
 				if (a_session.catalyst >= 0) {
 					const auto& c = a_session.snapshot.candidates[static_cast<std::size_t>(a_session.catalyst)];
@@ -943,11 +953,11 @@ namespace ui::Menu
 				}
 
 				ImGui::Spacing();
-				if (ImGui::Button("Auto-fill")) {
+				if (ImGui::Button(Tr("$AA_AutoFill", "Auto-fill").c_str())) {
 					AutoFill(a_session, *recipe);
 				}
 				ImGui::SameLine();
-				if (ImGui::Button("Clear")) {
+				if (ImGui::Button(Tr("$AA_Clear", "Clear").c_str())) {
 					SelectRecipe(a_session, recipe->id);
 				}
 
@@ -956,17 +966,17 @@ namespace ui::Menu
 				DrawTraitSelection(a_session, outcome);
 
 				ImGui::TableSetColumnIndex(1);
-				ImGui::TextColored(ToVec4(Colors::kGold), "Elements");
+				ImGui::TextColored(ToVec4(Colors::kGold), "%s", Tr("$AA_Elements", "Elements").c_str());
 				DrawElementBars(outcome.elements);
 				ImGui::Spacing();
-				ImGui::TextColored(ToVec4(Colors::kGold), "Effect Lines");
+				ImGui::TextColored(ToVec4(Colors::kGold), "%s", Tr("$AA_EffectLines", "Effect Lines").c_str());
 				DrawEffectLines(a_session, *recipe, outcome);
 				ImGui::EndTable();
 			}
 
 			ImGui::Separator();
 			if (allFilled) {
-				ImGui::Text("Expected quality ~%d [%s]   Yield %d   Value %d", outcome.quality, atelier::QualityRank(outcome.quality), outcome.yield, outcome.brew.value);
+				ImGui::TextUnformatted(Tr("$AA_Expected", "Expected quality ~{} [{}]   Yield {}   Value {}", outcome.quality, atelier::QualityRank(outcome.quality), outcome.yield, outcome.brew.value).c_str());
 				for (std::size_t i = 0; i < outcome.brew.effects.size(); ++i) {
 					const auto& e = outcome.brew.effects[i];
 					if (i > 0) {
@@ -981,11 +991,11 @@ namespace ui::Menu
 					ImGui::TextColored(ToVec4(Colors::kBad), "%s", outcome.error.c_str());
 				}
 			} else {
-				ImGui::TextDisabled("Fill every ingredient slot to synthesize.");
+				ImGui::TextDisabled("%s", Tr("$AA_FillSlots", "Fill every ingredient slot to synthesize.").c_str());
 			}
 
 			ImGui::BeginDisabled(!allFilled || !outcome.valid);
-			if (ImGui::Button("Synthesize!", { 220.0f * Renderer::Scale(), 0.0f })) {
+			if (ImGui::Button(Tr("$AA_Synthesize", "Synthesize!").c_str(), { 220.0f * Renderer::Scale(), 0.0f })) {
 				StartRing(a_session, *recipe);
 			}
 			ImGui::EndDisabled();
@@ -1079,14 +1089,16 @@ namespace ui::Menu
 			auto&       filter = a_session.categorySearch;
 			static bool ownedOnly = false;
 			ImGui::SetNextItemWidth(ImGui::GetFontSize() * 16.0f);
-			ImGui::InputTextWithHint("##filter", "Search categories or ingredients", filter.data(), filter.size());
+			ImGui::InputTextWithHint("##filter", Tr("$AA_CategorySearch", "Search categories or ingredients").c_str(), filter.data(), filter.size());
 			ImGui::SameLine();
-			ImGui::Checkbox("Only what I carry", &ownedOnly);
+			ImGui::Checkbox(Tr("$AA_OwnedOnly", "Only what I carry").c_str(), &ownedOnly);
 			ImGui::SameLine();
-			ImGui::Checkbox("Show unobtainable", &showUnobtainable);
+			ImGui::Checkbox(Tr("$AA_ShowUnobtainable", "Show unobtainable").c_str(), &showUnobtainable);
 			if (ImGui::IsItemHovered()) {
-				ImGui::SetTooltip("Also list ingredients that no NPC, container, plant, crafting recipe or loot list in your load order provides,\n"
-								  "e.g. from asset files of mods that aren't installed. Hover an ingredient to see its plugin.");
+				ImGui::SetTooltip("%s", Tr("$AA_ShowUnobtainableTip",
+											"Also list ingredients that no NPC, container, plant, crafting recipe or loot list in your load order provides,\n"
+											"e.g. from asset files of mods that aren't installed. Hover an ingredient to see its plugin.")
+											.c_str());
 			}
 			const auto needle = game::Lower(filter.data());
 			const auto matches = [&](std::string_view a_text) { return needle.empty() || game::Lower(a_text).find(needle) != std::string::npos; };
@@ -1104,7 +1116,8 @@ namespace ui::Menu
 				if (entry.ingredients.empty() && entry.materials.empty() && entry.neededBy.empty() && !special) {
 					continue;  // only unobtainable ingredients
 				}
-				const bool nameHit = matches(name);
+				const auto categoryName = CategoryLabel(name);
+				const bool nameHit = matches(categoryName);
 				const bool itemHit = std::ranges::any_of(entry.ingredients, [&](const auto& i) { return matches(i.name); }) ||
 				                     std::ranges::any_of(entry.materials, [&](auto* r) { return matches(r->name); });
 				if (!nameHit && !itemHit) {
@@ -1121,7 +1134,7 @@ namespace ui::Menu
 					continue;
 				}
 
-				const auto label = std::format("({})   {} of {} kinds carried###{}", name, ownedKinds, entry.ingredients.size() + entry.materials.size(), name);
+				const auto label = Tr("$AA_CategoryHeader", "({})   {} of {} kinds carried", categoryName, ownedKinds, entry.ingredients.size() + entry.materials.size()) + "###" + name;
 				if (!needle.empty()) {
 					ImGui::SetNextItemOpen(true);
 				}
@@ -1130,29 +1143,33 @@ namespace ui::Menu
 				}
 				ImGui::Indent();
 				if (special) {
-					ImGui::TextWrapped("Any %s you have synthesized fits this slot.", name == "Potions" ? "potion" : "poison");
+					ImGui::TextWrapped("%s", name == "Potions" ? Tr("$AA_AnyPotion", "Any potion you have synthesized fits this slot.").c_str() :
+					                                             Tr("$AA_AnyPoison", "Any poison you have synthesized fits this slot.").c_str());
 				}
 				if (!entry.ingredients.empty()) {
-					ImGui::TextColored(ToVec4(Colors::kGold), "Ingredients");
+					ImGui::TextColored(ToVec4(Colors::kGold), "%s", Tr("$AA_Ingredients", "Ingredients").c_str());
 					bool first = true;
 					for (const auto& ingredient : entry.ingredients) {
 						if (ownedOnly && ingredient.owned == 0) {
 							continue;
 						}
 						const auto text = ingredient.owned > 0 ? std::format("{} x{}", ingredient.name, ingredient.owned) :
-						                  ingredient.obtainable ? ingredient.name : ingredient.name + " (unobtainable)";
+						                  ingredient.obtainable ? ingredient.name : Tr("$AA_Unobtainable", "{} (unobtainable)", ingredient.name);
 						FlowItem(text, ingredient.owned > 0 ? Colors::kGood : ingredient.obtainable ? Colors::kMuted : Colors::kBad, first);
 						if (ImGui::IsItemHovered()) {
-							ImGui::SetTooltip("From %s%s", ingredient.plugin.empty() ? "an unknown plugin" : ingredient.plugin.c_str(),
-								ingredient.obtainable ? "" : "\nNo NPC, container, plant, crafting recipe or loot list in your load order provides it.");
+							auto tip = Tr("$AA_FromPlugin", "From {}", ingredient.plugin.empty() ? Tr("$AA_UnknownPlugin", "an unknown plugin") : ingredient.plugin);
+							if (!ingredient.obtainable) {
+								tip += "\n" + Tr("$AA_NoSource", "No NPC, container, plant, crafting recipe or loot list in your load order provides it.");
+							}
+							ImGui::SetTooltip("%s", tip.c_str());
 						}
 					}
 				}
 				if (entry.hidden > 0 && !ownedOnly) {
-					ImGui::TextDisabled("+%d unobtainable ingredient(s) hidden", entry.hidden);
+					ImGui::TextDisabled("%s", Tr("$AA_HiddenUnobtainable", "+{} unobtainable ingredient(s) hidden", entry.hidden).c_str());
 				}
 				if (!entry.materials.empty() || entry.undiscovered) {
-					ImGui::TextColored(ToVec4(Colors::kGold), "Synthesized materials");
+					ImGui::TextColored(ToVec4(Colors::kGold), "%s", Tr("$AA_SynthesizedMaterials", "Synthesized materials").c_str());
 					bool first = true;
 					for (const auto* material : entry.materials) {
 						const auto it = owned.find(material->id);
@@ -1160,11 +1177,11 @@ namespace ui::Menu
 							it != owned.end() ? Colors::kGood : Colors::kMaterial, first);
 					}
 					if (entry.undiscovered) {
-						FlowItem("? (a recipe you haven't discovered yet)", Colors::kMuted, first);
+						FlowItem(Tr("$AA_Undiscovered", "? (a recipe you haven't discovered yet)"), Colors::kMuted, first);
 					}
 				}
 				if (!entry.neededBy.empty()) {
-					ImGui::TextColored(ToVec4(Colors::kGold), "Needed by");
+					ImGui::TextColored(ToVec4(Colors::kGold), "%s", Tr("$AA_NeededBy", "Needed by").c_str());
 					ImGui::TextWrapped("%s", RecipeNames(entry.neededBy).c_str());
 				}
 				ImGui::Unindent();
@@ -1178,7 +1195,7 @@ namespace ui::Menu
 			if (!ImGui::BeginTabBar("workshop_tabs")) {
 				return;
 			}
-			if (ImGui::BeginTabItem("Synthesis")) {
+			if (ImGui::BeginTabItem((Tr("$AA_TabSynthesis", "Synthesis") + "###synthesis").c_str())) {
 				const float listWidth = ImGui::GetContentRegionAvail().x * 0.28f;
 				if (ImGui::BeginChild("recipes", { listWidth, 0.0f }, ImGuiChildFlags_Borders)) {
 					DrawRecipeList(a_session);
@@ -1191,7 +1208,7 @@ namespace ui::Menu
 				ImGui::EndChild();
 				ImGui::EndTabItem();
 			}
-			if (ImGui::BeginTabItem("Ingredient Categories")) {
+			if (ImGui::BeginTabItem((Tr("$AA_TabCategories", "Ingredient Categories") + "###categories").c_str())) {
 				DrawCategories(a_session);
 				ImGui::EndTabItem();
 			}
@@ -1458,12 +1475,12 @@ namespace ui::Menu
 			const auto  recipe = Cat().FindRecipe(a_session.recipeId);
 
 			ImGui::PushFont(Renderer::LargeFont());
-			const char* title = "JUDGEMENT RING";
-			ImGui::SetCursorPosX((ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize(title).x) * 0.5f + ImGui::GetCursorPosX());
-			ImGui::TextColored(ToVec4(Colors::kGold), "%s", title);
+			const auto title = Tr("$AA_RingTitle", "JUDGEMENT RING");
+			ImGui::SetCursorPosX((ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize(title.c_str()).x) * 0.5f + ImGui::GetCursorPosX());
+			ImGui::TextColored(ToVec4(Colors::kGold), "%s", title.c_str());
 			ImGui::PopFont();
 			if (recipe) {
-				const auto sub = std::format("Synthesizing {}", recipe->name);
+				const auto sub = Tr("$AA_Synthesizing", "Synthesizing {}", recipe->name);
 				ImGui::SetCursorPosX((ImGui::GetContentRegionAvail().x - ImGui::CalcTextSize(sub.c_str()).x) * 0.5f + ImGui::GetCursorPosX());
 				ImGui::TextDisabled("%s", sub.c_str());
 			}
@@ -1542,22 +1559,24 @@ namespace ui::Menu
 			};
 
 			if (a_session.countdown > 0.0f) {
-				centerText("Ready...", Colors::kParchment, 0.0f);
+				centerText(Tr("$AA_RingReady", "Ready..."), Colors::kParchment, 0.0f);
 			} else if (ring.LastJudgedArea() >= 0 && ring.SinceLastJudgement() < 0.6f) {
 				const auto  result = results[static_cast<std::size_t>(ring.LastJudgedArea())];
 				const float alpha = 1.0f - ring.SinceLastJudgement() / 0.6f;
-				const char* word = result == atelier::AreaResult::kStrike ? "STRIKE!" : result == atelier::AreaResult::kHit ? "HIT" : "MISS";
+				const auto  word = result == atelier::AreaResult::kStrike ? Tr("$AA_RingStrike", "STRIKE!") :
+				                   result == atelier::AreaResult::kHit    ? Tr("$AA_RingHit", "HIT") :
+				                                                            Tr("$AA_RingMiss", "MISS");
 				ImVec4      color = ToVec4(result == atelier::AreaResult::kStrike ? Colors::kGold : result == atelier::AreaResult::kHit ? Colors::kGood : Colors::kBad);
 				color.w = alpha;
 				centerText(word, ImGui::GetColorU32(color), 0.0f);
 			} else if (ring.Finished()) {
 				const auto summary = ring.Summary();
 				if (summary.Perfect()) {
-					centerText("PERFECT!", Colors::kGold, 0.0f);
+					centerText(Tr("$AA_RingPerfect", "PERFECT!"), Colors::kGold, 0.0f);
 				} else if (summary.firstAreaMissed) {
-					centerText("Botched", Colors::kBad, 0.0f);
+					centerText(Tr("$AA_RingBotched", "Botched"), Colors::kBad, 0.0f);
 				} else if (summary.Clean()) {
-					centerText("Success", Colors::kGood, 0.0f);
+					centerText(Tr("$AA_RingSuccess", "Success"), Colors::kGood, 0.0f);
 				} else {
 					centerText(std::format("{} / {}", summary.hits, summary.areas), Colors::kParchment, 0.0f);
 				}
@@ -1568,15 +1587,17 @@ namespace ui::Menu
 			ImGui::Dummy({ avail.x, avail.y - footer });
 
 			if (!ring.Finished()) {
-				ImGui::TextWrapped("Press [Space], [E], left mouse or (A) as the needle crosses each orange hit area. Hits raise quality a little (+2%%); "
-								   "the red strike zone at its end is a critical (+6%%). Striking every area is a Perfect synthesis (+10%% more and +1 item). "
-								   "A miss costs 15%% and ruins the remaining stages. Higher quality means stronger, longer-lasting effects.");
-				const bool skip = ImGui::Button("Skip ring  [Tab] / (Y)") || ImGui::IsKeyPressed(ImGuiKey_Tab, false) ||
+				ImGui::TextWrapped("%s", Tr("$AA_RingHelp",
+											 "Press [Space], [E], left mouse or (A) as the needle crosses each orange hit area. Hits raise quality a little (+2%); "
+											 "the red strike zone at its end is a critical (+6%). Striking every area is a Perfect synthesis (+10% more and +1 item). "
+											 "A miss costs 15% and ruins the remaining stages. Higher quality means stronger, longer-lasting effects.")
+											 .c_str());
+				const bool skip = ImGui::Button(Tr("$AA_SkipRing", "Skip ring  [Tab] / (Y)").c_str()) || ImGui::IsKeyPressed(ImGuiKey_Tab, false) ||
 				                  ImGui::IsKeyPressed(ImGuiKey_GamepadFaceUp, false);
 				a_session.skipMin = ImGui::GetItemRectMin();
 				a_session.skipMax = ImGui::GetItemRectMax();
 				if (ImGui::IsItemHovered()) {
-					ImGui::SetTooltip("Finish this synthesis as Auto mode would: every area is hit, no strike or Perfect bonus, no miss.");
+					ImGui::SetTooltip("%s", Tr("$AA_SkipRingTip", "Finish this synthesis as Auto mode would: every area is hit, no strike or Perfect bonus, no miss.").c_str());
 				}
 				if (skip) {
 					SkipRing(a_session);
@@ -1587,14 +1608,14 @@ namespace ui::Menu
 
 			const auto summary = ring.Summary();
 			const float factor = atelier::RingQualityFactor(summary);
-			ImGui::Text("Hits %d / %d   Strikes %d   Quality", summary.hits, summary.areas, summary.strikes);
+			ImGui::TextUnformatted(Tr("$AA_RingSummary", "Hits {} / {}   Strikes {}   Quality", summary.hits, summary.areas, summary.strikes).c_str());
 			ImGui::SameLine();
 			ImGui::TextColored(ToVec4(factor >= 1.0f ? Colors::kGood : Colors::kBad), "x%.2f", factor);
 			if (summary.firstAreaMissed) {
-				ImGui::TextColored(ToVec4(Colors::kBad), "The mixture curdled at the first stage: quality and yield will suffer.");
+				ImGui::TextColored(ToVec4(Colors::kBad), "%s", Tr("$AA_Curdled", "The mixture curdled at the first stage: quality and yield will suffer.").c_str());
 			}
 			ImGui::BeginDisabled(a_session.sinceFinished < 0.6f);
-			if (ImGui::Button("Continue", { 220.0f * Renderer::Scale(), 0.0f })) {
+			if (ImGui::Button(Tr("$AA_Continue", "Continue").c_str(), { 220.0f * Renderer::Scale(), 0.0f })) {
 				CommitSynthesis(a_session);
 			}
 			ImGui::EndDisabled();
@@ -1615,20 +1636,20 @@ namespace ui::Menu
 			}
 			const auto& result = *a_session.result;
 			if (!result.ok) {
-				ImGui::TextColored(ToVec4(Colors::kBad), "The synthesis failed: %s", result.error.c_str());
-				ImGui::TextDisabled("Nothing was consumed.");
+				ImGui::TextColored(ToVec4(Colors::kBad), "%s", Tr("$AA_Failed", "The synthesis failed: {}", result.error).c_str());
+				ImGui::TextDisabled("%s", Tr("$AA_NothingConsumed", "Nothing was consumed.").c_str());
 			} else {
 				const auto& brew = result.brew;
 				ImGui::PushFont(Renderer::LargeFont());
 				ImGui::TextColored(ToVec4(Colors::kGold), "%s  x%d", brew.name.c_str(), result.yield);
 				ImGui::PopFont();
 				if (!result.yieldBonus.empty()) {
-					ImGui::TextColored(ToVec4(Colors::kGood), "Batch size: %s", result.yieldBonus.c_str());
+					ImGui::TextColored(ToVec4(Colors::kGood), "%s", Tr("$AA_BatchSize", "Batch size: {}", result.yieldBonus).c_str());
 				}
-				ImGui::Text("Quality %d  [%s]", brew.quality, atelier::QualityRank(brew.quality));
+				ImGui::TextUnformatted(Tr("$AA_ResultQuality", "Quality {}  [{}]", brew.quality, atelier::QualityRank(brew.quality)).c_str());
 				if (result.ring.Perfect()) {
 					ImGui::SameLine();
-					ImGui::TextColored(ToVec4(Colors::kGold), "  Perfect synthesis!");
+					ImGui::TextColored(ToVec4(Colors::kGold), "  %s", Tr("$AA_PerfectSynthesis", "Perfect synthesis!").c_str());
 				}
 				ImGui::Separator();
 				for (const auto& effect : brew.effects) {
@@ -1636,17 +1657,13 @@ namespace ui::Menu
 					EffectBreakdownTooltip(effect);
 				}
 				if (brew.kind == atelier::OutputKind::kMaterial) {
-					ImGui::Text("Elements:");
+					ImGui::TextUnformatted(Tr("$AA_ResultElements", "Elements:").c_str());
 					ImGui::SameLine();
 					ElementChips(brew.elements);
-					std::string categories;
-					for (const auto& c : brew.categories) {
-						categories += (categories.empty() ? "" : ", ") + std::format("({})", c);
-					}
-					ImGui::TextDisabled("Counts as %s", categories.c_str());
+					ImGui::TextDisabled("%s", Tr("$AA_CountsAs", "Counts as {}", CategoryList(brew.categories)).c_str());
 				}
 				if (!brew.traits.empty()) {
-					ImGui::Text("Traits:");
+					ImGui::TextUnformatted(Tr("$AA_ResultTraits", "Traits:").c_str());
 					for (const auto& trait : brew.traits) {
 						ImGui::SameLine();
 						ImGui::TextColored(ToVec4(Colors::kMaterial), "<%s>", TraitName(trait).c_str());
@@ -1657,22 +1674,22 @@ namespace ui::Menu
 						}
 					}
 				}
-				ImGui::TextDisabled("Value %d   Weight %.2f", brew.value, brew.weight);
+				ImGui::TextDisabled("%s", Tr("$AA_ValueWeight", "Value {}   Weight {:.2f}", brew.value, brew.weight).c_str());
 				for (const auto& id : result.unlocked) {
 					if (const auto recipe = Cat().FindRecipe(id)) {
 						ImGui::Spacing();
-						ImGui::TextColored(ToVec4(Colors::kGold), "Inspiration! You devised a new recipe: %s", recipe->name.c_str());
+						ImGui::TextColored(ToVec4(Colors::kGold), "%s", Tr("$AA_Inspiration", "Inspiration! You devised a new recipe: {}", recipe->name).c_str());
 					}
 				}
 			}
 
 			ImGui::Spacing();
-			if (ImGui::Button("Back to the workbench")) {
+			if (ImGui::Button(Tr("$AA_BackToBench", "Back to the workbench").c_str())) {
 				a_session.result.reset();
 				a_session.screen = Screen::kWorkshop;
 			}
 			ImGui::SameLine();
-			if (ImGui::Button("Close")) {
+			if (ImGui::Button(Tr("$AA_Close", "Close").c_str())) {
 				RequestClose();
 			}
 		}
@@ -1708,7 +1725,7 @@ namespace ui::Menu
 			if (ImGui::Begin("##atelier_hint", nullptr, flags)) {
 				ImGui::TextColored(ToVec4(Colors::kGold), "[%s]", KeyName(game::Config::Current().hotkeyKeyboard).c_str());
 				ImGui::SameLine();
-				ImGui::TextUnformatted("Atelier Synthesis");
+				ImGui::TextUnformatted(Tr("$AA_Title", "Atelier Synthesis").c_str());
 			}
 			ImGui::End();
 		}
@@ -1748,7 +1765,7 @@ namespace ui::Menu
 			return;  // some other menu (or the console) is open
 		}
 		if (player->IsInCombat()) {
-			Notify("You can't concentrate on alchemy in the middle of a fight.");
+			Notify(Tr("$AA_InCombat", "You can't concentrate on alchemy in the middle of a fight."));
 			return;
 		}
 		std::string reason;
@@ -1794,32 +1811,32 @@ namespace ui::Menu
 		if (ImGui::Begin("Atelier Synthesis", nullptr, flags)) {
 			// Header.
 			ImGui::PushFont(Renderer::LargeFont());
-			ImGui::TextColored(ToVec4(Colors::kGold), "Atelier Synthesis");
+			ImGui::TextColored(ToVec4(Colors::kGold), "%s", Tr("$AA_Title", "Atelier Synthesis").c_str());
 			ImGui::PopFont();
 			ImGui::SameLine();
-			ImGui::TextDisabled("   Alchemy %.0f   (hover for perk bonuses)", session.snapshot.skill);
+			ImGui::TextDisabled("   %s", Tr("$AA_SkillHeader", "Alchemy {:.0f}   (hover for perk bonuses)", session.snapshot.skill).c_str());
 			if (ImGui::IsItemHovered()) {
 				ImGui::BeginTooltip();
 				ImGui::PushTextWrapPos(ImGui::GetFontSize() * 40.0f);
-				ImGui::TextUnformatted("Perk and Fortify Alchemy bonuses, as the vanilla alchemy lab applies them:");
+				ImGui::TextUnformatted(Tr("$AA_PerkHeader", "Perk and Fortify Alchemy bonuses, as the vanilla alchemy lab applies them:").c_str());
 				for (const auto& line : session.snapshot.potencySummary) {
 					ImGui::Bullet();
 					ImGui::TextWrapped("%s", line.c_str());
 				}
 				if (session.snapshot.potencySummary.empty()) {
-					ImGui::TextDisabled("Perks are disabled in the INI.");
+					ImGui::TextDisabled("%s", Tr("$AA_PerksDisabled", "Perks are disabled in the INI.").c_str());
 				}
 				ImGui::PopTextWrapPos();
 				ImGui::EndTooltip();
 			}
-			const char* closeHint = "[Esc] Close";
-			ImGui::SameLine(ImGui::GetWindowWidth() - ImGui::GetStyle().WindowPadding.x - ImGui::CalcTextSize(closeHint).x);
-			ImGui::TextDisabled("%s", closeHint);
+			const auto closeHint = Tr("$AA_EscClose", "[Esc] Close");
+			ImGui::SameLine(ImGui::GetWindowWidth() - ImGui::GetStyle().WindowPadding.x - ImGui::CalcTextSize(closeHint.c_str()).x);
+			ImGui::TextDisabled("%s", closeHint.c_str());
 			if (!session.notice.empty()) {
 				ImGui::TextColored(ToVec4(Colors::kGood), "%s", session.notice.c_str());
 			}
 			for (const auto& error : game::Database::Get().Errors()) {
-				ImGui::TextColored(ToVec4(Colors::kBad), "Data error: %s", error.c_str());
+				ImGui::TextColored(ToVec4(Colors::kBad), "%s", Tr("$AA_DataError", "Data error: {}", error).c_str());
 			}
 			ImGui::Separator();
 
@@ -1831,7 +1848,7 @@ namespace ui::Menu
 				DrawRing(session);
 				break;
 			case Screen::kBrewing:
-				ImGui::TextDisabled("Brewing...");
+				ImGui::TextDisabled("%s", Tr("$AA_Brewing", "Brewing...").c_str());
 				break;
 			case Screen::kResult:
 				DrawResult(session);

@@ -14,22 +14,6 @@ namespace game
 		return a_lhs.size() == a_rhs.size() && Lower(a_lhs) == Lower(a_rhs);
 	}
 
-	std::string Slugify(std::string_view a_name)
-	{
-		std::string out;
-		for (const unsigned char c : a_name) {
-			if (std::isalnum(c)) {
-				out.push_back(static_cast<char>(std::tolower(c)));
-			} else if ((c == ' ' || c == '-' || c == '_') && !out.empty() && out.back() != '_') {
-				out.push_back('_');
-			}
-		}
-		while (!out.empty() && out.back() == '_') {
-			out.pop_back();
-		}
-		return out;
-	}
-
 	namespace
 	{
 		// Names follow CommonLib's enumerators without the leading 'k'.

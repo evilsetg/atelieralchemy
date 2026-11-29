@@ -95,7 +95,9 @@ namespace game
 		void ResolveRingPatterns();
 		void MarkObtainable();
 		void AuditRecipes() const;
+		void TranslateData();
 		void ResolveEffects();
+		void TranslateEffects();
 		void BuildIngredientProfiles();
 		void BuildTemplates();
 		void Validate();

@@ -28,5 +28,11 @@ namespace ui
 	ImU32       ElementColor(atelier::Element a_element);
 	ImU32       KindColor(atelier::OutputKind a_kind);
 	ImVec4      ToVec4(ImU32 a_color);
-	const char* KindLabel(atelier::OutputKind a_kind);
+
+	// Translated labels (see core/Text.h).
+	std::string KindLabel(atelier::OutputKind a_kind);
+	std::string KindLetter(atelier::OutputKind a_kind);  // the recipe list's one-letter marker
+	std::string ElementLabel(atelier::Element a_element);
+	std::string ElementShort(atelier::Element a_element);  // "Fi", "Ic"... on element chips
+	std::string CategoryLabel(std::string_view a_category);
 }

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "core/Text.h"
 #include "core/Types.h"
 
 namespace game
@@ -8,8 +9,7 @@ namespace game
 
 	std::string Lower(std::string_view a_str);
 	bool        IEquals(std::string_view a_lhs, std::string_view a_rhs);
-	// "Blue Mountain Flower" -> "blue_mountain_flower"
-	std::string Slugify(std::string_view a_name);
+	using atelier::Slugify;  // "Blue Mountain Flower" -> "blue_mountain_flower"
 
 	std::optional<RE::ActorValue>                         ParseActorValue(std::string_view a_name);
 	std::string                                           ActorValueName(RE::ActorValue a_av);

@@ -25,7 +25,7 @@ namespace game
 			if (a_brew.kind == atelier::OutputKind::kMaterial) {
 				return a_brew.categories;
 			}
-			return { a_brew.kind == atelier::OutputKind::kPoison ? "Poisons" : "Potions" };
+			return { a_brew.kind == atelier::OutputKind::kPoison ? "Poisons" : "Potions" };  // category ids
 		}
 	}
 
@@ -44,19 +44,21 @@ namespace game
 			for (const auto& [key, info] : db.Effects()) {
 				for (const bool poison : { false, true }) {
 					auto potency = Perks::AlchemyEffectiveness(info.form, poison);
-					const auto label = std::format("{} x{:.2f}{}", poison ? "Poisons" : "Potions", potency.multiplier,
-						potency.breakdown.empty() ? "" : std::format(" ({})", potency.breakdown));
+					const auto label = std::format("{} x{:.2f}{}", poison ? atelier::Tr("$AA_PerkPoisons", "Poisons") : atelier::Tr("$AA_PerkPotions", "Potions"),
+						potency.multiplier, potency.breakdown.empty() ? "" : std::format(" ({})", potency.breakdown));
 					groups[label].push_back(key);
 					(poison ? snapshot.poisonPotency : snapshot.potionPotency)[key] = std::move(potency);
 				}
 			}
 			for (const auto& [label, keys] : groups) {
 				std::string effects;
+				std::string names;
 				for (const auto& key : keys) {
 					effects += (effects.empty() ? "" : ", ") + key;
+					names += (names.empty() ? "" : ", ") + db.EffectName(key);
 				}
 				logger::info("Perk potency: {} for {}", label, effects);
-				snapshot.potencySummary.push_back(std::format("{}: {}", label, effects));
+				snapshot.potencySummary.push_back(std::format("{}: {}", label, names));
 			}
 		}
 
@@ -325,7 +327,7 @@ namespace game
 		const auto& db = Database::Get();
 		const auto  recipe = db.Catalog().FindRecipe(a_request.recipeId);
 		if (!recipe) {
-			result.error = "Unknown recipe.";
+			result.error = atelier::Tr("$AA_ErrorUnknownRecipe", "Unknown recipe.");
 			return result;
 		}
 
@@ -341,12 +343,12 @@ namespace game
 		std::unordered_map<RE::FormID, int> perForm;
 		for (const auto& [index, n] : usage) {
 			if (index < 0 || index >= static_cast<int>(a_snapshot.candidates.size())) {
-				result.error = "Invalid material selection.";
+				result.error = atelier::Tr("$AA_ErrorInvalidSelection", "Invalid material selection.");
 				return result;
 			}
 			const auto& candidate = a_snapshot.candidates[static_cast<std::size_t>(index)];
 			if (n > candidate.available) {
-				result.error = std::format("Not enough {}.", candidate.material.displayName);
+				result.error = atelier::Tr("$AA_ErrorNotEnough", "Not enough {}.", candidate.material.displayName);
 				return result;
 			}
 			perForm[candidate.formID] += n;
@@ -355,7 +357,7 @@ namespace game
 			auto*      form = RE::TESForm::LookupByID<RE::TESBoundObject>(formID);
 			const auto it = counts.find(form);
 			if (!form || it == counts.end() || it->second < n) {
-				result.error = "Some materials are no longer in your inventory.";
+				result.error = atelier::Tr("$AA_ErrorGone", "Some materials are no longer in your inventory.");
 				return result;
 			}
 		}
@@ -363,13 +365,13 @@ namespace game
 		const auto input = BuildInput(a_snapshot, *recipe, a_request.materials, a_request.catalyst, a_request.traits);
 		const auto outcome = atelier::Evaluate(input, db.Catalog(), &a_request.ring, Config::Current().baseTraitSlots);
 		if (!outcome.valid) {
-			result.error = outcome.error.empty() ? "The synthesis cannot be performed." : outcome.error;
+			result.error = outcome.error.empty() ? atelier::Tr("$AA_ErrorCannot", "The synthesis cannot be performed.") : outcome.error;
 			return result;
 		}
 
 		const auto slot = state.CreateBrew(outcome.brew);
 		if (!slot) {
-			result.error = "Your satchel holds too many different brews - sell, drop or use some first.";
+			result.error = atelier::Tr("$AA_ErrorSlotsFull", "Your satchel holds too many different brews - sell, drop or use some first.");
 			return result;
 		}
 
@@ -431,7 +433,7 @@ namespace game
 	{
 		if (!State::Get().FormsAvailable()) {
 			if (a_reason) {
-				*a_reason = "AtelierAlchemy.esp is not active.";
+				*a_reason = atelier::Tr("$AA_ErrorPluginInactive", "AtelierAlchemy.esp is not active.");
 			}
 			return false;
 		}
@@ -451,7 +453,7 @@ namespace game
 			});
 		}
 		if (!found && a_reason) {
-			*a_reason = "You need to be near an alchemy lab.";
+			*a_reason = atelier::Tr("$AA_NeedLab", "You need to be near an alchemy lab.");
 		}
 		return found;
 	}

@@ -119,8 +119,10 @@ namespace game
 			LoadRingPatterns(*doc, name);
 		}
 		ResolveRingPatterns();  // patterns and recipes may come from different files
+		TranslateData();
 
 		ResolveEffects();
+		TranslateEffects();
 		BuildIngredientProfiles();
 		MarkObtainable();
 		AuditRecipes();
@@ -454,6 +456,62 @@ namespace game
 			catalyst.ringSpeedMult = Value<float>(def, "ringSpeed", 1.0f);
 			catalyst.extraRingAreas = Value<int>(def, "extraAreas", 0);
 			_catalog.catalysts[catalyst.itemKey] = std::move(catalyst);
+		}
+	}
+
+	// Keys follow tools/i18n.py, which writes them with this English text into
+	// Interface/Translations/AtelierAlchemy_ENGLISH.txt.
+	void Database::TranslateData()
+	{
+		using atelier::Tr;
+		for (auto& [id, recipe] : _catalog.recipes) {
+			recipe.name = Tr(std::format("$AA_Recipe_{}", id), recipe.name);
+			if (!recipe.description.empty()) {
+				recipe.description = Tr(std::format("$AA_Recipe_{}_Desc", id), recipe.description);
+			}
+			for (auto& line : recipe.lines) {
+				if (!line.name.empty()) {
+					line.name = Tr("$AA_Line_" + Slugify(line.name), line.name);
+				}
+				for (auto& tier : line.tiers) {
+					if (!tier.label.empty()) {
+						tier.label = Tr("$AA_Label_" + Slugify(tier.label), tier.label);
+					}
+				}
+			}
+			for (std::size_t i = 0; i < recipe.unlocks.size(); ++i) {
+				if (auto& hint = recipe.unlocks[i].hint; !hint.empty()) {
+					hint = Tr(std::format("$AA_Recipe_{}_Hint{}", id, i + 1), hint);
+				}
+			}
+		}
+		for (auto& [id, trait] : _catalog.traits) {
+			trait.name = Tr(std::format("$AA_Trait_{}", id), trait.name);
+			if (!trait.description.empty()) {
+				trait.description = Tr(std::format("$AA_Trait_{}_Desc", id), trait.description);
+			}
+		}
+		for (auto& [key, catalyst] : _catalog.catalysts) {
+			if (!catalyst.description.empty()) {
+				catalyst.description = Tr(std::format("$AA_Catalyst_{}_Desc", key), catalyst.description);
+			}
+		}
+	}
+
+	// The plugin's own effects carry their names into the game's menus, so they are renamed
+	// in place. Every other effect already has the game's (localized) name.
+	void Database::TranslateEffects()
+	{
+		for (auto& [key, info] : _effects) {
+			const auto* file = info.form ? info.form->GetFile(0) : nullptr;
+			if (!file || !IEquals(file->GetFilename(), kPluginName)) {
+				continue;
+			}
+			info.name = atelier::Tr(std::format("$AA_Effect_{}", key), info.name);
+			info.form->fullName = info.name;
+			if (const auto* text = atelier::FindTranslation(std::format("$AA_Effect_{}_Desc", key))) {
+				info.form->magicItemDescription = *text;
+			}
 		}
 	}
 

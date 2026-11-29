@@ -157,9 +157,11 @@ namespace game
 			}
 		}
 
+		// The recipe's current name, so brews follow the language the game runs in.
 		std::string BrewDisplayName(const atelier::BrewData& a_brew)
 		{
-			return std::format("{} ({} Q{})", a_brew.name, atelier::QualityRank(a_brew.quality), a_brew.quality);
+			const auto recipe = Database::Get().Catalog().FindRecipe(a_brew.recipeId);
+			return atelier::Tr("$AA_BrewName", "{} ({} Q{})", recipe ? recipe->name : a_brew.name, atelier::QualityRank(a_brew.quality), a_brew.quality);
 		}
 	}
 
