@@ -96,7 +96,8 @@ add_library(imgui STATIC
 	"${imgui_SOURCE_DIR}/backends/imgui_impl_dx11.cpp"
 )
 target_include_directories(imgui PUBLIC "${imgui_SOURCE_DIR}" "${imgui_SOURCE_DIR}/backends")
-target_compile_definitions(imgui PUBLIC IMGUI_DISABLE_OBSOLETE_FUNCTIONS)
+# The menu opens no links: leave out ImGui's ShellExecute handler.
+target_compile_definitions(imgui PUBLIC IMGUI_DISABLE_OBSOLETE_FUNCTIONS IMGUI_DISABLE_DEFAULT_SHELL_FUNCTIONS)
 target_link_libraries(imgui PUBLIC d3d11.lib dxgi.lib d3dcompiler.lib)
 
 # --- nlohmann/json --------------------------------------------------------------

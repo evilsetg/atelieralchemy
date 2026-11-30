@@ -17,10 +17,12 @@ file(GLOB_RECURSE PLUGIN_SOURCES CONFIGURE_DEPENDS
 	"${CMAKE_CURRENT_SOURCE_DIR}/src/*.h"
 )
 
+configure_file(cmake/version.rc.in "${CMAKE_CURRENT_BINARY_DIR}/version.rc" @ONLY)
+
 add_commonlibsse_plugin(
 	${PROJECT_NAME}
 	AUTHOR "Astrid Krein"
-	SOURCES ${PLUGIN_SOURCES}
+	SOURCES ${PLUGIN_SOURCES} "${CMAKE_CURRENT_BINARY_DIR}/version.rc"
 )
 
 target_include_directories(${PROJECT_NAME} PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src")
@@ -30,7 +32,9 @@ target_compile_definitions(${PROJECT_NAME} PRIVATE NOMINMAX WIN32_LEAN_AND_MEAN)
 
 if(MSVC)
 	target_compile_options(${PROJECT_NAME} PRIVATE /W3 /utf-8 /Zc:preprocessor)
-	target_link_options(${PROJECT_NAME} PRIVATE /DEBUG:FULL)
+	# /DEBUG turns off /OPT:REF, which would leave every unused CommonLib Windows API wrapper
+	# (CreateRemoteThread, WriteProcessMemory...) in the DLL, where antivirus heuristics see them.
+	target_link_options(${PROJECT_NAME} PRIVATE /DEBUG:FULL /OPT:REF /OPT:ICF)
 endif()
 
 # Stage the full mod (DLL + data) into dist/ for packaging. A custom target always runs,
