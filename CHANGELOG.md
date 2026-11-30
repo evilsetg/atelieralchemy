@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.6
+
+- Simplified Chinese translation, by [SnackZQ](https://github.com/SnackZQ). It needs a Chinese
+  font: on Windows the mod uses Microsoft YaHei; on Proton or Wine, set `FallbackFontPath` in
+  `AtelierAlchemy.ini`.
+
 ## 0.1.5
 
 ### Translations
