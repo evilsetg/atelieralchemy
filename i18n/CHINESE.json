@@ -1,0 +1,2242 @@
+{
+  "$AA_ErrorSlots": {
+    "english": "Not every ingredient slot is filled.",
+    "translation": "并非所有原料槽都已填满。"
+  },
+  "$AA_ErrorNoRecipe": {
+    "english": "No recipe selected.",
+    "translation": "未选择配方。"
+  },
+  "$AA_BreakdownFactors": {
+    "english": "quality x{:.2f}, traits {:+.0f}%",
+    "translation": "品质 x{:.2f}，特质 {:+.0f}%"
+  },
+  "$AA_BreakdownIni": {
+    "english": "INI x{:.2f}",
+    "translation": "INI x{:.2f}"
+  },
+  "$AA_BreakdownTier": {
+    "english": "tier {:.0f}%",
+    "translation": "层级 {:.0f}%"
+  },
+  "$AA_BreakdownRecipePotency": {
+    "english": "x recipe {:.0f}%",
+    "translation": "x 配方 {:.0f}%"
+  },
+  "$AA_BreakdownBase": {
+    "english": "base",
+    "translation": "基础"
+  },
+  "$AA_BreakdownVanilla": {
+    "english": "vanilla",
+    "translation": "原版"
+  },
+  "$AA_BreakdownDurationScaled": {
+    "english": "{} {:.0f}s x {} ({}, duration traits {:+.0f}%)",
+    "translation": "{} {:.0f}秒 x {}（{}，持续时间特质 {:+.0f}%）"
+  },
+  "$AA_BreakdownMagnitude": {
+    "english": "{} {:.1f} x {} ({})",
+    "translation": "{} {:.1f} x {} ({})"
+  },
+  "$AA_BreakdownCapped": {
+    "english": "capped at {:.0f}",
+    "translation": "上限为 {:.0f}"
+  },
+  "$AA_BreakdownDuration": {
+    "english": "duration: {} {:.0f}s x quality {:.2f}, traits {:+.0f}%",
+    "translation": "持续时间：{} {:.0f}秒 x 品质 {:.2f}，特质 {:+.0f}%"
+  },
+  "$AA_BreakdownDurationCapped": {
+    "english": "duration capped at {}s",
+    "translation": "持续时间上限为 {}秒"
+  },
+  "$AA_BreakdownRecipe": {
+    "english": "recipe {:.1f} x perks {:.2f} ({})",
+    "translation": "配方 {:.1f} x 专长 {:.2f}（{}）"
+  },
+  "$AA_BreakdownRecipeDuration": {
+    "english": "duration: recipe {}s x quality {:.2f}, traits {:+.0f}%",
+    "translation": "持续时间：配方 {}秒 x 品质 {:.2f}，特质 {:+.0f}%"
+  },
+  "$AA_ErrorNoTier": {
+    "english": "No effect line has reached its first tier yet.",
+    "translation": "尚无效果线达到第一层级。"
+  },
+  "$AA_BrewName": {
+    "english": "{} ({} Q{})",
+    "translation": "{}（{} Q{}）"
+  },
+  "$AA_PerkPoisons": {
+    "english": "Poisons",
+    "translation": "毒药"
+  },
+  "$AA_PerkPotions": {
+    "english": "Potions",
+    "translation": "药水"
+  },
+  "$AA_ErrorUnknownRecipe": {
+    "english": "Unknown recipe.",
+    "translation": "未知配方。"
+  },
+  "$AA_ErrorInvalidSelection": {
+    "english": "Invalid material selection.",
+    "translation": "材料选择无效。"
+  },
+  "$AA_ErrorNotEnough": {
+    "english": "Not enough {}.",
+    "translation": "{}不足。"
+  },
+  "$AA_ErrorGone": {
+    "english": "Some materials are no longer in your inventory.",
+    "translation": "部分材料已不在你的物品栏中。"
+  },
+  "$AA_ErrorCannot": {
+    "english": "The synthesis cannot be performed.",
+    "translation": "无法进行合成。"
+  },
+  "$AA_ErrorSlotsFull": {
+    "english": "Your satchel holds too many different brews - sell, drop or use some first.",
+    "translation": "你的挎包装了太多不同的酿造品——请先出售、丢弃或使用一些。"
+  },
+  "$AA_ErrorPluginInactive": {
+    "english": "AtelierAlchemy.esp is not active.",
+    "translation": "AtelierAlchemy.esp 未激活。"
+  },
+  "$AA_NeedLab": {
+    "english": "You need to be near an alchemy lab.",
+    "translation": "你需要靠近炼金台。"
+  },
+  "$AA_NewRecipe": {
+    "english": "New recipe: {}",
+    "translation": "新配方：{}"
+  },
+  "$AA_ForSeconds": {
+    "english": "for {}s",
+    "translation": "持续 {}秒"
+  },
+  "$AA_TierShareOfBase": {
+    "english": "{}  ({:.0f}% of base)",
+    "translation": "{}  （基础的 {:.0f}%）"
+  },
+  "$AA_TierShareOfVanilla": {
+    "english": "{}  ({:.0f}% of vanilla)",
+    "translation": "{}  （原版的 {:.0f}%）"
+  },
+  "$AA_TierBase": {
+    "english": "{} (base)",
+    "translation": "{}（基础）"
+  },
+  "$AA_TierQuality": {
+    "english": "Quality +{}",
+    "translation": "品质 +{}"
+  },
+  "$AA_TierYield": {
+    "english": "Yield +{}",
+    "translation": "产量 +{}"
+  },
+  "$AA_TierTraitSlot": {
+    "english": "Trait slot +{}",
+    "translation": "特质槽 +{}"
+  },
+  "$AA_TierElement": {
+    "english": "Product gains {} +{}",
+    "translation": "产物获得 {} +{}"
+  },
+  "$AA_TraitStat": {
+    "english": "{} {:+.0f}%",
+    "translation": "{} {:+.0f}%"
+  },
+  "$AA_Magnitude": {
+    "english": "Magnitude",
+    "translation": "强度"
+  },
+  "$AA_Duration": {
+    "english": "Duration",
+    "translation": "持续时间"
+  },
+  "$AA_Value": {
+    "english": "Value",
+    "translation": "价值"
+  },
+  "$AA_Weight": {
+    "english": "Weight",
+    "translation": "重量"
+  },
+  "$AA_TraitQuality": {
+    "english": "Quality {:+}",
+    "translation": "品质 {:+}"
+  },
+  "$AA_TraitRingWidth": {
+    "english": "Judgement Ring hit areas {:+.0f} deg",
+    "translation": "审判之环命中区域 {:+.0f} 度"
+  },
+  "$AA_TraitElement": {
+    "english": "{} {:+} in every synthesis it is used in",
+    "translation": "在每次使用它的合成中 {} {:+}"
+  },
+  "$AA_PotionsOnly": {
+    "english": "Only inherited by potions.",
+    "translation": "仅由药水继承。"
+  },
+  "$AA_PoisonsOnly": {
+    "english": "Only inherited by poisons.",
+    "translation": "仅由毒药继承。"
+  },
+  "$AA_FillsSlots": {
+    "english": "Fills {} slots",
+    "translation": "占用 {} 个槽位"
+  },
+  "$AA_UsedBy": {
+    "english": "Used by: {}",
+    "translation": "用于：{}"
+  },
+  "$AA_CandidateQuality": {
+    "english": "Quality {} ({})   x{} available",
+    "translation": "品质 {}（{}）   可用 x{}"
+  },
+  "$AA_Catalyst": {
+    "english": "Catalyst",
+    "translation": "催化剂"
+  },
+  "$AA_CandidateLabel": {
+    "english": "{}  Q{} [{}]",
+    "translation": "{}  Q{} [{}]"
+  },
+  "$AA_RecipeBook": {
+    "english": "Recipe Book  ({})",
+    "translation": "配方书  （{}）"
+  },
+  "$AA_RecipeSearch": {
+    "english": "Search recipes, effects, ingredients",
+    "translation": "搜索配方、效果、原料"
+  },
+  "$AA_RecipeSearchTip": {
+    "english": "Matches recipe names, the effects they can make, what they need and the slots materials fill.",
+    "translation": "匹配配方名称、可产生的效果、所需材料以及材料占用的槽位。"
+  },
+  "$AA_NoRecipeMatches": {
+    "english": "No known recipe matches.",
+    "translation": "没有已知配方匹配。"
+  },
+  "$AA_ListLevel": {
+    "english": "Lv {}",
+    "translation": "等级 {}"
+  },
+  "$AA_IdeaSynthesize": {
+    "english": "Synthesize {}",
+    "translation": "合成 {}"
+  },
+  "$AA_IdeaUsingItem": {
+    "english": "using {}",
+    "translation": "使用 {}"
+  },
+  "$AA_IdeaUsingCategory": {
+    "english": "using a ({})",
+    "translation": "使用一个（{}）"
+  },
+  "$AA_IdeaQuality": {
+    "english": "at quality {}+",
+    "translation": "品质 {}+"
+  },
+  "$AA_IdeaEnd": {
+    "english": ".",
+    "translation": "。"
+  },
+  "$AA_IdeaSkill": {
+    "english": "Reach Alchemy {} to devise a new recipe.",
+    "translation": "达到炼金术 {} 以设计新配方。"
+  },
+  "$AA_Ideas": {
+    "english": "Ideas",
+    "translation": "构思"
+  },
+  "$AA_Sort": {
+    "english": "Sort:",
+    "translation": "排序："
+  },
+  "$AA_SortName": {
+    "english": "Name",
+    "translation": "名称"
+  },
+  "$AA_PickEmpty": {
+    "english": "(empty)",
+    "translation": "（空）"
+  },
+  "$AA_NothingFits": {
+    "english": "You have nothing that fits.",
+    "translation": "你没有合适的材料。"
+  },
+  "$AA_SlotEmpty": {
+    "english": "- empty -",
+    "translation": "- 空 -"
+  },
+  "$AA_Find": {
+    "english": "Find",
+    "translation": "查找"
+  },
+  "$AA_FindTip": {
+    "english": "Sort ingredient choices by {} and highlight it, to raise this line.",
+    "translation": "按 {} 排序原料选择并高亮它，以提升此效果线。"
+  },
+  "$AA_TraitsHeader": {
+    "english": "Traits  ({} / {} slots)",
+    "translation": "特质  （{} / {} 槽）"
+  },
+  "$AA_NoTraits": {
+    "english": "None of the chosen materials carry traits.",
+    "translation": "所选材料均不携带特质。"
+  },
+  "$AA_Inherited": {
+    "english": "Inherited: {}",
+    "translation": "继承：{}"
+  },
+  "$AA_RingNormal": {
+    "english": "Normal",
+    "translation": "普通"
+  },
+  "$AA_RingEasy": {
+    "english": "Easy",
+    "translation": "简单"
+  },
+  "$AA_RingAuto": {
+    "english": "Auto",
+    "translation": "自动"
+  },
+  "$AA_JudgementRing": {
+    "english": "Judgement Ring",
+    "translation": "审判之环"
+  },
+  "$AA_RingNormalTip": {
+    "english": "The full Judgement Ring: hits and strikes raise quality, a Perfect adds an item.",
+    "translation": "完整的审判之环：命中和暴击提升品质，完美增加一件物品。"
+  },
+  "$AA_RingEasyTip": {
+    "english": "Slower needle, wider areas, and a miss doesn't end the ring.",
+    "translation": "指针更慢，区域更宽，失误不会结束此环。"
+  },
+  "$AA_RingAutoTip": {
+    "english": "Every area is hit automatically: no miss, but no hit, strike or Perfect bonus.",
+    "translation": "每个区域自动命中：无失误，但也无命中、暴击或完美加成。"
+  },
+  "$AA_RingStandard": {
+    "english": "standard",
+    "translation": "标准"
+  },
+  "$AA_RingPreview": {
+    "english": "Judgement Ring: {}",
+    "translation": "审判之环：{}"
+  },
+  "$AA_RingPreviewAreas": {
+    "english": "{} areas, needle {:.0f} deg/s",
+    "translation": "{} 个区域，指针 {:.0f} 度/秒"
+  },
+  "$AA_RingPreviewTip": {
+    "english": "Orange: hit area. Red: strike area. Areas grow with skill, catalysts and Steady traits.",
+    "translation": "橙色：命中区域。红色：暴击区域。区域随技能、催化剂和稳定特质增大。"
+  },
+  "$AA_ChooseRecipe": {
+    "english": "Choose a recipe from your recipe book.",
+    "translation": "从你的配方书中选择一个配方。"
+  },
+  "$AA_Intro": {
+    "english": "Every recipe asks for ingredients by name or by category. Their elements - Fire, Ice, Lightning and Wind - fill the recipe's effect lines and unlock stronger effects. Quality and traits are passed on to what you brew. Finish each synthesis by stopping the Judgement Ring inside its hit areas.",
+    "translation": "每个配方按名称或类别要求原料。它们的元素——火、冰、闪电和风——填充配方的效果线并解锁更强效果。品质和特质会传递给你酿造的产品。每次合成结束时，在审判之环的命中区域内停下指针。"
+  },
+  "$AA_Level": {
+    "english": "Level {}",
+    "translation": "等级 {}"
+  },
+  "$AA_Ingredients": {
+    "english": "Ingredients",
+    "translation": "原料"
+  },
+  "$AA_CatalystOptional": {
+    "english": "Catalyst (optional)",
+    "translation": "催化剂（可选）"
+  },
+  "$AA_AutoFill": {
+    "english": "Auto-fill",
+    "translation": "自动填充"
+  },
+  "$AA_Clear": {
+    "english": "Clear",
+    "translation": "清除"
+  },
+  "$AA_Elements": {
+    "english": "Elements",
+    "translation": "元素"
+  },
+  "$AA_EffectLines": {
+    "english": "Effect Lines",
+    "translation": "效果线"
+  },
+  "$AA_Expected": {
+    "english": "Expected quality ~{} [{}]   Yield {}   Value {}",
+    "translation": "预期品质 ~{} [{}]   产量 {}   价值 {}"
+  },
+  "$AA_FillSlots": {
+    "english": "Fill every ingredient slot to synthesize.",
+    "translation": "填满每个原料槽以进行合成。"
+  },
+  "$AA_Synthesize": {
+    "english": "Synthesize!",
+    "translation": "合成！"
+  },
+  "$AA_CategorySearch": {
+    "english": "Search categories or ingredients",
+    "translation": "搜索类别或原料"
+  },
+  "$AA_OwnedOnly": {
+    "english": "Only what I carry",
+    "translation": "仅携带物品"
+  },
+  "$AA_ShowUnobtainable": {
+    "english": "Show unobtainable",
+    "translation": "显示无法获得的"
+  },
+  "$AA_ShowUnobtainableTip": {
+    "english": "Also list ingredients that no NPC, container, plant, crafting recipe or loot list in your load order provides,\ne.g. from asset files of mods that aren't installed. Hover an ingredient to see its plugin.",
+    "translation": "同时列出你的加载顺序中没有任何 NPC、容器、植物、制作配方或战利品列表提供的原料，\n例如来自未安装模组的资源文件。将鼠标悬停在原料上可查看其插件。"
+  },
+  "$AA_CategoryHeader": {
+    "english": "({})   {} of {} kinds carried",
+    "translation": "（{}）   携带 {} / {} 种"
+  },
+  "$AA_AnyPotion": {
+    "english": "Any potion you have synthesized fits this slot.",
+    "translation": "任何你已合成的药水都适合此槽位。"
+  },
+  "$AA_AnyPoison": {
+    "english": "Any poison you have synthesized fits this slot.",
+    "translation": "任何你已合成的毒药都适合此槽位。"
+  },
+  "$AA_Unobtainable": {
+    "english": "{} (unobtainable)",
+    "translation": "{}（无法获得）"
+  },
+  "$AA_FromPlugin": {
+    "english": "From {}",
+    "translation": "来自 {}"
+  },
+  "$AA_UnknownPlugin": {
+    "english": "an unknown plugin",
+    "translation": "一个未知插件"
+  },
+  "$AA_NoSource": {
+    "english": "No NPC, container, plant, crafting recipe or loot list in your load order provides it.",
+    "translation": "你的加载顺序中没有任何 NPC、容器、植物、制作配方或战利品列表提供它。"
+  },
+  "$AA_HiddenUnobtainable": {
+    "english": "+{} unobtainable ingredient(s) hidden",
+    "translation": "已隐藏 +{} 种无法获得的原料"
+  },
+  "$AA_SynthesizedMaterials": {
+    "english": "Synthesized materials",
+    "translation": "合成材料"
+  },
+  "$AA_Undiscovered": {
+    "english": "? (a recipe you haven't discovered yet)",
+    "translation": "？（你尚未发现的配方）"
+  },
+  "$AA_NeededBy": {
+    "english": "Needed by",
+    "translation": "所需于"
+  },
+  "$AA_TabSynthesis": {
+    "english": "Synthesis",
+    "translation": "合成"
+  },
+  "$AA_TabCategories": {
+    "english": "Ingredient Categories",
+    "translation": "原料类别"
+  },
+  "$AA_RingTitle": {
+    "english": "JUDGEMENT RING",
+    "translation": "审判之环"
+  },
+  "$AA_Synthesizing": {
+    "english": "Synthesizing {}",
+    "translation": "正在合成 {}"
+  },
+  "$AA_RingReady": {
+    "english": "Ready...",
+    "translation": "准备……"
+  },
+  "$AA_RingStrike": {
+    "english": "STRIKE!",
+    "translation": "暴击！"
+  },
+  "$AA_RingHit": {
+    "english": "HIT",
+    "translation": "命中"
+  },
+  "$AA_RingMiss": {
+    "english": "MISS",
+    "translation": "失误"
+  },
+  "$AA_RingPerfect": {
+    "english": "PERFECT!",
+    "translation": "完美！"
+  },
+  "$AA_RingBotched": {
+    "english": "Botched",
+    "translation": "搞砸了"
+  },
+  "$AA_RingSuccess": {
+    "english": "Success",
+    "translation": "成功"
+  },
+  "$AA_RingHelp": {
+    "english": "Press [Space], [E], left mouse or (A) as the needle crosses each orange hit area. Hits raise quality a little (+2%); the red strike zone at its end is a critical (+6%). Striking every area is a Perfect synthesis (+10% more and +1 item). A miss costs 15% and ruins the remaining stages. Higher quality means stronger, longer-lasting effects.",
+    "translation": "当指针穿过每个橙色命中区域时按 [空格]、[E]、鼠标左键或 (A)。命中略微提升品质（+2%）；其末端的红色暴击区域为暴击（+6%）。击中每个区域即为完美合成（额外 +10% 和 +1 件物品）。失误损失 15% 并毁掉剩余阶段。更高品质意味着更强、更持久的效果。"
+  },
+  "$AA_SkipRing": {
+    "english": "Skip ring  [Tab] / (Y)",
+    "translation": "跳过此环  [Tab] / (Y)"
+  },
+  "$AA_SkipRingTip": {
+    "english": "Finish this synthesis as Auto mode would: every area is hit, no strike or Perfect bonus, no miss.",
+    "translation": "按自动模式完成此合成：每个区域均命中，无暴击或完美加成，无失误。"
+  },
+  "$AA_RingSummary": {
+    "english": "Hits {} / {}   Strikes {}   Quality",
+    "translation": "命中 {} / {}   暴击 {}   品质"
+  },
+  "$AA_Curdled": {
+    "english": "The mixture curdled at the first stage: quality and yield will suffer.",
+    "translation": "混合物在第一阶段凝结：品质和产量将受影响。"
+  },
+  "$AA_Continue": {
+    "english": "Continue",
+    "translation": "继续"
+  },
+  "$AA_Failed": {
+    "english": "The synthesis failed: {}",
+    "translation": "合成失败：{}"
+  },
+  "$AA_NothingConsumed": {
+    "english": "Nothing was consumed.",
+    "translation": "未消耗任何物品。"
+  },
+  "$AA_BatchSize": {
+    "english": "Batch size: {}",
+    "translation": "批量大小：{}"
+  },
+  "$AA_ResultQuality": {
+    "english": "Quality {}  [{}]",
+    "translation": "品质 {}  [{}]"
+  },
+  "$AA_PerfectSynthesis": {
+    "english": "Perfect synthesis!",
+    "translation": "完美合成！"
+  },
+  "$AA_ResultElements": {
+    "english": "Elements:",
+    "translation": "元素："
+  },
+  "$AA_CountsAs": {
+    "english": "Counts as {}",
+    "translation": "视为 {}"
+  },
+  "$AA_ResultTraits": {
+    "english": "Traits:",
+    "translation": "特质："
+  },
+  "$AA_ValueWeight": {
+    "english": "Value {}   Weight {:.2f}",
+    "translation": "价值 {}   重量 {:.2f}"
+  },
+  "$AA_Inspiration": {
+    "english": "Inspiration! You devised a new recipe: {}",
+    "translation": "灵感！你设计了一个新配方：{}"
+  },
+  "$AA_BackToBench": {
+    "english": "Back to the workbench",
+    "translation": "返回工作台"
+  },
+  "$AA_Close": {
+    "english": "Close",
+    "translation": "关闭"
+  },
+  "$AA_Title": {
+    "english": "Atelier Synthesis",
+    "translation": "工坊合成"
+  },
+  "$AA_InCombat": {
+    "english": "You can't concentrate on alchemy in the middle of a fight.",
+    "translation": "战斗中你无法专注于炼金术。"
+  },
+  "$AA_SkillHeader": {
+    "english": "Alchemy {:.0f}   (hover for perk bonuses)",
+    "translation": "炼金术 {:.0f}   （悬停查看专长加成）"
+  },
+  "$AA_PerkHeader": {
+    "english": "Perk and Fortify Alchemy bonuses, as the vanilla alchemy lab applies them:",
+    "translation": "专长和强化炼金加成，如原版炼金台所应用："
+  },
+  "$AA_PerksDisabled": {
+    "english": "Perks are disabled in the INI.",
+    "translation": "INI 中已禁用专长。"
+  },
+  "$AA_EscClose": {
+    "english": "[Esc] Close",
+    "translation": "[Esc] 关闭"
+  },
+  "$AA_DataError": {
+    "english": "Data error: {}",
+    "translation": "数据错误：{}"
+  },
+  "$AA_Brewing": {
+    "english": "Brewing...",
+    "translation": "正在酿造……"
+  },
+  "$AA_Kind_Potion": {
+    "english": "Potion",
+    "translation": "药水"
+  },
+  "$AA_Kind_Poison": {
+    "english": "Poison",
+    "translation": "毒药"
+  },
+  "$AA_Kind_Material": {
+    "english": "Material",
+    "translation": "材料"
+  },
+  "$AA_Kind_Potion_Letter": {
+    "english": "P",
+    "translation": "药"
+  },
+  "$AA_Kind_Poison_Letter": {
+    "english": "P",
+    "translation": "毒"
+  },
+  "$AA_Kind_Material_Letter": {
+    "english": "M",
+    "translation": "材"
+  },
+  "$AA_Element_Fire": {
+    "english": "Fire",
+    "translation": "火"
+  },
+  "$AA_Element_Ice": {
+    "english": "Ice",
+    "translation": "冰"
+  },
+  "$AA_Element_Lightning": {
+    "english": "Lightning",
+    "translation": "闪电"
+  },
+  "$AA_Element_Wind": {
+    "english": "Wind",
+    "translation": "风"
+  },
+  "$AA_Element_Fire_Short": {
+    "english": "Fi",
+    "translation": "火"
+  },
+  "$AA_Element_Ice_Short": {
+    "english": "Ic",
+    "translation": "冰"
+  },
+  "$AA_Element_Lightning_Short": {
+    "english": "Li",
+    "translation": "电"
+  },
+  "$AA_Element_Wind_Short": {
+    "english": "Wi",
+    "translation": "风"
+  },
+  "$AA_Recipe_alchemist_ash": {
+    "english": "Alchemist's Ash",
+    "translation": "炼金术士之灰"
+  },
+  "$AA_Recipe_alchemist_ash_Desc": {
+    "english": "Calcined remains, ground fine. A stable, fiery base that binds strong ingredients together.",
+    "translation": "煅烧后的遗骸，研磨精细。一种稳定、炽热的基础材料，能将强力原料结合在一起。"
+  },
+  "$AA_Recipe_alchemist_ash_Hint1": {
+    "english": "An Alchemist's Ash of quality 60 or more might crystallize into something greater.",
+    "translation": "品质 60 或以上的炼金术士之灰可能结晶成更伟大的东西。"
+  },
+  "$AA_Recipe_distilled_water": {
+    "english": "Distilled Water",
+    "translation": "蒸馏水"
+  },
+  "$AA_Recipe_distilled_water_Desc": {
+    "english": "The foundation of nearly every brew. Boil any plant matter with salt and keep what condenses.",
+    "translation": "几乎所有酿造的基础。将任何植物与盐煮沸，保留冷凝物。"
+  },
+  "$AA_Recipe_distilled_water_Hint1": {
+    "english": "Distill water over something that drifts between worlds...",
+    "translation": "在介于世界之间的事物上蒸馏水……"
+  },
+  "$AA_Recipe_distilled_water_Hint2": {
+    "english": "Clean water draws out more than herbs. Try steeping blossoms in it...",
+    "translation": "清水比草药能提取更多。试试在其中浸泡花朵……"
+  },
+  "$AA_Recipe_herbal_extract": {
+    "english": "Herbal Extract",
+    "translation": "草药提取物"
+  },
+  "$AA_Recipe_herbal_extract_Desc": {
+    "english": "Leaves and roots steeped until the water turns green and bitter. The backbone of restorative brews.",
+    "translation": "叶子和根浸泡至水变绿发苦。恢复性酿造品的支柱。"
+  },
+  "$AA_Recipe_beast_tallow": {
+    "english": "Beast Tallow",
+    "translation": "兽脂"
+  },
+  "$AA_Recipe_beast_tallow_Desc": {
+    "english": "Animal fat rendered over embers with a little ash. Binds strong ingredients and carries them into the blood.",
+    "translation": "动物脂肪与少许灰烬在余烬上熬炼。结合强力原料并将其带入血液。"
+  },
+  "$AA_Recipe_fungal_paste": {
+    "english": "Fungal Paste",
+    "translation": "真菌糊"
+  },
+  "$AA_Recipe_fungal_paste_Desc": {
+    "english": "Mushrooms ground with salt into a pale, cold paste. Draws out the mind's virtues - and its poisons.",
+    "translation": "蘑菇与盐研磨成苍白、冰冷的糊。提取心灵的德性——及其毒素。"
+  },
+  "$AA_Recipe_floral_tincture": {
+    "english": "Floral Tincture",
+    "translation": "花卉酊剂"
+  },
+  "$AA_Recipe_floral_tincture_Desc": {
+    "english": "Blossoms macerated in a clear solvent. Light, fragrant and quick to carry an effect to the senses.",
+    "translation": "花朵在清澈溶剂中浸渍。轻盈、芬芳，迅速将效果传达至感官。"
+  },
+  "$AA_Recipe_concentrated_venom": {
+    "english": "Concentrated Venom",
+    "translation": "浓缩毒液"
+  },
+  "$AA_Recipe_concentrated_venom_Desc": {
+    "english": "Venom glands and spores reduced in a solvent until a single drop is enough. Handle with gloves.",
+    "translation": "毒腺和孢子在一溶剂中浓缩至一滴足矣。请戴手套处理。"
+  },
+  "$AA_Recipe_spirit_essence": {
+    "english": "Spirit Essence",
+    "translation": "灵魂精华"
+  },
+  "$AA_Recipe_spirit_essence_Desc": {
+    "english": "A shimmering liquid that clings to the glass. Carries the virtues of other ingredients across.",
+    "translation": "一种附着于玻璃的微光液体。传递其他原料的德性。"
+  },
+  "$AA_Recipe_spirit_essence_Hint1": {
+    "english": "Bind a Spirit Essence with Philosopher's Salt...",
+    "translation": "将灵魂精华与哲人盐结合……"
+  },
+  "$AA_Recipe_spirit_essence_Hint2": {
+    "english": "A flawless Spirit Essence, joined with an extract and a tincture, might yield the fifth essence...",
+    "translation": "一份完美的灵魂精华，与提取物和酊剂结合，可能产生第五元素……"
+  },
+  "$AA_Recipe_philosopher_salt": {
+    "english": "Philosopher's Salt",
+    "translation": "哲人盐"
+  },
+  "$AA_Recipe_philosopher_salt_Desc": {
+    "english": "Salt that remembers every element it has touched. Prized as a catalyst.",
+    "translation": "记住了它所接触过的每一种元素的盐。作为催化剂备受珍视。"
+  },
+  "$AA_Recipe_aether_crystal": {
+    "english": "Aether Crystal",
+    "translation": "以太水晶"
+  },
+  "$AA_Recipe_aether_crystal_Desc": {
+    "english": "A fragment of solidified Magicka. As a catalyst, it lets the Judgement Ring sing.",
+    "translation": "凝固魔法的一枚碎片。作为催化剂，它让审判之环歌唱。"
+  },
+  "$AA_Recipe_quintessence": {
+    "english": "Quintessence",
+    "translation": "第五元素"
+  },
+  "$AA_Recipe_quintessence_Desc": {
+    "english": "The fifth essence: every virtue of a brew drawn together into one shining drop.",
+    "translation": "第五元素：酿造品的每一种德性汇聚成一滴闪亮之滴。"
+  },
+  "$AA_Recipe_healing_salve": {
+    "english": "Healing Salve",
+    "translation": "治疗药膏"
+  },
+  "$AA_Recipe_healing_salve_Desc": {
+    "english": "Every alchemist's first lesson. Herbs steeped in distilled water.",
+    "translation": "每位炼金术士的第一课。草药浸泡在蒸馏水中。"
+  },
+  "$AA_Recipe_healing_salve_Hint1": {
+    "english": "Brew a Healing Salve with the chiming root that grows near water...",
+    "translation": "用生长在水边的鸣响之根酿造治疗药膏……"
+  },
+  "$AA_Recipe_healing_salve_Hint2": {
+    "english": "Salt in a Healing Salve does more than sting a wound...",
+    "translation": "治疗药膏中的盐不仅仅是让伤口刺痛……"
+  },
+  "$AA_Recipe_mana_tonic": {
+    "english": "Mana Tonic",
+    "translation": "法力补剂"
+  },
+  "$AA_Recipe_mana_tonic_Desc": {
+    "english": "A cool, bitter tonic favoured by the College of Winterhold.",
+    "translation": "一种清凉、苦涩的补剂，冬堡学院的最爱。"
+  },
+  "$AA_Recipe_mana_tonic_Hint1": {
+    "english": "A Mana Tonic brewed with something from Oblivion could sharpen the mind...",
+    "translation": "用来自湮灭的东西酿造的法力补剂可能使头脑更敏锐……"
+  },
+  "$AA_Recipe_mana_tonic_Hint2": {
+    "english": "Sweeten a Mana Tonic with fruit and see whose tongue it loosens...",
+    "translation": "用水果甜化法力补剂，看看能让谁吐露真言……"
+  },
+  "$AA_Recipe_mana_tonic_Hint3": {
+    "english": "Grind the mushrooms of a fine Mana Tonic with salt instead of steeping them...",
+    "translation": "将上等法力补剂的蘑菇与盐研磨而不是浸泡……"
+  },
+  "$AA_Recipe_stamina_draught": {
+    "english": "Stamina Draught",
+    "translation": "耐力药剂"
+  },
+  "$AA_Recipe_stamina_draught_Desc": {
+    "english": "A hearty draught for long marches and longer fights.",
+    "translation": "为长途行军和更漫长战斗准备的丰盛药剂。"
+  },
+  "$AA_Recipe_stamina_draught_Hint1": {
+    "english": "Thicken a Stamina Draught with Alchemist's Ash...",
+    "translation": "用炼金术士之灰增稠耐力药剂……"
+  },
+  "$AA_Recipe_stamina_draught_Hint2": {
+    "english": "A Stamina Draught brewed with something from the river might let you breathe like one...",
+    "translation": "用来自河流的东西酿造的耐力药剂可能让你像鱼一样呼吸……"
+  },
+  "$AA_Recipe_stamina_draught_Hint3": {
+    "english": "A good Stamina Draught leaves fat floating on top. Rendered with ash, it could bind other brews...",
+    "translation": "好的耐力药剂顶部会浮着脂肪。与灰一起熬炼，可以结合其他酿造品……"
+  },
+  "$AA_Recipe_mariners_draught": {
+    "english": "Mariner's Draught",
+    "translation": "水手药剂"
+  },
+  "$AA_Recipe_mariners_draught_Desc": {
+    "english": "Sailors swear by it: a briny draught that lets the lungs forget they need air.",
+    "translation": "水手们对它深信不疑：一种咸味的药剂，让肺忘记它们需要空气。"
+  },
+  "$AA_Recipe_purifying_draught": {
+    "english": "Purifying Draught",
+    "translation": "净化药剂"
+  },
+  "$AA_Recipe_purifying_draught_Desc": {
+    "english": "Salted herb water, boiled twice. Plain, bitter and reliable against sickness.",
+    "translation": "盐渍草药水，煮两次。平淡、苦涩，对抗疾病可靠。"
+  },
+  "$AA_Recipe_couriers_tonic": {
+    "english": "Courier's Tonic",
+    "translation": "信使补剂"
+  },
+  "$AA_Recipe_couriers_tonic_Desc": {
+    "english": "Fruit-sweet and quick to act. Couriers drink it before the long road between holds.",
+    "translation": "果味甜香，起效迅速。信使们在领地间的长路前饮用。"
+  },
+  "$AA_Recipe_bards_honeywine": {
+    "english": "Bard's Honeywine",
+    "translation": "吟游诗人蜜酒"
+  },
+  "$AA_Recipe_bards_honeywine_Desc": {
+    "english": "Mulled fruit and blossoms. Loosens the tongue and charms the listener.",
+    "translation": "热过的水果和花朵。放松舌头，迷住听众。"
+  },
+  "$AA_Recipe_hunters_draught": {
+    "english": "Hunter's Draught",
+    "translation": "猎人药剂"
+  },
+  "$AA_Recipe_hunters_draught_Desc": {
+    "english": "Brewed in the field from what the hunt provides. Sharpens the eye and quiets the step.",
+    "translation": "在野外用狩猎所得酿造。锐化眼力，安静脚步。"
+  },
+  "$AA_Recipe_elemental_ward": {
+    "english": "Elemental Ward",
+    "translation": "元素护盾"
+  },
+  "$AA_Recipe_elemental_ward_Desc": {
+    "english": "Coats the skin against fire, frost and lightning. Which, depends on the elements you feed it.",
+    "translation": "在皮肤上覆盖一层对抗火焰、冰霜和闪电的护罩。具体是哪种，取决于你喂给它的元素。"
+  },
+  "$AA_Recipe_elemental_ward_Hint1": {
+    "english": "Invert an Elemental Ward with something Daedric...",
+    "translation": "用某种魔族的东西反转元素护盾……"
+  },
+  "$AA_Recipe_elemental_ward_Hint2": {
+    "english": "An Elemental Ward made with the hide of a monster could stand against dragonfire...",
+    "translation": "用怪物皮制成的元素护盾可以抵御龙火……"
+  },
+  "$AA_Recipe_shadow_draught": {
+    "english": "Shadow Draught",
+    "translation": "暗影药剂"
+  },
+  "$AA_Recipe_shadow_draught_Desc": {
+    "english": "Thieves' Guild favourite. Smells of nothing at all, which is the point.",
+    "translation": "盗贼公会的最爱。闻起来什么都没有，这正是重点。"
+  },
+  "$AA_Recipe_shadow_draught_Hint1": {
+    "english": "A Shadow Draught thinned with Spirit Essence might hide more than your footsteps...",
+    "translation": "用灵魂精华稀释的暗影药剂可能隐藏的不仅仅是你的脚步……"
+  },
+  "$AA_Recipe_warriors_brew": {
+    "english": "Warrior's Brew",
+    "translation": "战士药酒"
+  },
+  "$AA_Recipe_warriors_brew_Desc": {
+    "english": "Sharpens the eye and steadies the arm. Companions swear by it.",
+    "translation": "锐化眼力，稳定手臂。战友团对它深信不疑。"
+  },
+  "$AA_Recipe_warriors_brew_Hint1": {
+    "english": "A Warrior's Brew made with monster hide might toughen the skin instead of the arm...",
+    "translation": "用怪物皮制成的战士药酒可能使皮肤而非手臂变坚韧……"
+  },
+  "$AA_Recipe_artisans_draught": {
+    "english": "Artisan's Draught",
+    "translation": "工匠药剂"
+  },
+  "$AA_Recipe_artisans_draught_Desc": {
+    "english": "For the smith, the enchanter and the merchant. Steady hands, sharp eyes, silver tongue.",
+    "translation": "为铁匠、附魔师和商人准备。手稳，眼尖，舌巧。"
+  },
+  "$AA_Recipe_ironhide_tonic": {
+    "english": "Ironhide Tonic",
+    "translation": "铁皮补剂"
+  },
+  "$AA_Recipe_ironhide_tonic_Desc": {
+    "english": "Ground stone and monster hide bound with ash. Heavy on the tongue, heavier on the skin.",
+    "translation": "磨碎的石头和怪物皮与灰结合。入口沉重，在皮肤上更沉重。"
+  },
+  "$AA_Recipe_conjurers_ink": {
+    "english": "Conjurer's Ink",
+    "translation": "咒术师墨水"
+  },
+  "$AA_Recipe_conjurers_ink_Desc": {
+    "english": "Bone black dissolved in spirit water. Drawn on the palm, it steadies binding and shaping spells.",
+    "translation": "骨黑溶解在灵魂水中。画在掌心，可稳定束缚和塑形法术。"
+  },
+  "$AA_Recipe_scholars_tea": {
+    "english": "Scholar's Tea",
+    "translation": "学者茶"
+  },
+  "$AA_Recipe_scholars_tea_Desc": {
+    "english": "Steeped slowly; drunk while the candle burns low over a spell tome.",
+    "translation": "慢慢浸泡；在蜡烛低燃于法术书之上时饮用。"
+  },
+  "$AA_Recipe_battlemage_draught": {
+    "english": "Battlemage's Draught",
+    "translation": "战斗法师药剂"
+  },
+  "$AA_Recipe_battlemage_draught_Desc": {
+    "english": "For those who fight with fire in one hand and a ward in the other.",
+    "translation": "为那些一手火焰一手护盾战斗的人准备。"
+  },
+  "$AA_Recipe_panacea": {
+    "english": "Panacea",
+    "translation": "万灵药"
+  },
+  "$AA_Recipe_panacea_Desc": {
+    "english": "Cures what ails you, whatever it is. Mostly.",
+    "translation": "治愈你的病痛，无论是什么。大部分情况下。"
+  },
+  "$AA_Recipe_elixir_of_vitality": {
+    "english": "Elixir of Vitality",
+    "translation": "活力灵药"
+  },
+  "$AA_Recipe_elixir_of_vitality_Desc": {
+    "english": "Brewed around a single chiming root. Mends wounds that should have been fatal.",
+    "translation": "围绕一根鸣响之根酿造。修复本应致命的伤口。"
+  },
+  "$AA_Recipe_elixir_of_vitality_Hint1": {
+    "english": "Crown an Elixir of Vitality with an Aether Crystal...",
+    "translation": "用以太水晶为活力灵药加冕……"
+  },
+  "$AA_Recipe_dragonblood_tonic": {
+    "english": "Dragonblood Tonic",
+    "translation": "龙血补剂"
+  },
+  "$AA_Recipe_dragonblood_tonic_Desc": {
+    "english": "The drink of those who hunt dragons. It burns going down, leaves you unafraid of fire and frost, and the Voice returns to you sooner.",
+    "translation": "猎龙者的饮品。入喉灼烧，让你不再畏惧火焰与冰霜，龙吼之声更快回归。"
+  },
+  "$AA_Recipe_ghostwalk_elixir": {
+    "english": "Ghostwalk Elixir",
+    "translation": "鬼行灵药"
+  },
+  "$AA_Recipe_ghostwalk_elixir_Desc": {
+    "english": "The drinker thins like mist and steps halfway out of the world: unseen, unheard, untouchable. Thieves pay a fortune for a single vial.",
+    "translation": "饮用者如雾般稀薄，半步入世界之外：不可见、不可闻、不可触。盗贼们为一瓶付出天价。"
+  },
+  "$AA_Recipe_titans_draught": {
+    "english": "Titan's Draught",
+    "translation": "泰坦药剂"
+  },
+  "$AA_Recipe_titans_draught_Desc": {
+    "english": "Brewed around a giant's toe or a mammoth's tusk. Every burden feels like a feather, every blow lands like a hammer, and the skin turns hard as bark.",
+    "translation": "围绕巨人的脚趾或猛犸的象牙酿造。每份重担轻如羽毛，每次打击重如巨锤，皮肤硬如树皮。"
+  },
+  "$AA_Recipe_grand_elixir": {
+    "english": "Grand Elixir",
+    "translation": "盛大灵药"
+  },
+  "$AA_Recipe_grand_elixir_Desc": {
+    "english": "The masterwork of an Atelier. Built upon another potion, refined until it glows.",
+    "translation": "工坊的杰作。建立在另一种药水之上，精炼至发光。"
+  },
+  "$AA_Recipe_viper_venom": {
+    "english": "Viper Venom",
+    "translation": "蝰蛇毒液"
+  },
+  "$AA_Recipe_viper_venom_Desc": {
+    "english": "A simple, honest poison. Coat a blade and strike first.",
+    "translation": "一种简单、诚实的毒药。涂在刀刃上，先发制人。"
+  },
+  "$AA_Recipe_viper_venom_Hint1": {
+    "english": "A Viper Venom made with parts of a monster could stop a foe dead...",
+    "translation": "用怪物部位制成的蝰蛇毒液可以让敌人僵在原地……"
+  },
+  "$AA_Recipe_viper_venom_Hint2": {
+    "english": "A Viper Venom brewed with something spectral might poison the mind instead...",
+    "translation": "用某种幽灵之物酿造的蝰蛇毒液可能转而毒害心灵……"
+  },
+  "$AA_Recipe_viper_venom_Hint3": {
+    "english": "Grind old remains into a Viper Venom to weigh the victim down...",
+    "translation": "将古老遗骸研磨进蝰蛇毒液以拖慢受害者……"
+  },
+  "$AA_Recipe_viper_venom_Hint4": {
+    "english": "Reduce a strong Viper Venom in a solvent and it will keep its bite in a single drop...",
+    "translation": "在溶剂中浓缩强效蝰蛇毒液，它将以一滴保持其咬合力……"
+  },
+  "$AA_Recipe_leaden_draught": {
+    "english": "Leaden Draught",
+    "translation": "铅重药剂"
+  },
+  "$AA_Recipe_leaden_draught_Desc": {
+    "english": "Makes the limbs heavy and the breath short. A favourite of bandits who prefer their marks slow.",
+    "translation": "使四肢沉重，呼吸短促。喜欢目标缓慢的强盗的最爱。"
+  },
+  "$AA_Recipe_leaden_draught_Hint1": {
+    "english": "A Leaden Draught of quality 50 or more might be left to rot into something crueller...",
+    "translation": "品质 50 或以上的铅重药剂可能被放置腐烂成更残酷的东西……"
+  },
+  "$AA_Recipe_cowards_dust": {
+    "english": "Coward's Dust",
+    "translation": "懦夫之尘"
+  },
+  "$AA_Recipe_cowards_dust_Desc": {
+    "english": "Grave dust and pressed petals. One breath and the bravest warrior remembers somewhere else to be.",
+    "translation": "坟墓尘土和压碎的花瓣。一息之间，最勇敢的战士也会想起别处有事。"
+  },
+  "$AA_Recipe_mages_bane": {
+    "english": "Mage's Bane",
+    "translation": "法师之祸"
+  },
+  "$AA_Recipe_mages_bane_Desc": {
+    "english": "Tasteless and odourless. A mage who drinks it reaches for a spell and finds nothing there.",
+    "translation": "无味无臭。喝下它的法师伸手施法，却发现空无一物。"
+  },
+  "$AA_Recipe_hexing_oil": {
+    "english": "Hexing Oil",
+    "translation": "咒术油"
+  },
+  "$AA_Recipe_hexing_oil_Desc": {
+    "english": "Strips away a target's protections. Pair it with your favourite spell.",
+    "translation": "剥去目标的防护。与你最喜欢的法术搭配。"
+  },
+  "$AA_Recipe_lingering_rot": {
+    "english": "Lingering Rot",
+    "translation": "缠绵腐烂"
+  },
+  "$AA_Recipe_lingering_rot_Desc": {
+    "english": "Fermented in the dark for weeks. It doesn't kill quickly, and that is the point.",
+    "translation": "在黑暗中发酵数周。它不会快速致死，这正是重点。"
+  },
+  "$AA_Recipe_draught_of_madness": {
+    "english": "Draught of Madness",
+    "translation": "疯狂药剂"
+  },
+  "$AA_Recipe_draught_of_madness_Desc": {
+    "english": "Whoever drinks - or bleeds - it sees enemies everywhere. Or monsters.",
+    "translation": "无论谁喝下——或流血——它，都会到处看到敌人。或者怪物。"
+  },
+  "$AA_Recipe_draught_of_madness_Hint1": {
+    "english": "Dry a Draught of Madness with grave dust and the rage turns to terror...",
+    "translation": "用坟墓尘土干燥疯狂药剂，愤怒会变成恐惧……"
+  },
+  "$AA_Recipe_paralytic_toxin": {
+    "english": "Paralytic Toxin",
+    "translation": "麻痹毒素"
+  },
+  "$AA_Recipe_paralytic_toxin_Desc": {
+    "english": "Locks every muscle. Short, but long enough.",
+    "translation": "锁住每一块肌肉。短暂，但足够长。"
+  },
+  "$AA_Recipe_deathbell_draught": {
+    "english": "Deathbell Draught",
+    "translation": "死亡铃药剂"
+  },
+  "$AA_Recipe_deathbell_draught_Desc": {
+    "english": "The last poison an alchemist learns, and the last thing its victim tastes.",
+    "translation": "炼金术士学会的最后一种毒药，也是受害者尝到的最后一样东西。"
+  },
+  "$AA_Line_embers": {
+    "english": "Embers",
+    "translation": "余烬"
+  },
+  "$AA_Line_charge": {
+    "english": "Charge",
+    "translation": "充能"
+  },
+  "$AA_Line_smoke": {
+    "english": "Smoke",
+    "translation": "烟雾"
+  },
+  "$AA_Line_cold_cinders": {
+    "english": "Cold Cinders",
+    "translation": "冷烬"
+  },
+  "$AA_Line_clarity": {
+    "english": "Clarity",
+    "translation": "清晰"
+  },
+  "$AA_Line_flow": {
+    "english": "Flow",
+    "translation": "流动"
+  },
+  "$AA_Line_warm_spring": {
+    "english": "Warm Spring",
+    "translation": "暖泉"
+  },
+  "$AA_Line_ionized": {
+    "english": "Ionized",
+    "translation": "电离"
+  },
+  "$AA_Line_potency": {
+    "english": "Potency",
+    "translation": "效力"
+  },
+  "$AA_Line_freshness": {
+    "english": "Freshness",
+    "translation": "新鲜"
+  },
+  "$AA_Line_dew": {
+    "english": "Dew",
+    "translation": "露水"
+  },
+  "$AA_Line_vigor": {
+    "english": "Vigor",
+    "translation": "活力"
+  },
+  "$AA_Line_render": {
+    "english": "Render",
+    "translation": "熬炼"
+  },
+  "$AA_Line_grip": {
+    "english": "Grip",
+    "translation": "紧握"
+  },
+  "$AA_Line_musk": {
+    "english": "Musk",
+    "translation": "麝香"
+  },
+  "$AA_Line_congeal": {
+    "english": "Congeal",
+    "translation": "凝结"
+  },
+  "$AA_Line_spore": {
+    "english": "Spore",
+    "translation": "孢子"
+  },
+  "$AA_Line_ferment": {
+    "english": "Ferment",
+    "translation": "发酵"
+  },
+  "$AA_Line_mycelium": {
+    "english": "Mycelium",
+    "translation": "菌丝"
+  },
+  "$AA_Line_rot_heat": {
+    "english": "Rot Heat",
+    "translation": "腐热"
+  },
+  "$AA_Line_bouquet": {
+    "english": "Bouquet",
+    "translation": "芬芳"
+  },
+  "$AA_Line_nectar": {
+    "english": "Nectar",
+    "translation": "花蜜"
+  },
+  "$AA_Line_pollen_charge": {
+    "english": "Pollen Charge",
+    "translation": "花粉充能"
+  },
+  "$AA_Line_bite": {
+    "english": "Bite",
+    "translation": "咬合"
+  },
+  "$AA_Line_numbing": {
+    "english": "Numbing",
+    "translation": "麻木"
+  },
+  "$AA_Line_chill": {
+    "english": "Chill",
+    "translation": "寒意"
+  },
+  "$AA_Line_miasma": {
+    "english": "Miasma",
+    "translation": "瘴气"
+  },
+  "$AA_Line_aether": {
+    "english": "Aether",
+    "translation": "以太"
+  },
+  "$AA_Line_stillness": {
+    "english": "Stillness",
+    "translation": "静止"
+  },
+  "$AA_Line_will_o_wisp": {
+    "english": "Will-o'-Wisp",
+    "translation": "鬼火"
+  },
+  "$AA_Line_static": {
+    "english": "Static",
+    "translation": "静电"
+  },
+  "$AA_Line_fire_facet": {
+    "english": "Fire Facet",
+    "translation": "火之刻面"
+  },
+  "$AA_Line_ice_facet": {
+    "english": "Ice Facet",
+    "translation": "冰之刻面"
+  },
+  "$AA_Line_lightning_facet": {
+    "english": "Lightning Facet",
+    "translation": "闪电刻面"
+  },
+  "$AA_Line_wind_facet": {
+    "english": "Wind Facet",
+    "translation": "风之刻面"
+  },
+  "$AA_Line_radiance": {
+    "english": "Radiance",
+    "translation": "光辉"
+  },
+  "$AA_Line_frost_lattice": {
+    "english": "Frost Lattice",
+    "translation": "霜之格架"
+  },
+  "$AA_Line_thunder_core": {
+    "english": "Thunder Core",
+    "translation": "雷之核心"
+  },
+  "$AA_Line_resonance": {
+    "english": "Resonance",
+    "translation": "共鸣"
+  },
+  "$AA_Line_bloom": {
+    "english": "Bloom",
+    "translation": "绽放"
+  },
+  "$AA_Line_depth": {
+    "english": "Depth",
+    "translation": "深度"
+  },
+  "$AA_Line_spark": {
+    "english": "Spark",
+    "translation": "火花"
+  },
+  "$AA_Line_unity": {
+    "english": "Unity",
+    "translation": "统一"
+  },
+  "$AA_Line_mending": {
+    "english": "Mending",
+    "translation": "修补"
+  },
+  "$AA_Line_second_wind": {
+    "english": "Second Wind",
+    "translation": "回气"
+  },
+  "$AA_Line_warmth": {
+    "english": "Warmth",
+    "translation": "温暖"
+  },
+  "$AA_Line_wellspring": {
+    "english": "Wellspring",
+    "translation": "源泉"
+  },
+  "$AA_Line_current": {
+    "english": "Current",
+    "translation": "水流"
+  },
+  "$AA_Line_endurance": {
+    "english": "Endurance",
+    "translation": "忍耐"
+  },
+  "$AA_Line_pack_mule": {
+    "english": "Pack Mule",
+    "translation": "驮骡"
+  },
+  "$AA_Line_gills": {
+    "english": "Gills",
+    "translation": "鳃"
+  },
+  "$AA_Line_cold_current": {
+    "english": "Cold Current",
+    "translation": "寒流"
+  },
+  "$AA_Line_long_strokes": {
+    "english": "Long Strokes",
+    "translation": "长划"
+  },
+  "$AA_Line_cleanse": {
+    "english": "Cleanse",
+    "translation": "净化"
+  },
+  "$AA_Line_balm": {
+    "english": "Balm",
+    "translation": "香膏"
+  },
+  "$AA_Line_clear_brew": {
+    "english": "Clear Brew",
+    "translation": "清澈酿造"
+  },
+  "$AA_Line_stride": {
+    "english": "Stride",
+    "translation": "步伐"
+  },
+  "$AA_Line_light_load": {
+    "english": "Light Load",
+    "translation": "轻载"
+  },
+  "$AA_Line_steady_pace": {
+    "english": "Steady Pace",
+    "translation": "稳步"
+  },
+  "$AA_Line_silver_tongue": {
+    "english": "Silver Tongue",
+    "translation": "巧舌"
+  },
+  "$AA_Line_captivate": {
+    "english": "Captivate",
+    "translation": "迷魅"
+  },
+  "$AA_Line_sweet_rest": {
+    "english": "Sweet Rest",
+    "translation": "甜美休息"
+  },
+  "$AA_Line_eagle_eye": {
+    "english": "Eagle Eye",
+    "translation": "鹰眼"
+  },
+  "$AA_Line_stalker": {
+    "english": "Stalker",
+    "translation": "潜行者"
+  },
+  "$AA_Line_hide_and_leather": {
+    "english": "Hide and Leather",
+    "translation": "皮与革"
+  },
+  "$AA_Line_hearth": {
+    "english": "Hearth",
+    "translation": "炉火"
+  },
+  "$AA_Line_hoarfrost": {
+    "english": "Hoarfrost",
+    "translation": "白霜"
+  },
+  "$AA_Line_grounding": {
+    "english": "Grounding",
+    "translation": "接地"
+  },
+  "$AA_Line_warding": {
+    "english": "Warding",
+    "translation": "护佑"
+  },
+  "$AA_Line_hush": {
+    "english": "Hush",
+    "translation": "寂静"
+  },
+  "$AA_Line_muffle": {
+    "english": "Muffle",
+    "translation": "消音"
+  },
+  "$AA_Line_nimble_fingers": {
+    "english": "Nimble Fingers",
+    "translation": "灵巧手指"
+  },
+  "$AA_Line_light_fingers": {
+    "english": "Light Fingers",
+    "translation": "轻盈手指"
+  },
+  "$AA_Line_blade": {
+    "english": "Blade",
+    "translation": "刀刃"
+  },
+  "$AA_Line_might": {
+    "english": "Might",
+    "translation": "力量"
+  },
+  "$AA_Line_aim": {
+    "english": "Aim",
+    "translation": "瞄准"
+  },
+  "$AA_Line_guard": {
+    "english": "Guard",
+    "translation": "格挡"
+  },
+  "$AA_Line_forge": {
+    "english": "Forge",
+    "translation": "锻造"
+  },
+  "$AA_Line_rune": {
+    "english": "Rune",
+    "translation": "符文"
+  },
+  "$AA_Line_haggle": {
+    "english": "Haggle",
+    "translation": "讨价"
+  },
+  "$AA_Line_lightfoot": {
+    "english": "Lightfoot",
+    "translation": "轻足"
+  },
+  "$AA_Line_ironhide": {
+    "english": "Ironhide",
+    "translation": "铁皮"
+  },
+  "$AA_Line_bulwark": {
+    "english": "Bulwark",
+    "translation": "壁垒"
+  },
+  "$AA_Line_bedrock": {
+    "english": "Bedrock",
+    "translation": "基岩"
+  },
+  "$AA_Line_grounded": {
+    "english": "Grounded",
+    "translation": "扎根"
+  },
+  "$AA_Line_binding": {
+    "english": "Binding",
+    "translation": "束缚"
+  },
+  "$AA_Line_shaping": {
+    "english": "Shaping",
+    "translation": "塑形"
+  },
+  "$AA_Line_ward_lattice": {
+    "english": "Ward Lattice",
+    "translation": "护盾格架"
+  },
+  "$AA_Line_fine_ink": {
+    "english": "Fine Ink",
+    "translation": "精细墨水"
+  },
+  "$AA_Line_flame_script": {
+    "english": "Flame Script",
+    "translation": "火焰文字"
+  },
+  "$AA_Line_mending_hymn": {
+    "english": "Mending Hymn",
+    "translation": "修补圣歌"
+  },
+  "$AA_Line_summoners_ink": {
+    "english": "Summoner's Ink",
+    "translation": "召唤师墨水"
+  },
+  "$AA_Line_glamour": {
+    "english": "Glamour",
+    "translation": "魅惑"
+  },
+  "$AA_Line_firebrand": {
+    "english": "Firebrand",
+    "translation": "烈焰"
+  },
+  "$AA_Line_deep_well": {
+    "english": "Deep Well",
+    "translation": "深井"
+  },
+  "$AA_Line_surge": {
+    "english": "Surge",
+    "translation": "涌动"
+  },
+  "$AA_Line_spellward": {
+    "english": "Spellward",
+    "translation": "法术护盾"
+  },
+  "$AA_Line_purge": {
+    "english": "Purge",
+    "translation": "清除"
+  },
+  "$AA_Line_body": {
+    "english": "Body",
+    "translation": "身体"
+  },
+  "$AA_Line_breath": {
+    "english": "Breath",
+    "translation": "呼吸"
+  },
+  "$AA_Line_mind": {
+    "english": "Mind",
+    "translation": "心灵"
+  },
+  "$AA_Line_life": {
+    "english": "Life",
+    "translation": "生命"
+  },
+  "$AA_Line_fortitude": {
+    "english": "Fortitude",
+    "translation": "坚毅"
+  },
+  "$AA_Line_renewal": {
+    "english": "Renewal",
+    "translation": "再生"
+  },
+  "$AA_Line_abundance": {
+    "english": "Abundance",
+    "translation": "丰饶"
+  },
+  "$AA_Line_scales": {
+    "english": "Scales",
+    "translation": "鳞片"
+  },
+  "$AA_Line_hearthblood": {
+    "english": "Hearthblood",
+    "translation": "炉血"
+  },
+  "$AA_Line_thuum": {
+    "english": "Thu'um",
+    "translation": "龙吼"
+  },
+  "$AA_Line_heart": {
+    "english": "Heart",
+    "translation": "心脏"
+  },
+  "$AA_Line_unseen": {
+    "english": "Unseen",
+    "translation": "无形"
+  },
+  "$AA_Line_between_worlds": {
+    "english": "Between Worlds",
+    "translation": "世界之间"
+  },
+  "$AA_Line_silent_step": {
+    "english": "Silent Step",
+    "translation": "无声脚步"
+  },
+  "$AA_Line_phantasm": {
+    "english": "Phantasm",
+    "translation": "幻影"
+  },
+  "$AA_Line_titans_back": {
+    "english": "Titan's Back",
+    "translation": "泰坦之背"
+  },
+  "$AA_Line_titans_arm": {
+    "english": "Titan's Arm",
+    "translation": "泰坦之臂"
+  },
+  "$AA_Line_titans_hide": {
+    "english": "Titan's Hide",
+    "translation": "泰坦之皮"
+  },
+  "$AA_Line_second_breath": {
+    "english": "Second Breath",
+    "translation": "二次呼吸"
+  },
+  "$AA_Line_sun": {
+    "english": "Sun",
+    "translation": "太阳"
+  },
+  "$AA_Line_moon": {
+    "english": "Moon",
+    "translation": "月亮"
+  },
+  "$AA_Line_storm": {
+    "english": "Storm",
+    "translation": "风暴"
+  },
+  "$AA_Line_sky": {
+    "english": "Sky",
+    "translation": "天空"
+  },
+  "$AA_Line_fang": {
+    "english": "Fang",
+    "translation": "毒牙"
+  },
+  "$AA_Line_lethargy": {
+    "english": "Lethargy",
+    "translation": "嗜睡"
+  },
+  "$AA_Line_hex": {
+    "english": "Hex",
+    "translation": "咒术"
+  },
+  "$AA_Line_weariness": {
+    "english": "Weariness",
+    "translation": "疲倦"
+  },
+  "$AA_Line_torpor": {
+    "english": "Torpor",
+    "translation": "迟钝"
+  },
+  "$AA_Line_lead_limbs": {
+    "english": "Lead Limbs",
+    "translation": "铅肢"
+  },
+  "$AA_Line_sapping": {
+    "english": "Sapping",
+    "translation": "削弱"
+  },
+  "$AA_Line_dread": {
+    "english": "Dread",
+    "translation": "恐惧"
+  },
+  "$AA_Line_shakes": {
+    "english": "Shakes",
+    "translation": "颤抖"
+  },
+  "$AA_Line_drain": {
+    "english": "Drain",
+    "translation": "吸取"
+  },
+  "$AA_Line_stagnation": {
+    "english": "Stagnation",
+    "translation": "停滞"
+  },
+  "$AA_Line_ravage": {
+    "english": "Ravage",
+    "translation": "蹂躏"
+  },
+  "$AA_Line_unwarded": {
+    "english": "Unwarded",
+    "translation": "无护"
+  },
+  "$AA_Line_kindling": {
+    "english": "Kindling",
+    "translation": "引燃"
+  },
+  "$AA_Line_brittle": {
+    "english": "Brittle",
+    "translation": "脆弱"
+  },
+  "$AA_Line_conductor": {
+    "english": "Conductor",
+    "translation": "导体"
+  },
+  "$AA_Line_unravel": {
+    "english": "Unravel",
+    "translation": "瓦解"
+  },
+  "$AA_Line_rot": {
+    "english": "Rot",
+    "translation": "腐烂"
+  },
+  "$AA_Line_mind_rot": {
+    "english": "Mind Rot",
+    "translation": "心灵腐烂"
+  },
+  "$AA_Line_bone_rot": {
+    "english": "Bone Rot",
+    "translation": "骨骼腐烂"
+  },
+  "$AA_Line_blight": {
+    "english": "Blight",
+    "translation": "枯萎"
+  },
+  "$AA_Line_rage": {
+    "english": "Rage",
+    "translation": "暴怒"
+  },
+  "$AA_Line_fever": {
+    "english": "Fever",
+    "translation": "发烧"
+  },
+  "$AA_Line_sting": {
+    "english": "Sting",
+    "translation": "刺痛"
+  },
+  "$AA_Line_molasses": {
+    "english": "Molasses",
+    "translation": "糖蜜"
+  },
+  "$AA_Line_deathbell": {
+    "english": "Deathbell",
+    "translation": "死亡铃"
+  },
+  "$AA_Line_marrow": {
+    "english": "Marrow",
+    "translation": "骨髓"
+  },
+  "$AA_Line_opening": {
+    "english": "Opening",
+    "translation": "破绽"
+  },
+  "$AA_Category_animal_parts": {
+    "english": "Animal Parts",
+    "translation": "动物部位"
+  },
+  "$AA_Category_aquatic": {
+    "english": "Aquatic",
+    "translation": "水生"
+  },
+  "$AA_Category_ash": {
+    "english": "Ash",
+    "translation": "灰烬"
+  },
+  "$AA_Category_binder": {
+    "english": "Binder",
+    "translation": "粘合剂"
+  },
+  "$AA_Category_crystal": {
+    "english": "Crystal",
+    "translation": "水晶"
+  },
+  "$AA_Category_daedric": {
+    "english": "Daedric",
+    "translation": "魔族"
+  },
+  "$AA_Category_essence": {
+    "english": "Essence",
+    "translation": "精华"
+  },
+  "$AA_Category_extract": {
+    "english": "Extract",
+    "translation": "提取物"
+  },
+  "$AA_Category_fish": {
+    "english": "Fish",
+    "translation": "鱼"
+  },
+  "$AA_Category_flowers": {
+    "english": "Flowers",
+    "translation": "花"
+  },
+  "$AA_Category_fruit": {
+    "english": "Fruit",
+    "translation": "水果"
+  },
+  "$AA_Category_fungus": {
+    "english": "Fungus",
+    "translation": "真菌"
+  },
+  "$AA_Category_insects": {
+    "english": "Insects",
+    "translation": "昆虫"
+  },
+  "$AA_Category_minerals": {
+    "english": "Minerals",
+    "translation": "矿物"
+  },
+  "$AA_Category_misc": {
+    "english": "Misc",
+    "translation": "杂项"
+  },
+  "$AA_Category_monster_parts": {
+    "english": "Monster Parts",
+    "translation": "怪物部位"
+  },
+  "$AA_Category_oil": {
+    "english": "Oil",
+    "translation": "油"
+  },
+  "$AA_Category_paste": {
+    "english": "Paste",
+    "translation": "糊"
+  },
+  "$AA_Category_plants": {
+    "english": "Plants",
+    "translation": "植物"
+  },
+  "$AA_Category_poisons": {
+    "english": "Poisons",
+    "translation": "毒药"
+  },
+  "$AA_Category_potions": {
+    "english": "Potions",
+    "translation": "药水"
+  },
+  "$AA_Category_quintessence": {
+    "english": "Quintessence",
+    "translation": "第五元素"
+  },
+  "$AA_Category_remains": {
+    "english": "Remains",
+    "translation": "遗骸"
+  },
+  "$AA_Category_salts": {
+    "english": "Salts",
+    "translation": "盐"
+  },
+  "$AA_Category_solvent": {
+    "english": "Solvent",
+    "translation": "溶剂"
+  },
+  "$AA_Category_spirit": {
+    "english": "Spirit",
+    "translation": "灵魂"
+  },
+  "$AA_Category_tincture": {
+    "english": "Tincture",
+    "translation": "酊剂"
+  },
+  "$AA_Category_toxin": {
+    "english": "Toxin",
+    "translation": "毒素"
+  },
+  "$AA_Category_water": {
+    "english": "Water",
+    "translation": "水"
+  },
+  "$AA_Trait_quality_up": {
+    "english": "Quality Up",
+    "translation": "品质提升"
+  },
+  "$AA_Trait_quality_up_Desc": {
+    "english": "Raises the quality of the product.",
+    "translation": "提高产物的品质。"
+  },
+  "$AA_Trait_quality_up_2": {
+    "english": "Quality Up+",
+    "translation": "品质提升+"
+  },
+  "$AA_Trait_quality_up_2_Desc": {
+    "english": "Greatly raises the quality of the product.",
+    "translation": "大幅提高产物的品质。"
+  },
+  "$AA_Trait_quality_up_3": {
+    "english": "Supreme Quality",
+    "translation": "至高品质"
+  },
+  "$AA_Trait_quality_up_3_Desc": {
+    "english": "The mark of a true master's ingredient.",
+    "translation": "真正大师级原料的标志。"
+  },
+  "$AA_Trait_potent": {
+    "english": "Potent",
+    "translation": "强效"
+  },
+  "$AA_Trait_potent_Desc": {
+    "english": "Effects are a little stronger.",
+    "translation": "效果略微增强。"
+  },
+  "$AA_Trait_potent_2": {
+    "english": "Potent+",
+    "translation": "强效+"
+  },
+  "$AA_Trait_potent_2_Desc": {
+    "english": "Effects are noticeably stronger.",
+    "translation": "效果明显增强。"
+  },
+  "$AA_Trait_concentrated": {
+    "english": "Concentrated",
+    "translation": "浓缩"
+  },
+  "$AA_Trait_concentrated_Desc": {
+    "english": "Distilled to its very essence.",
+    "translation": "蒸馏至其精髓。"
+  },
+  "$AA_Trait_lingering": {
+    "english": "Lingering",
+    "translation": "持久"
+  },
+  "$AA_Trait_lingering_Desc": {
+    "english": "Effects last longer.",
+    "translation": "效果持续更久。"
+  },
+  "$AA_Trait_lingering_2": {
+    "english": "Lingering+",
+    "translation": "持久+"
+  },
+  "$AA_Trait_lingering_2_Desc": {
+    "english": "Effects last much longer.",
+    "translation": "效果持续更久得多。"
+  },
+  "$AA_Trait_everlasting": {
+    "english": "Everlasting",
+    "translation": "永恒"
+  },
+  "$AA_Trait_everlasting_Desc": {
+    "english": "The effect refuses to fade.",
+    "translation": "效果拒绝消退。"
+  },
+  "$AA_Trait_precious": {
+    "english": "Precious",
+    "translation": "珍贵"
+  },
+  "$AA_Trait_precious_Desc": {
+    "english": "Merchants pay more for it.",
+    "translation": "商人愿意出更高价。"
+  },
+  "$AA_Trait_precious_2": {
+    "english": "Precious+",
+    "translation": "珍贵+"
+  },
+  "$AA_Trait_precious_2_Desc": {
+    "english": "A coveted rarity.",
+    "translation": "令人垂涎的稀罕物。"
+  },
+  "$AA_Trait_treasure": {
+    "english": "Treasure",
+    "translation": "宝藏"
+  },
+  "$AA_Trait_treasure_Desc": {
+    "english": "Worth a small fortune.",
+    "translation": "价值一小笔财富。"
+  },
+  "$AA_Trait_light": {
+    "english": "Light",
+    "translation": "轻盈"
+  },
+  "$AA_Trait_light_Desc": {
+    "english": "Weighs less in your pack.",
+    "translation": "在你背包中更轻。"
+  },
+  "$AA_Trait_featherweight": {
+    "english": "Featherweight",
+    "translation": "轻如鸿毛"
+  },
+  "$AA_Trait_featherweight_Desc": {
+    "english": "Practically weightless.",
+    "translation": "几乎无重量。"
+  },
+  "$AA_Trait_dense": {
+    "english": "Dense",
+    "translation": "致密"
+  },
+  "$AA_Trait_dense_Desc": {
+    "english": "Heavy, but packed with power.",
+    "translation": "沉重，但充满力量。"
+  },
+  "$AA_Trait_steady": {
+    "english": "Steady Hand",
+    "translation": "稳定之手"
+  },
+  "$AA_Trait_steady_Desc": {
+    "english": "Easy to work with: widens the Judgement Ring's hit areas.",
+    "translation": "易于处理：加宽审判之环的命中区域。"
+  },
+  "$AA_Trait_masters_hand": {
+    "english": "Master's Hand",
+    "translation": "大师之手"
+  },
+  "$AA_Trait_masters_hand_Desc": {
+    "english": "Practically mixes itself.",
+    "translation": "几乎能自己混合。"
+  },
+  "$AA_Trait_fresh": {
+    "english": "Fresh",
+    "translation": "新鲜"
+  },
+  "$AA_Trait_fresh_Desc": {
+    "english": "Picked at just the right moment.",
+    "translation": "在恰到好处的时刻采摘。"
+  },
+  "$AA_Trait_volatile": {
+    "english": "Volatile",
+    "translation": "易挥发"
+  },
+  "$AA_Trait_volatile_Desc": {
+    "english": "Strong but short-lived.",
+    "translation": "强烈但短暂。"
+  },
+  "$AA_Trait_blessed": {
+    "english": "Blessed",
+    "translation": "受祝福"
+  },
+  "$AA_Trait_blessed_Desc": {
+    "english": "Touched by the Divines.",
+    "translation": "受圣灵触碰。"
+  },
+  "$AA_Trait_spirit_touched": {
+    "english": "Spirit-Touched",
+    "translation": "灵魂触碰"
+  },
+  "$AA_Trait_spirit_touched_Desc": {
+    "english": "Hums faintly with Aetherial energy.",
+    "translation": "隐约发出以太能量的嗡鸣。"
+  },
+  "$AA_Trait_daedric": {
+    "english": "Daedric Essence",
+    "translation": "魔族精华"
+  },
+  "$AA_Trait_daedric_Desc": {
+    "english": "Something from Oblivion lingers in it.",
+    "translation": "来自湮灭的某种东西残留其中。"
+  },
+  "$AA_Trait_soothing": {
+    "english": "Soothing",
+    "translation": "舒缓"
+  },
+  "$AA_Trait_soothing_Desc": {
+    "english": "Gentle on the body. Potions only.",
+    "translation": "对身体温和。仅药水。"
+  },
+  "$AA_Trait_panacea": {
+    "english": "Panacea",
+    "translation": "万灵"
+  },
+  "$AA_Trait_panacea_Desc": {
+    "english": "Heals body and spirit alike. Potions only.",
+    "translation": "治愈身体与灵魂。仅药水。"
+  },
+  "$AA_Trait_venomous": {
+    "english": "Venomous",
+    "translation": "有毒"
+  },
+  "$AA_Trait_venomous_Desc": {
+    "english": "Bites deeper. Poisons only.",
+    "translation": "咬得更深。仅毒药。"
+  },
+  "$AA_Trait_deadly_venom": {
+    "english": "Deadly Venom",
+    "translation": "致命毒液"
+  },
+  "$AA_Trait_deadly_venom_Desc": {
+    "english": "A single drop fells a mammoth. Poisons only.",
+    "translation": "一滴即可放倒猛犸。仅毒药。"
+  },
+  "$AA_Trait_enduring": {
+    "english": "Enduring Potency",
+    "translation": "持久效力"
+  },
+  "$AA_Trait_enduring_Desc": {
+    "english": "Strong and long-lasting.",
+    "translation": "强烈且持久。"
+  },
+  "$AA_Trait_fine_crafted": {
+    "english": "Fine Craftsmanship",
+    "translation": "精良工艺"
+  },
+  "$AA_Trait_fine_crafted_Desc": {
+    "english": "Elegant, light and valuable.",
+    "translation": "优雅、轻盈且珍贵。"
+  },
+  "$AA_Trait_twilight": {
+    "english": "Twilight Essence",
+    "translation": "暮光精华"
+  },
+  "$AA_Trait_twilight_Desc": {
+    "english": "Where Aetherius and Oblivion meet.",
+    "translation": "以太与湮灭交汇之处。"
+  },
+  "$AA_Trait_kindled": {
+    "english": "Kindled",
+    "translation": "引燃"
+  },
+  "$AA_Trait_kindled_Desc": {
+    "english": "Still warm to the touch. Adds Fire to every synthesis it is used in.",
+    "translation": "触感仍温。在每次使用它的合成中增加火。"
+  },
+  "$AA_Trait_frosted": {
+    "english": "Frosted",
+    "translation": "覆霜"
+  },
+  "$AA_Trait_frosted_Desc": {
+    "english": "Rimed with frost. Adds Ice to every synthesis it is used in.",
+    "translation": "覆着霜。在每次使用它的合成中增加冰。"
+  },
+  "$AA_Trait_charged": {
+    "english": "Charged",
+    "translation": "充能"
+  },
+  "$AA_Trait_charged_Desc": {
+    "english": "Crackles faintly. Adds Lightning to every synthesis it is used in.",
+    "translation": "隐约噼啪作响。在每次使用它的合成中增加闪电。"
+  },
+  "$AA_Trait_windborne": {
+    "english": "Windborne",
+    "translation": "风生"
+  },
+  "$AA_Trait_windborne_Desc": {
+    "english": "Light as a breath. Adds Wind to every synthesis it is used in.",
+    "translation": "轻如一息。在每次使用它的合成中增加风。"
+  },
+  "$AA_Trait_steamborn": {
+    "english": "Steamborn",
+    "translation": "蒸汽生"
+  },
+  "$AA_Trait_steamborn_Desc": {
+    "english": "Fire and frost in balance.",
+    "translation": "火与霜的平衡。"
+  },
+  "$AA_Trait_storm_forged": {
+    "english": "Storm-forged",
+    "translation": "风暴锻造"
+  },
+  "$AA_Trait_storm_forged_Desc": {
+    "english": "Struck by lightning in the forge.",
+    "translation": "在锻炉中被闪电击中。"
+  },
+  "$AA_Trait_rimewind": {
+    "english": "Rimewind",
+    "translation": "霜风"
+  },
+  "$AA_Trait_rimewind_Desc": {
+    "english": "Carries the cold of the high peaks.",
+    "translation": "携带着高峰的寒冷。"
+  },
+  "$AA_Trait_thunderhead": {
+    "english": "Thunderhead",
+    "translation": "雷云"
+  },
+  "$AA_Trait_thunderhead_Desc": {
+    "english": "The air before a storm.",
+    "translation": "风暴前的空气。"
+  },
+  "$AA_Trait_prismatic": {
+    "english": "Prismatic",
+    "translation": "棱彩"
+  },
+  "$AA_Trait_prismatic_Desc": {
+    "english": "Every element, perfectly balanced.",
+    "translation": "每种元素，完美平衡。"
+  },
+  "$AA_Catalyst_salt_pile_Desc": {
+    "english": "A pinch of salt steadies any mixture. Slightly wider hit areas.",
+    "translation": "一撮盐能稳定任何混合物。命中区域略宽。"
+  },
+  "$AA_Catalyst_fire_salts_Desc": {
+    "english": "Fire +3. The mixture boils fast: the ring spins faster.",
+    "translation": "火 +3。混合物沸腾迅速：环转得更快。"
+  },
+  "$AA_Catalyst_frost_salts_Desc": {
+    "english": "Ice +3. Chills the cauldron: the ring spins slower.",
+    "translation": "冰 +3。冷却坩埚：环转得更慢。"
+  },
+  "$AA_Catalyst_void_salts_Desc": {
+    "english": "Wind +3. The mixture settles readily.",
+    "translation": "风 +3。混合物易于沉淀。"
+  },
+  "$AA_Catalyst_glowing_mushroom_Desc": {
+    "english": "Lightning +2.",
+    "translation": "闪电 +2。"
+  },
+  "$AA_Catalyst_ectoplasm_Desc": {
+    "english": "Wind +2, Ice +1. Time seems to slow while you stir.",
+    "translation": "风 +2，冰 +1。搅拌时时间似乎变慢。"
+  },
+  "$AA_Catalyst_bone_meal_Desc": {
+    "english": "Fire +1. Thickens the brew; the ring slows a little.",
+    "translation": "火 +1。使酿造变稠；环略微变慢。"
+  },
+  "$AA_Catalyst_briar_heart_Desc": {
+    "english": "Fire +2, Lightning +1.",
+    "translation": "火 +2，闪电 +1。"
+  },
+  "$AA_Catalyst_nirnroot_Desc": {
+    "english": "Wind +2. Its chime guides your hand.",
+    "translation": "风 +2。其鸣响引导你的手。"
+  },
+  "$AA_Catalyst_crimson_nirnroot_Desc": {
+    "english": "All elements +1. A legendary catalyst.",
+    "translation": "所有元素 +1。一种传奇催化剂。"
+  },
+  "$AA_Catalyst_daedra_heart_Desc": {
+    "english": "All elements +2, but the ring spins fast and gains an extra area.",
+    "translation": "所有元素 +2，但环转得快并增加一个额外区域。"
+  },
+  "$AA_Catalyst_philosopher_salt_Desc": {
+    "english": "All elements +2.",
+    "translation": "所有元素 +2。"
+  },
+  "$AA_Catalyst_aether_crystal_Desc": {
+    "english": "All elements +3, wide hit areas, one extra chance to strike.",
+    "translation": "所有元素 +3，命中区域宽广，额外一次暴击机会。"
+  },
+  "$AA_Ring_gentle": {
+    "english": "gentle",
+    "translation": "轻柔"
+  },
+  "$AA_Ring_even": {
+    "english": "even",
+    "translation": "均匀"
+  },
+  "$AA_Ring_late_bloom": {
+    "english": "late bloom",
+    "translation": "晚花"
+  },
+  "$AA_Ring_sting": {
+    "english": "sting",
+    "translation": "刺痛"
+  },
+  "$AA_Ring_crescendo": {
+    "english": "crescendo",
+    "translation": "渐强"
+  },
+  "$AA_Ring_pairs": {
+    "english": "pairs",
+    "translation": "成对"
+  },
+  "$AA_Ring_pulse": {
+    "english": "pulse",
+    "translation": "脉冲"
+  },
+  "$AA_Ring_rush": {
+    "english": "rush",
+    "translation": "疾冲"
+  },
+  "$AA_Ring_needle": {
+    "english": "needle",
+    "translation": "针尖"
+  },
+  "$AA_Ring_storm": {
+    "english": "storm",
+    "translation": "风暴"
+  },
+  "$AA_Ring_cascade": {
+    "english": "cascade",
+    "translation": "瀑布"
+  },
+  "$AA_Ring_finale": {
+    "english": "finale",
+    "translation": "终曲"
+  },
+  "$AA_Ring_heartbeat": {
+    "english": "heartbeat",
+    "translation": "心跳"
+  },
+  "$AA_Ring_grand": {
+    "english": "grand",
+    "translation": "盛大"
+  },
+  "$AA_Effect_FortifyArmorRating": {
+    "english": "Fortify Armor Rating",
+    "translation": "强化护甲值"
+  },
+  "$AA_Effect_FortifyArmorRating_Desc": {
+    "english": "Armor rating is increased by <mag> points for <dur> seconds.",
+    "translation": "护甲值提高 <mag> 点，持续 <dur> 秒。"
+  },
+  "$AA_Effect_FortifyShoutRecovery": {
+    "english": "Fortify Shout Recovery",
+    "translation": "强化龙吼恢复"
+  },
+  "$AA_Effect_FortifyShoutRecovery_Desc": {
+    "english": "Shouts recharge faster for <dur> seconds.",
+    "translation": "龙吼恢复速度加快，持续 <dur> 秒。"
+  },
+  "$AA_Effect_Muffle": {
+    "english": "Muffle",
+    "translation": "消音"
+  },
+  "$AA_Effect_Muffle_Desc": {
+    "english": "Your movements are silent for <dur> seconds.",
+    "translation": "你的移动悄无声息，持续 <dur> 秒。"
+  },
+  "$AA_Effect_Ethereal": {
+    "english": "Ethereal",
+    "translation": "虚灵"
+  },
+  "$AA_Effect_Ethereal_Desc": {
+    "english": "You can't be harmed, and can't attack, for <dur> seconds.",
+    "translation": "在 <dur> 秒内你不会受到伤害，也无法攻击。"
+  },
+  "$AA_FallbackFont": {
+    "english": "",
+    "translation": ""
+  }
+}
