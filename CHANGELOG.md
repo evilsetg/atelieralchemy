@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.7
+
+- Some antivirus programs flagged the plugin as malware. That was a false positive: the DLL
+  carried unused Windows functions from the CommonLibSSE library, among them functions that are
+  typical for malware, such as writing into other programs. The mod never called them. They are
+  now left out of the build, and the DLL is a third smaller.
+- The DLL now has version information (product name, author, version) in its Windows file
+  properties.
+
 ## 0.1.6
 
 - Simplified Chinese translation, by [SnackZQ](https://github.com/SnackZQ). It needs a Chinese
